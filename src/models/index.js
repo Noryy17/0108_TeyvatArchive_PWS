@@ -2,7 +2,10 @@ const sequelize = require('../config/database');
 
 const User = require('./User');
 const RefreshToken = require('./RefreshToken');
+const Region = require('./Region');
+const Element = require('./Element');
 
+// User - RefreshToken
 User.hasMany(RefreshToken, {
     foreignKey: 'user_id',
     as: 'refreshTokens',
@@ -17,5 +20,7 @@ RefreshToken.belongsTo(User, {
 module.exports = {
     sequelize,
     User,
-    RefreshToken
+    RefreshToken,
+    Region,
+    Element
 };
