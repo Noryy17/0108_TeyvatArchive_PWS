@@ -1,157 +1,152 @@
-# Teyvat Archive
-## System Design
+<div align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/teyvat-moon.webp">
+    <img src="docs/assets/teyvat-moon.gif" width="100%" alt="Seorang pengembara di bawah bulan purnama, di tengah hamparan bunga biru Teyvat">
+  </picture>
+  <h1>✦ Teyvat Archive ✦</h1>
+  <p><b>Genshin Impact REST API</b> · Node.js · Express · Sequelize · PostgreSQL</p>
+  <p><a href="#mulai-lokal"><b>Mulai lokal</b></a>　✦　<a href="#endpoint">Endpoint</a>　✦　<a href="docs/SYSTEM-DESIGN.md">Arsitektur & ERD</a>　✦　<a href="#bukti-pengujian">Bukti pengujian</a>　✦　<a href="#progres">Progres</a></p>
+</div>
 
-[View System Design](docs/SYSTEM-DESIGN.md)
-> A RESTful API for exploring and managing the world of Teyvat.
+Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap kebutuhan upgrade dengan sumber materialnya. Proyek ini dikembangkan untuk mata kuliah Pengembangan Web Service di Universitas Muhammadiyah Yogyakarta.
 
-![Status](https://img.shields.io/badge/Status-In_Development-D4A373?style=flat-square)
-![Version](https://img.shields.io/badge/Version-0.1.0-264653?style=flat-square)
+<img src="docs/assets/teyvat-index.png" width="100%" alt="Arsip 7.3 berisi 128 karakter, 259 senjata, 535 material, dan 39 domain.">
 
-## About the Project
+**Status pengembangan** · Dua endpoint dasar sudah berjalan. Katalog versi 7.3 bisa ditelusuri di [dataset lokal](src/data/teyvat-archive-7.3.json). Impor ke PostgreSQL dan endpoint katalog masih dalam pengembangan.
 
-Teyvat Archive merupakan REST API berbasis Node.js dan PostgreSQL
-yang dirancang untuk mengelola informasi dunia Genshin Impact.
+## Catatan petualang
 
-Project ini dikembangkan sebagai tugas akhir mata kuliah
-Pengembangan Web Service, Universitas Muhammadiyah Yogyakarta.
+### Amber · Mondstadt
 
-## Project Objectives
+**Pyro** · Bow · ★★★★　|　**Elemental Skill** · Explosive Puppet　|　**Elemental Burst** · Fiery Rain
 
-- Membangun REST API yang terstruktur.
-- Mengimplementasikan relational database.
-- Menerapkan authentication dan authorization.
-- Menyediakan dokumentasi API yang mudah digunakan.
-- Mengimplementasikan fitur CRUDS.
+Ingin menaikkan Amber? Ini contoh cara membaca arsip, dari kebutuhan karakter sampai lokasi farming. Jumlah di bawah adalah sebagian dari kebutuhan untuk enam tahap ascension atau satu talent dari level 1 ke 10.
 
-## Project Scope
+| Kebutuhan | Material | Jumlah | Sumber |
+| --- | --- | ---: | --- |
+| Ascension | Small Lamp Grass | 168 | Wolvendom dan Whispering Woods |
+| Ascension | Everflame Seed | 46 | Pyro Regisvine |
+| Ascension | Firm Arrowhead | 18 | Hilichurl Shooter |
+| Talent | Guide to Freedom | 21 | Forsaken Rift · Senin, Kamis, Minggu |
+| Talent | Dvalin's Sigh | 6 | Stormterror · Weekly Boss |
 
-| Module | Description |
-|---|---|
-| Regions | Informasi wilayah Teyvat |
-| Characters | Informasi karakter |
-| Foods | Informasi makanan |
-| Weapons | Informasi senjata |
-| Artifacts | Informasi set artefak |
+<details>
+<summary><b>Telusuri skill Amber langsung dari JSON</b></summary>
 
-## Development Status
+Dari root proyek, jalankan perintah berikut. Cukup gunakan Node.js tanpa menyalakan server.
 
-Currently in active development.
+```cmd
+node -e "const d=require('./src/data/teyvat-archive-7.3.json'); const c=d.characters.find(x=>x.name==='Amber'); console.log(c.name, c.element_name); console.table(d.skill_sets.find(s=>c.skill_set_ids.includes(s.source_id)).skills)"
+```
 
+Perintah ini mengikuti relasi dari `characters.skill_set_ids` ke `skill_sets.source_id`. Hasilnya memuat **Sharpshooter**, **Explosive Puppet**, **Fiery Rain**, dan tiga talent pasif.
 
-## Tech Stack
+</details>
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?style=flat-square&logo=sequelize&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+<details>
+<summary><b>Buka indeks lengkap dan validasi dataset 7.3</b></summary>
 
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js | REST API framework |
-| PostgreSQL | Relational database |
-| Sequelize | Object Relational Mapping |
-| JWT | Authentication |
-| Bcrypt | Password hashing |
-| Swagger | API documentation |
-| Postman | API testing |
-| Supabase | Cloud database |
-| Vercel | API deployment |
+| Koleksi | Isi |
+| --- | --- |
+| Dunia | 8 wilayah dan 7 elemen |
+| Karakter | 128 entri dan 131 set skill beserta konstelasi |
+| Perlengkapan | 259 senjata dan 65 set artefak |
+| Persediaan | 413 makanan dan 535 material |
+| Musuh | 210 biasa, 78 elite, 50 world boss, 15 weekly boss |
+| Domain | 39 pintu masuk dengan 288 tantangan |
 
-## Feature Roadmap
+**Cek jumlah data di CMD.** Perintah ini menghitung isi setiap koleksi dan membandingkannya dengan metadata. Hasil `PASS` menandakan versi dan jumlah cocok. Akurasi isi game perlu diperiksa terpisah.
 
-### Infrastructure
+```cmd
+node -e "const d=require('./src/data/teyvat-archive-7.3.json'), a=require('node:assert/strict'), rows={}; for(const [k,v] of Object.entries(d)){if(Array.isArray(v)) rows[k]=v.length} rows.challenges=d.domains.flatMap(x=>x.challenges).length; for(const k of Object.keys(rows)) a.equal(rows[k],d.metadata.counts[k],k); a.equal(d.metadata.game_version,'7.3'); console.table(rows); console.log('PASS - Teyvat Archive 7.3 - Dataset counts verified')"
+```
 
-- [x] Project initialization
-- [x] Express server
-- [x] PostgreSQL configuration
-- [x] Sequelize database connection
-- [x] Health check endpoint
+Delapan karakter belum memiliki wilayah di sumber dan 31 musuh belum memiliki data drop. Lihat [batasan data dan aturan impor](docs/SYSTEM-DESIGN.md#impor-katalog) sebelum membuat seeder.
 
-### Authentication & Authorization
+</details>
 
-- [ ] User registration
-- [ ] User login
-- [ ] JWT access token
-- [ ] Refresh token
-- [ ] Role-based authorization
-- [ ] Logout
+## Mulai lokal
 
-### Core Features
+Siapkan Node.js, npm, Git, dan PostgreSQL. Lingkungan pengembangan awal menggunakan Node.js 22.18.0 dan npm 10.9.3.
 
-| Module | Create | Read | Update | Delete | Search |
-|---|---|---|---|---|---|
-| Regions | Pending | Pending | Pending | Pending | Pending |
-| Characters | Pending | Pending | Pending | Pending | Pending |
-| Foods | Pending | Pending | Pending | Pending | Pending |
-| Weapons | Pending | Pending | Pending | Pending | Pending |
-| Artifacts | Pending | Pending | Pending | Pending | Pending |
+**1. Siapkan proyek** di Windows CMD. Jika sudah punya salinan lokal, buka folder yang berisi `package.json` dan lewati dua baris pertama.
 
-### Documentation & Deployment
+```cmd
+git clone https://github.com/Noryy17/0108_TeyvatArchive_PWS.git
+cd 0108_TeyvatArchive_PWS
+npm ci
+if not exist .env copy .env.example .env
+```
 
-- [ ] Software Requirements Specification
-- [ ] System Design
-- [ ] Entity Relationship Diagram
-- [ ] Use Case Diagram
-- [ ] Swagger documentation
-- [ ] API testing
-- [ ] Supabase integration
-- [ ] Vercel deployment
+**2. Siapkan database.** Buat database berikut sekali melalui pgAdmin atau psql jika belum ada.
 
+```sql
+CREATE DATABASE teyvat_archive;
+```
 
-## API Testing & Evidence
+Isi `DB_USER` dan `DB_PASSWORD` di `.env` sesuai akun PostgreSQL lokal. [Contoh konfigurasi](.env.example) menggunakan host `localhost`, port database `5432`, dan port aplikasi `3000`. Simpan kredensial hanya di komputer lokal.
 
-### Server and Database Connection
+**3. Sinkronkan tabel dan jalankan server.**
 
-The Express server successfully starts after
-establishing a connection with PostgreSQL.
+```cmd
+npm run db:sync
+npm run dev
+```
 
-![Server Startup](docs/screenshots/01-server-startup.png)
+Sinkronisasi menyiapkan tabel dari model Sequelize. Katalog JSON tetap berada di file lokal. Gunakan `npm start` untuk menjalankan server tanpa nodemon.
 
-### Root Endpoint
+## Endpoint
 
-- Method: GET
-- Endpoint: /
-- Status: 200 OK
+Buka alamat berikut di browser atau Postman setelah server menampilkan pesan koneksi berhasil.
 
-![Root Endpoint](docs/screenshots/02-root-endpoint.png)
+| Metode | Alamat lokal | Respons sukses |
+| --- | --- | --- |
+| GET | [`/`](http://localhost:3000/) | `200` · Pesan sambutan dan versi API `1.0.0` |
+| GET | [`/api/health`](http://localhost:3000/api/health) | `200` · `{"success":true,"status":"online"}` |
 
-### Health Check
+Health check menunjukkan bahwa Express merespons. Server memeriksa koneksi PostgreSQL saat mulai berjalan, tanpa mengulang pemeriksaan itu pada setiap panggilan health check.
 
-- Method: GET
-- Endpoint: /api/health
-- Status: 200 OK
+## Bukti pengujian
 
-![Health Check](docs/screenshots/03-health-check.png)
+Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 
+| Server dan koneksi PostgreSQL | Tabel database |
+| :---: | :---: |
+| [![Terminal menampilkan koneksi PostgreSQL dan server aktif](docs/screenshots/01-server-startup.png)](docs/screenshots/01-server-startup.png) | [![Daftar tabel PostgreSQL hasil sinkronisasi](docs/screenshots/04-database-tables.png)](docs/screenshots/04-database-tables.png) |
+| **GET /** | **GET /api/health** |
+| [![Pesan sambutan API](docs/screenshots/02-root-endpoint.png)](docs/screenshots/02-root-endpoint.png) | [![Status online dari health check](docs/screenshots/03-health-check.png)](docs/screenshots/03-health-check.png) |
 
-## Weekly Development Progress
+## Progres
 
-### Week 1 | 14–20 December 2026
+- [x] Menyiapkan Express, koneksi PostgreSQL, dan dua endpoint dasar.
+- [x] Mendefinisikan delapan model beserta relasi dan skrip sinkronisasi.
+- [x] Menyusun [desain sistem dan ERD](docs/SYSTEM-DESIGN.md), mengarsipkan dataset 7.3, serta mendokumentasikan pengujian awal.
+- [ ] **Berikutnya** — register, login, access token JWT, refresh token, logout, dan pemeriksaan peran.
+- [ ] Menyusun seeder, validasi input, penanganan error, serta operasi tambah, baca, ubah, hapus, dan pencarian untuk wilayah, karakter, makanan, senjata, dan artefak.
+- [ ] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
+- [ ] Melengkapi SRS, diagram use case, dokumentasi Swagger, dan pengujian Postman.
+- [ ] Menguji deployment aplikasi di Vercel dengan PostgreSQL di Supabase.
 
-| Date | Activity | Status |
-|---|---|---|
-| 16 Dec 2026 | GitHub repository initialization | Completed |
+<details>
+<summary><b>Jurnal pengembangan</b></summary>
 
-### Week 2 | 21–27 December 2026
+| Tanggal | Perubahan |
+| --- | --- |
+| 16 Desember 2026 | Inisialisasi repository. |
+| 21 Desember 2026 | Setup backend, konfigurasi database, root dan health check, dokumentasi arsitektur, serta bukti pengujian awal. |
+| 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, serta persiapan file autentikasi. |
 
-| Date | Activity | Status |
-|---|---|---|
-| 21 Dec 2026 | Backend initialization and dependencies | Completed |
-| 21 Dec 2026 | Express server configuration | Completed |
-| 21 Dec 2026 | PostgreSQL and Sequelize connection | Completed |
-| 21 Dec 2026 | Project overview and feature roadmap | Completed |
-| 21 Dec 2026 | System architecture design | Completed |
-| 21 Dec 2026 | Initial API testing and documentation | Completed |
+</details>
 
-### Upcoming Development
+## Sumber dan kredit
 
-- Database models and relationships
-- Authentication and authorization
-- CRUDS implementation
-- Input validation and error handling
-- Swagger API documentation
-- Supabase and Vercel deployment
+Data komunitas diolah dari [theBowja/genshin-db](https://github.com/theBowja/genshin-db/tree/9388a11633b8a1d286b78742f4c93635cf7d8b89) dan [genshin-db-dist](https://github.com/theBowja/genshin-db-dist/tree/005ae9d5174620f2dc82da2aeed4a5d3fce64ef1/data/gzips) rilis `v5.2.17`. Versi game mengikuti label sumber. Rincian asal dan lisensi tersedia pada bagian `metadata` dan `credits` di JSON.
+
+Proyek akademik independen. Genshin Impact dan materi game terkait merupakan milik pemegang hak masing-masing. Banner menggunakan gambar pilihan pengelola proyek dengan animasi tambahan pada langit, bunga, dan air.
+
+---
+
+<div align="center">
+  <b>Pengembangan Web Service</b> · Universitas Muhammadiyah Yogyakarta<br>
+  <a href="https://github.com/Noryy17">Noryy17</a>　✦　<a href="docs/DESIGN-SYSTEM.md">Panduan visual</a>　✦　<a href="#mulai-lokal">Mulai lokal</a>
+</div>
