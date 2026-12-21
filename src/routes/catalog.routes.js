@@ -308,6 +308,11 @@ for (const [resource, model] of Object.entries(catalogs)) {
 
         if (!row) return missing(res);
 
+        const characterKey = model === Region ? 'region_id' : model === Element ? 'element_id' : null;
+        if (characterKey && await Character.findOne({ where: { [characterKey]: row.id }, attributes: ['id'] })) {
+            return res.status(409).json({ success: false, message: 'Data masih digunakan oleh karakter.' });
+        }
+
         await row.destroy();
 
         res.json({
