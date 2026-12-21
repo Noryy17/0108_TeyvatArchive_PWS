@@ -125,3 +125,31 @@ establishing a connection with PostgreSQL.
 
 ![Health Check](docs/screenshots/03-health-check.png)
 
+
+## Weekly Development Progress
+
+### Week 1 | 14–20 December 2026
+
+| Date | Activity | Status |
+|---|---|---|
+| 16 Dec 2026 | GitHub repository initialization | Completed |
+
+### Week 2 | 21–27 December 2026
+
+| Date | Activity | Status |
+|---|---|---|
+| 21 Dec 2026 | Backend initialization and dependencies | Completed |
+| 21 Dec 2026 | Express server configuration | Completed |
+| 21 Dec 2026 | PostgreSQL and Sequelize connection | Completed |
+| 21 Dec 2026 | Project overview and feature roadmap | Completed |
+| 21 Dec 2026 | System architecture design | Completed |
+| 21 Dec 2026 | Initial API testing and documentation | Completed |
+
+### Upcoming Development
+
+- Database models and relationships
+- Authentication and authorization
+- CRUDS implementation
+- Input validation and error handling
+- Swagger API documentation
+- Supabase and Vercel deployment
