@@ -34,3 +34,67 @@ Pengembangan Web Service, Universitas Muhammadiyah Yogyakarta.
 ## Development Status
 
 Currently in active development.
+
+
+## Tech Stack
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?style=flat-square&logo=sequelize&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | REST API framework |
+| PostgreSQL | Relational database |
+| Sequelize | Object Relational Mapping |
+| JWT | Authentication |
+| Bcrypt | Password hashing |
+| Swagger | API documentation |
+| Postman | API testing |
+| Supabase | Cloud database |
+| Vercel | API deployment |
+
+## Feature Roadmap
+
+### Infrastructure
+
+- [x] Project initialization
+- [x] Express server
+- [x] PostgreSQL configuration
+- [x] Sequelize database connection
+- [x] Health check endpoint
+
+### Authentication & Authorization
+
+- [ ] User registration
+- [ ] User login
+- [ ] JWT access token
+- [ ] Refresh token
+- [ ] Role-based authorization
+- [ ] Logout
+
+### Core Features
+
+| Module | Create | Read | Update | Delete | Search |
+|---|---|---|---|---|---|
+| Regions | Pending | Pending | Pending | Pending | Pending |
+| Characters | Pending | Pending | Pending | Pending | Pending |
+| Foods | Pending | Pending | Pending | Pending | Pending |
+| Weapons | Pending | Pending | Pending | Pending | Pending |
+| Artifacts | Pending | Pending | Pending | Pending | Pending |
+
+### Documentation & Deployment
+
+- [ ] Software Requirements Specification
+- [ ] System Design
+- [ ] Entity Relationship Diagram
+- [ ] Use Case Diagram
+- [ ] Swagger documentation
+- [ ] API testing
+- [ ] Supabase integration
+- [ ] Vercel deployment
