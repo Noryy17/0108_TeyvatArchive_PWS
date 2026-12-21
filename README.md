@@ -98,3 +98,30 @@ Currently in active development.
 - [ ] API testing
 - [ ] Supabase integration
 - [ ] Vercel deployment
+
+
+## API Testing & Evidence
+
+### Server and Database Connection
+
+The Express server successfully starts after
+establishing a connection with PostgreSQL.
+
+![Server Startup](docs/screenshots/01-server-startup.png)
+
+### Root Endpoint
+
+- Method: GET
+- Endpoint: /
+- Status: 200 OK
+
+![Root Endpoint](docs/screenshots/02-root-endpoint.png)
+
+### Health Check
+
+- Method: GET
+- Endpoint: /api/health
+- Status: 200 OK
+
+![Health Check](docs/screenshots/03-health-check.png)
+
