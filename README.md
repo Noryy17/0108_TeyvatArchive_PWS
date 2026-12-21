@@ -12,7 +12,7 @@ Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap keb
 
 <img src="docs/assets/teyvat-index.png" width="100%" alt="Arsip 7.3 berisi 128 karakter, 259 senjata, 535 material, dan 39 domain.">
 
-**Status pengembangan** · Dua endpoint dasar sudah berjalan. Katalog versi 7.3 bisa ditelusuri di [dataset lokal](src/data/teyvat-archive-7.3.json). Impor ke PostgreSQL dan endpoint katalog masih dalam pengembangan.
+**Status pengembangan** · Dua endpoint dasar dan lima [endpoint autentikasi](docs/AUTH.md) sudah tersedia. Katalog versi 7.3 bisa ditelusuri di [dataset lokal](src/data/teyvat-archive-7.3.json). Impor ke PostgreSQL dan endpoint katalog masih dalam pengembangan.
 
 ## Catatan petualang
 
@@ -89,11 +89,12 @@ Isi `DB_USER` dan `DB_PASSWORD` di `.env` sesuai akun PostgreSQL lokal. [Contoh 
 **3. Sinkronkan tabel dan jalankan server.**
 
 ```cmd
+node src/scripts/init-auth.js
 npm run db:sync
 npm run dev
 ```
 
-Sinkronisasi menyiapkan tabel dari model Sequelize. Katalog JSON tetap berada di file lokal. Gunakan `npm start` untuk menjalankan server tanpa nodemon.
+Skrip inisialisasi menambahkan `JWT_SECRET` ke `.env` lokal jika belum ada. Sinkronisasi menyiapkan tabel dari model Sequelize. Katalog JSON tetap berada di file lokal. Gunakan `npm start` untuk menjalankan server tanpa nodemon.
 
 ## Endpoint
 
@@ -106,7 +107,21 @@ Buka alamat berikut di browser atau Postman setelah server menampilkan pesan kon
 
 Health check menunjukkan bahwa Express merespons. Server memeriksa koneksi PostgreSQL saat mulai berjalan, tanpa mengulang pemeriksaan itu pada setiap panggilan health check.
 
+### Autentikasi
+
+| Metode | Route | Akses |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Publik · username, email, password |
+| POST | `/api/auth/login` | Publik · email, password |
+| GET | `/api/auth/me` | Bearer access token |
+| POST | `/api/auth/refresh` | Refresh token di body JSON |
+| POST | `/api/auth/logout` | Bearer access token |
+
+[Panduan autentikasi dan pengujian](docs/AUTH.md) · [Koleksi Postman](docs/postman/Teyvat-Auth.postman_collection.json)
+
 ## Bukti pengujian
+
+Untuk menguji login, profil, rotasi token, dan logout, nyalakan PostgreSQL lokal lalu jalankan `npm run test:auth` dari folder proyek. [Cara menyimpan screenshot hasil tes](docs/AUTH.md#uji-otomatis-di-cmd).
 
 Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 
@@ -121,7 +136,8 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 - [x] Menyiapkan Express, koneksi PostgreSQL, dan dua endpoint dasar.
 - [x] Mendefinisikan delapan model beserta relasi dan skrip sinkronisasi.
 - [x] Menyusun [desain sistem dan ERD](docs/SYSTEM-DESIGN.md), mengarsipkan dataset 7.3, serta mendokumentasikan pengujian awal.
-- [ ] **Berikutnya** — register, login, access token JWT, refresh token, logout, dan pemeriksaan peran.
+- [x] Register, login, profil, JWT, rotasi refresh token, logout, middleware peran, dan tes integrasi lokal.
+- [ ] Pasang pemeriksaan peran pada endpoint pengelolaan katalog.
 - [ ] Menyusun seeder, validasi input, penanganan error, serta operasi tambah, baca, ubah, hapus, dan pencarian untuk wilayah, karakter, makanan, senjata, dan artefak.
 - [ ] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
 - [ ] Melengkapi SRS, diagram use case, dokumentasi Swagger, dan pengujian Postman.
@@ -134,7 +150,7 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 | --- | --- |
 | 16 Desember 2026 | Inisialisasi repository. |
 | 21 Desember 2026 | Setup backend, konfigurasi database, root dan health check, dokumentasi arsitektur, serta bukti pengujian awal. |
-| 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, serta persiapan file autentikasi. |
+| 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, autentikasi, dan tes integrasi. |
 
 </details>
 

@@ -2,7 +2,7 @@
 
 # System Design
 
-**Teyvat Archive** menyimpan katalog Genshin Impact dalam satu snapshot JSON. Aplikasi Express saat ini menyediakan dua endpoint dasar. Model PostgreSQL sudah didefinisikan, sedangkan proses impor katalog dan autentikasi masih dalam tahap pengembangan.
+**Teyvat Archive** menyimpan katalog Genshin Impact dalam satu snapshot JSON. Aplikasi Express menyediakan dua endpoint dasar dan lima endpoint autentikasi. PostgreSQL menyimpan akun dan sesi. Katalog masih menunggu implementasi seeder.
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
@@ -17,6 +17,11 @@ flowchart TD
     U["Browser atau Postman"] --> E
     E --> R["GET /"]
     E --> H["GET /api/health"]
+    E --> A["Auth routes · /api/auth"]
+    A --> T["Validasi dan pemeriksaan sesi sesuai route"]
+    T --> K["Auth controller"]
+    K --> M
+    K --> J
     R --> J["Respons JSON"]
     H --> J
     D["npm run db:sync"] --> M["Delapan model Sequelize"]
@@ -33,7 +38,7 @@ Pembagian tanggung jawab pada kode saat ini ditunjukkan di bawah ini.
 | Proses | Tanggung jawab | Batas |
 | --- | --- | --- |
 | [Startup](../src/server.js) | Memuat konfigurasi, menjalankan `sequelize.authenticate()`, lalu membuka port. | Jika autentikasi database gagal, proses berhenti dengan kode 1. |
-| [HTTP](../src/app.js) | Menjalankan CORS, membaca body JSON, dan merespons dua route publik. | Health check tidak melakukan query baru. |
+| [HTTP](../src/app.js) | Menjalankan CORS, membaca body JSON, merespons dua route dasar, dan meneruskan permintaan autentikasi. | Health check tidak melakukan query baru. |
 | [Sinkronisasi](../src/scripts/sync-database.js) | Memuat relasi, menguji koneksi, memanggil `sequelize.sync()`, lalu menutup koneksi. | Tidak mengisi tabel dengan data katalog. |
 
 [Validasi snapshot](../README.md#catatan-petualang) dapat dijalankan tanpa PostgreSQL. Pengujian ini memeriksa data di file, terpisah dari pengujian HTTP.
@@ -166,12 +171,16 @@ Untuk satu talent dari level 1 ke 10, jumlahkan biaya level tujuan 2 sampai 10. 
 
 ## Rancangan autentikasi
 
-**Status** · Model User dan RefreshToken sudah ada. Controller, route, middleware, dan utilitas token masih berupa file kosong. Diagram berikut menggambarkan perilaku yang dituju.
+Lima [route autentikasi](AUTH.md) sudah terpasang. Middleware membaca sesi dan peran dari PostgreSQL pada setiap permintaan yang dilindungi.
 
 - Registrasi memvalidasi input, menyimpan hash bcrypt, dan menetapkan peran awal `user` di server.
-- Login memeriksa kredensial dan menghasilkan access token JWT serta refresh token. Simpan hash refresh token dan masa berlakunya.
-- Refresh memeriksa masa berlaku dan pencabutan, lalu merotasi token. Logout mencabut refresh token terkait.
+- Login memeriksa kredensial dan menghasilkan access token JWT serta refresh token. Server hanya menyimpan hash refresh token dan metadata sesi. JWT berisi ID pengguna dan ID sesi.
+- Refresh memeriksa masa berlaku dan pencabutan, lalu merotasi token. Rotasi mencabut sesi lama dan membuat pengganti dengan batas kedaluwarsa semula dalam satu transaksi. Logout mencabut sesi aktif sehingga kedua token terkait ditolak.
 - Untuk mutasi katalog, usulan awal membatasi akses ke peran `admin`. Jangan mengirim hash atau rahasia melalui respons maupun dokumentasi.
+
+### Rancangan endpoint katalog
+
+Contoh berikut menunjukkan penggunaan middleware kelak pada route karakter yang belum diimplementasikan.
 
 ```mermaid
 sequenceDiagram
