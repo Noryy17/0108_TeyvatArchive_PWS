@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 
+const authRoutes = require('./routes/auth.routes');
+
 const app = express();
 
 app.use(cors());
@@ -19,6 +21,21 @@ app.get('/api/health', (req, res) => {
         success: true,
         status: 'online'
     });
+});
+
+app.use('/api/auth', authRoutes);
+
+// Return JSON without exposing database errors, request bodies or hashes.
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ success: false, message: 'JSON tidak valid.' });
+    }
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ success: false, message: 'Body terlalu besar.' });
+    }
+    console.error('Request failed:', err.name);
+    return res.status(500).json({ success: false, message: 'Terjadi kesalahan server.' });
 });
 
 module.exports = app;
