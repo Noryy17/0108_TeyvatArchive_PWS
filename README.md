@@ -1,5 +1,7 @@
 # Teyvat Archive
+## System Design
 
+[View System Design](docs/SYSTEM-DESIGN.md)
 > A RESTful API for exploring and managing the world of Teyvat.
 
 ![Status](https://img.shields.io/badge/Status-In_Development-D4A373?style=flat-square)
