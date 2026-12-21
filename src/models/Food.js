@@ -7,6 +7,7 @@ const Food = sequelize.define('Food', {
         primaryKey: true,
         autoIncrement: true
     },
+    source_id: { type: DataTypes.INTEGER, unique: true, allowNull: true },
     name: {
         type: DataTypes.STRING(100),
         allowNull: false
