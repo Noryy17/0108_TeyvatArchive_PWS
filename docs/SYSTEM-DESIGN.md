@@ -2,7 +2,7 @@
 
 # System Design
 
-**Teyvat Archive** menyimpan katalog Genshin Impact dalam satu snapshot JSON. Aplikasi Express menyediakan dua endpoint dasar dan lima endpoint autentikasi. PostgreSQL menyimpan akun dan sesi. Katalog masih menunggu implementasi seeder.
+**Teyvat Archive** menggunakan PostgreSQL untuk akun, sesi, dan enam koleksi katalog. Express membaca nama skill dan konstelasi dari snapshot JSON 7.3 berdasarkan identitas sumber karakter.
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
@@ -26,7 +26,13 @@ flowchart TD
     H --> J
     D["npm run db:sync"] --> M["Delapan model Sequelize"]
     M --> P[("PostgreSQL")]
-    F["Snapshot JSON 7.3"] --> V["Validasi lokal dengan Node.js"]
+    F["Snapshot JSON 7.3"] --> V["npm run db:seed"]
+    V --> M
+    E --> L["Katalog · /api"]
+    L --> M
+    F --> I["Indeks skill dan konstelasi"]
+    L --> I
+    L --> J
     classDef navy fill:#07152E,stroke:#B9E5FF,color:#F0F7FF
     classDef blue fill:#DEEFFD,stroke:#3B709B,color:#07152E
     class E,P,F navy
@@ -38,7 +44,7 @@ Pembagian tanggung jawab pada kode saat ini ditunjukkan di bawah ini.
 | Proses | Tanggung jawab | Batas |
 | --- | --- | --- |
 | [Startup](../src/server.js) | Memuat konfigurasi, menjalankan `sequelize.authenticate()`, lalu membuka port. | Jika autentikasi database gagal, proses berhenti dengan kode 1. |
-| [HTTP](../src/app.js) | Menjalankan CORS, membaca body JSON, merespons dua route dasar, dan meneruskan permintaan autentikasi. | Health check tidak melakukan query baru. |
+| [HTTP](../src/app.js) | Menjalankan CORS, membaca body JSON, merespons dua route dasar, dan meneruskan permintaan autentikasi dan katalog. | Health check tidak melakukan query baru. |
 | [Sinkronisasi](../src/scripts/sync-database.js) | Memuat relasi, menguji koneksi, memanggil `sequelize.sync()`, lalu menutup koneksi. | Tidak mengisi tabel dengan data katalog. |
 
 [Validasi snapshot](../README.md#catatan-petualang) dapat dijalankan tanpa PostgreSQL. Pengujian ini memeriksa data di file, terpisah dari pengujian HTTP.
@@ -121,7 +127,7 @@ Nama wilayah dan elemen unik. Empat model katalog dengan atribut `rarity` memval
 
 ## Impor katalog
 
-**Rancangan seeder.** File [teyvat-archive-7.3.json](../src/data/teyvat-archive-7.3.json) sudah tersedia. Langkah setelah validasi berikut belum diimplementasikan.
+[Seeder katalog](../src/scripts/seed-catalog.js) membaca [teyvat-archive-7.3.json](../src/data/teyvat-archive-7.3.json) saat menjalankan `npm run db:seed` di PostgreSQL lokal.
 
 ```mermaid
 flowchart LR
@@ -134,18 +140,20 @@ flowchart LR
     F -->|Gagal| H["Rollback"]
 ```
 
-1. Baca snapshot sebagai data. Cocokkan versi, ukuran koleksi, dan referensi ID sebelum menulis ke database.
-2. Tambahkan identitas sumber unik per koleksi melalui migrasi atau tabel pemetaan. Gunakan pasangan koleksi dan `source_id` agar impor ulang dapat memperbarui entri yang sama tanpa menduplikasi data.
-3. Masukkan wilayah dan elemen lebih dahulu, lalu cocokkan nama dengan ID lokal. Jangan menyalin ID dari JSON ke primary key otomatis.
-4. Pisahkan entri dengan relasi wajib yang belum lengkap dan tampilkan alasannya. Jalankan penulisan entri valid dalam transaksi, lalu laporkan jumlah yang masuk, berubah, dan tertunda.
-5. Sebelum mengaktifkan API katalog, uji impor dua kali dan pastikan jumlah baris tidak bertambah pada impor kedua.
+Seeder memeriksa versi dan jumlah entri, lalu menyimpan wilayah serta elemen berdasarkan nama. Dalam transaksi yang sama, seeder mencocokkan relasi dan mengimpor karakter, senjata, makanan, serta artefak berdasarkan `source_id` unik per tabel. Karakter tanpa wilayah atau elemen masuk daftar tertunda. Untuk menguji impor ulang dengan sumber dan data yang sama, pastikan `added` dan `changed` bernilai nol.
+
+### Skill dan konstelasi
+
+[Route katalog](../src/routes/catalog.routes.js) membangun dua indeks saat modul dimuat. Untuk `GET /api/characters/:id/skills`, server mencari karakter dengan ID lokal di PostgreSQL. Nilai `source_id` karakter menunjuk ke daftar `skill_set_ids` di snapshot. Setiap ID dalam daftar itu menunjuk ke satu entri `skill_sets`. Urutan set mengikuti urutan pada karakter.
+
+Contohnya, Anastasya memiliki `source_id` karakter `10000149` dan set skill `14901`. Nama di respons mengikuti nama karakter di PostgreSQL. Karakter lokal tanpa pasangan di snapshot mendapat `skill_sets: []`. Setelah mengganti snapshot, mulai ulang aplikasi agar indeks dimuat kembali.
 
 ### Pemetaan dan kualitas data
 
 | Kondisi snapshot | Keputusan desain yang diusulkan |
 | --- | --- |
 | 8 karakter tidak memiliki wilayah. Empat di antaranya juga tidak memiliki elemen tetap. | Tunda entri tersebut selama kedua foreign key masih wajib. Jangan menciptakan wilayah atau elemen fiktif. |
-| Aether dan Lumine berbagi set skill per elemen. | Hubungkan Character dan SkillSet melalui tabel penghubung. |
+| Aether dan Lumine berbagi set skill per elemen. | Indeks mempertahankan beberapa set per karakter. Keduanya masih menunggu kelengkapan relasi untuk impor. |
 | Manekin dan Manekina tidak memiliki data skill atau biaya lengkap. | Kembalikan status data belum tersedia dan hindari hasil kalkulasi palsu. |
 | 31 musuh memiliki `drops: null`. | Pertahankan perbedaan antara data belum diketahui dan daftar drop kosong. |
 | 39 pintu masuk memuat 288 tantangan. | Simpan jadwal dan hadiah pada tingkat tantangan. |
@@ -176,18 +184,18 @@ Lima [route autentikasi](AUTH.md) sudah terpasang. Middleware membaca sesi dan p
 - Registrasi memvalidasi input, menyimpan hash bcrypt, dan menetapkan peran awal `user` di server.
 - Login memeriksa kredensial dan menghasilkan access token JWT serta refresh token. Server hanya menyimpan hash refresh token dan metadata sesi. JWT berisi ID pengguna dan ID sesi.
 - Refresh memeriksa masa berlaku dan pencabutan, lalu merotasi token. Rotasi mencabut sesi lama dan membuat pengganti dengan batas kedaluwarsa semula dalam satu transaksi. Logout mencabut sesi aktif sehingga kedua token terkait ditolak.
-- Untuk mutasi katalog, usulan awal membatasi akses ke peran `admin`. Jangan mengirim hash atau rahasia melalui respons maupun dokumentasi.
+- Middleware membatasi operasi tulis katalog ke peran `admin`. Jangan mengirim hash atau rahasia melalui respons maupun dokumentasi.
 
-### Rancangan endpoint katalog
+### Akses endpoint katalog
 
-Contoh berikut menunjukkan penggunaan middleware kelak pada route karakter yang belum diimplementasikan.
+Semua operasi baca katalog bersifat publik. Berikut alur pembuatan karakter oleh admin.
 
 ```mermaid
 sequenceDiagram
     participant C as Client
     participant R as Route Express
     participant M as Middleware
-    participant A as Controller
+    participant A as Handler katalog
     participant P as PostgreSQL
     C->>R: POST /api/characters
     R->>M: Periksa access token dan peran
