@@ -322,6 +322,42 @@ for (const [resource, model] of Object.entries(catalogs)) {
     });
 }
 
+// Skill dan konstelasi mengikuti source_id, bukan nama atau ID lokal.
+const snapshot = require('../data/teyvat-archive-7.3.json');
+const skillIdsByCharacter = new Map(
+    snapshot.characters.map(c => [c.source_id, c.skill_set_ids])
+);
+const skillsById = new Map(
+    snapshot.skill_sets.map(({ source_id, element_name, skills, constellations }) => [
+        source_id, { source_id, element_name, skills, constellations }
+    ])
+);
+
+router.get('/characters/:id/skills', async (req, res) => {
+    const character = await Character.findByPk(integer(req.params.id), {
+        attributes: ['id', 'name', 'source_id']
+    });
+
+    if (!character) {
+        return res.status(404).json({
+            success: false,
+            message: 'Karakter tidak ditemukan.'
+        });
+    }
+
+    const ids = skillIdsByCharacter.get(character.source_id) ?? [];
+    const sets = ids.map(id => skillsById.get(id)).filter(Boolean);
+
+    res.json({
+        success: true,
+        data: {
+            id: character.id,
+            name: character.name,
+            skill_sets: sets
+        }
+    });
+});
+
 // ERROR HANDLING
 router.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
