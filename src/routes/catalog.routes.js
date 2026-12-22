@@ -15,6 +15,7 @@ const authorizeRole = require('../middlewares/authorizeRole');
 
 const { badRequest, integer } = require('../validators/catalog');
 const materialRoutes = require('./materials.routes');
+const enemyRoutes = require('./enemies.routes');
 
 const router = express.Router();
 const admin = authorizeRole('admin');
@@ -344,6 +345,7 @@ router.get('/characters/:id/skills', async (req, res) => {
 });
 
 router.use(materialRoutes);
+router.use(enemyRoutes);
 
 // ERROR HANDLING
 router.use((err, req, res, next) => {
