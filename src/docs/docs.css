@@ -1,0 +1,61 @@
+body { background: #f0f7ff; }
+.swagger-ui .wrapper { max-width: 1160px; }
+.swagger-ui .information-container {
+    max-width: none;
+    padding-inline: max(20px, calc((100% - 1120px) / 2));
+    background: #07152e;
+    background-image: linear-gradient(90deg, #07152e 0%, #0b2550 45%, transparent 73%),
+                      url('./moon.webp');
+    background-position: center, right 45%;
+    background-repeat: no-repeat;
+    background-size: cover, 55% auto;
+}
+.swagger-ui .info { margin: 0; padding: 44px 0 40px; max-width: 55%; }
+.swagger-ui .info::before {
+    content: '✦   GENSHIN IMPACT    /    REST API';
+    color: #b9e5ff;
+    font: 700 12px/1.5 system-ui, sans-serif;
+    letter-spacing: .18em;
+}
+.swagger-ui .info .title {
+    color: #f0f7ff;
+    font: 500 clamp(36px, 5vw, 58px)/1.2 Georgia, serif;
+    margin: 10px 0 16px;
+}
+.swagger-ui .info .title small { background: #123971; top: -4px; }
+.swagger-ui .info .title small.version-stamp { background: #126157; }
+.swagger-ui .info .title small pre { font-size: 12px; }
+.swagger-ui .info .base-url, .swagger-ui .info .url { display: none; }
+.swagger-ui .info p { color: #f0f7ff; font: 15px/1.55 system-ui, sans-serif; margin: 12px 0; }
+.swagger-ui .info p:last-child { margin-bottom: 0; }
+.swagger-ui .info a, .swagger-ui .info a:hover { color: #b9e5ff; text-decoration: underline; }
+.swagger-ui .scheme-container { margin-bottom: 12px; box-shadow: 0 1px 0 #cedeee; }
+.swagger-ui .btn.authorize { color: #123971; border-color: #123971; }
+.swagger-ui .btn.authorize svg { fill: #123971; }
+.swagger-ui .filter-container .operation-filter-input {
+    background: white;
+    border: 1px solid #afc6dc;
+    border-radius: 6px;
+}
+.swagger-ui .opblock-tag {
+    color: #07152e;
+    border-color: #c7d9ea;
+    font: 600 20px/1.4 system-ui, sans-serif;
+}
+.swagger-ui .opblock-tag:hover { background: #deeffd; }
+.swagger-ui .opblock .opblock-summary-path { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+    .swagger-ui .information-container {
+        background-image: linear-gradient(0deg, #07152e 0%, #07152e 52%, transparent 83%), url('./moon.webp');
+        background-position: center, top center;
+        background-size: cover, 100% auto;
+    }
+    .swagger-ui .info { max-width: none; padding: clamp(170px, 48vw, 300px) 0 24px; }
+    .swagger-ui .info .title { font-size: 34px; }
+    .swagger-ui .info p { font-size: 14px; }
+    .swagger-ui .scheme-container .schemes { flex-wrap: wrap; gap: 14px; }
+    .swagger-ui .opblock .opblock-summary { flex-wrap: wrap; }
+    .swagger-ui .opblock .opblock-summary-control { flex-wrap: wrap; gap: 5px; min-width: 0; }
+    .swagger-ui .opblock .opblock-summary-path { font-size: 13px; max-width: 100%; }
+    .swagger-ui .opblock .opblock-summary-description { flex-basis: 100%; }
+}

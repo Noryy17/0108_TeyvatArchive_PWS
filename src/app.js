@@ -3,6 +3,7 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth.routes');
 const catalogRoutes = require('./routes/catalog.routes');
+const docs = require('./docs');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+app.use(docs);
 app.use('/api/auth', authRoutes);
 app.use('/api', catalogRoutes);
 
