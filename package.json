@@ -25,6 +25,8 @@
     "test:skills": "node --test --test-reporter=spec tests/skills.test.js",
     "test:materials": "node --test --test-reporter=spec tests/materials.test.js",
     "test:enemies": "node --test --test-reporter=spec tests/enemies.test.js",
-    "test:domains": "node --test --test-reporter=spec tests/domains.test.js"
+    "test:domains": "node --test --test-reporter=spec tests/domains.test.js",
+    "test:docs": "node --test --test-reporter=spec tests/docs.test.js",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec"
   }
 }
