@@ -21,6 +21,7 @@
     "db:sync": "node src/scripts/sync-database.js",
     "test:auth": "node src/scripts/init-auth.js && node --test --test-reporter=spec tests/auth.test.js",
     "db:seed": "node src/scripts/seed-catalog.js",
-    "test:catalog": "node --test --test-reporter=spec tests/catalog.test.js"
+    "test:catalog": "node --test --test-reporter=spec tests/catalog.test.js",
+    "test:skills": "node --test --test-reporter=spec tests/skills.test.js"
   }
 }
