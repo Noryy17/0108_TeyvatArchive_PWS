@@ -1,4 +1,5 @@
 const express = require('express');
+const { withSources } = require('../utils/farming');
 const { Character } = require('../models');
 const snapshot = require('../data/teyvat-archive-7.3.json');
 const { materialsById, calculateCosts } = require('../utils/upgrade-costs');
@@ -38,7 +39,7 @@ router.get('/materials/:id', (req, res) => {
     res.json({ success: true, data: material });
 });
 
-router.get('/characters/:id/materials', async (req, res) => {
+async function loadCosts(req, res, next) {
     const options = upgradeOptions(req.query);
     const row = await Character.findByPk(integer(req.params.id), {
         attributes: ['id', 'name', 'source_id']
@@ -67,7 +68,25 @@ router.get('/characters/:id/materials', async (req, res) => {
         });
     }
 
-    res.json({ success: true, data: { ...data, ...costs } });
+    res.locals.upgrade = { ...data, ...costs };
+    next();
+}
+
+router.get('/characters/:id/materials', loadCosts, (req, res) => {
+    res.json({ success: true, data: res.locals.upgrade });
+});
+
+router.get('/characters/:id/farming', loadCosts, (req, res) => {
+    const { id, name, available, skill_set_id, ascension, talent, total } = res.locals.upgrade;
+    res.json({
+        success: true,
+        data: {
+            id, name, available, skill_set_id,
+            ascension: { from: ascension.from, to: ascension.to },
+            talent: { from: talent.from, to: talent.to, count: talent.count },
+            total: { mora: total.mora, materials: total.materials.map(withSources) }
+        }
+    });
 });
 
 module.exports = router;

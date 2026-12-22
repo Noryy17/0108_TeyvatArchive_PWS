@@ -1,52 +1,29 @@
 const express = require('express');
-const { enemies, artifacts } = require('../data/teyvat-archive-7.3.json');
+const { describeRewards, enemiesByMaterial } = require('../utils/farming');
+const { enemies } = require('../data/teyvat-archive-7.3.json');
 const { materialsById } = require('../utils/upgrade-costs');
 const { badRequest, integer, checkQuery } = require('../validators/catalog');
 
 const router = express.Router();
 const enemiesById = new Map(enemies.map(e => [e.source_id, e]));
 const kinds = new Set(enemies.map(e => e.kind));
-const artifactNames = new Map(artifacts.map(a => [a.source_id, a.name]));
-const enemiesByMaterial = new Map();
-
-// Hanya catat relasi yang dinyatakan di snapshot. Null berarti data belum tersedia.
-for (const enemy of enemies) {
-    for (const id of enemy.drops?.material_ids ?? []) {
-        if (!enemiesByMaterial.has(id)) enemiesByMaterial.set(id, []);
-        enemiesByMaterial.get(id).push(enemy);
-    }
-}
 
 function summary({ drops, ...enemy }) {
     return { ...enemy, drops_available: drops !== null };
 }
 
-function describeDrops(drops) {
-    if (drops === null) return null;
-
-    return {
-        materials: drops.material_ids.map(material_id => {
-            const { name, rarity, type } = materialsById.get(material_id);
-            return { material_id, name, rarity, type };
-        }),
-        // Satu set artefak bisa muncul dalam beberapa rarity pada musuh yang sama.
-        artifacts: drops.artifacts.map(({ artifact_id, rarity }) => ({
-            artifact_id, name: artifactNames.get(artifact_id), rarity
-        }))
-    };
-}
-
-function list(req, res) {
+function list(req, res, weeklyOnly = false) {
     const q = req.query;
     const byMaterial = req.params.id !== undefined;
-    const allowed = ['page', 'limit', 'search', 'kind'];
+    const allowed = ['page', 'limit', 'search'];
+    if (!weeklyOnly) allowed.push('kind');
     if (!byMaterial) allowed.push('material_id');
     checkQuery(q, allowed);
 
     const page = integer(q.page ?? 1, 100000);
     const limit = integer(q.limit ?? 20, 100);
     const search = q.search?.trim().toLowerCase();
-    const kind = q.kind?.trim().toLowerCase();
+    const kind = weeklyOnly ? 'weekly_boss' : q.kind?.trim().toLowerCase();
     if (kind && !kinds.has(kind)) throw badRequest('Jenis musuh tidak valid.');
 
     const id = req.params.id ?? q.material_id;
@@ -74,19 +51,21 @@ function list(req, res) {
     });
 }
 
-router.get('/enemies', list);
-router.get('/materials/:id/enemies', list);
-
-router.get('/enemies/:id', (req, res) => {
+function detail(req, res, weeklyOnly = false) {
     const enemy = enemiesById.get(integer(req.params.id));
-    if (!enemy) {
+    if (!enemy || (weeklyOnly && enemy.kind !== 'weekly_boss')) {
         return res.status(404).json({ success: false, message: 'Musuh tidak ditemukan.' });
     }
 
     res.json({
         success: true,
-        data: { ...summary(enemy), drops: describeDrops(enemy.drops) }
+        data: { ...summary(enemy), drops: describeRewards(enemy.drops) }
     });
-});
+}
+
+router.get(['/enemies', '/materials/:id/enemies'], (req, res) => list(req, res));
+router.get('/enemies/:id', (req, res) => detail(req, res));
+router.get('/weekly-bosses', (req, res) => list(req, res, true));
+router.get('/weekly-bosses/:id', (req, res) => detail(req, res, true));
 
 module.exports = router;
