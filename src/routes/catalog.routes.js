@@ -13,6 +13,9 @@ const {
 const authenticate = require('../middlewares/authenticate');
 const authorizeRole = require('../middlewares/authorizeRole');
 
+const { badRequest, integer } = require('../validators/catalog');
+const materialRoutes = require('./materials.routes');
+
 const router = express.Router();
 const admin = authorizeRole('admin');
 
@@ -32,24 +35,6 @@ const weaponTypes = [
     'Bow',
     'Catalyst'
 ];
-
-function badRequest(message) {
-    const error = new Error(message);
-    error.status = 400;
-    return error;
-}
-
-function integer(value, max = 2147483647) {
-    const number = typeof value === 'string' && /^[0-9]+$/.test(value)
-        ? Number(value)
-        : value;
-
-    if (!Number.isInteger(number) || number < 1 || number > max) {
-        throw badRequest('Parameter angka tidak valid.');
-    }
-
-    return number;
-}
 
 function weaponType(value) {
     if (typeof value !== 'string') {
@@ -357,6 +342,8 @@ router.get('/characters/:id/skills', async (req, res) => {
         }
     });
 });
+
+router.use(materialRoutes);
 
 // ERROR HANDLING
 router.use((err, req, res, next) => {
