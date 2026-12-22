@@ -12,7 +12,9 @@ Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap keb
 
 <img src="docs/assets/teyvat-index.png" width="100%" alt="Arsip 7.3 berisi 128 karakter, 259 senjata, 535 material, dan 39 domain.">
 
-**Status pengembangan** · API menyediakan [autentikasi](docs/AUTH.md), enam koleksi katalog di PostgreSQL, serta [skill dan konstelasi karakter](#skill-dan-konstelasi). Server membaca detail skill dari [dataset lokal versi 7.3](src/data/teyvat-archive-7.3.json).
+**[Swagger UI lokal](http://localhost:3000/api-docs/)** · [Cara mencoba API](#coba-api-di-swagger-ui) · [Dataset 7.3](src/data/teyvat-archive-7.3.json)
+
+PostgreSQL menyimpan akun, sesi, dan enam koleksi katalog. API menghubungkan karakter dengan skill, biaya upgrade, drop musuh, serta jadwal domain dari dataset lokal.
 
 ## Catatan petualang
 
@@ -99,7 +101,32 @@ Skrip inisialisasi menambahkan `JWT_SECRET` ke `.env` lokal jika belum ada. Sink
 
 ## Endpoint
 
-Buka alamat berikut di browser atau Postman setelah server menampilkan pesan koneksi berhasil.
+Setelah `npm run dev` aktif, buka **[Swagger UI](http://localhost:3000/api-docs/)** atau [OpenAPI JSON](http://localhost:3000/openapi.json). Dokumentasi memuat 56 operasi pada 32 path. Jika kamu mengubah `PORT`, sesuaikan alamat lokalnya.
+
+### Coba API di Swagger UI
+
+1. Buka **Server** → **GET /api/health** → **Try it out** → **Execute**. Pastikan status HTTP `200` dan `status` bernilai `online`.
+2. Di **Karakter**, buka **GET /api/characters**, isi `source_id` dengan `10000149`, lalu jalankan permintaan. Catat `data[0].id` untuk Anastasya.
+3. Jalankan **GET /api/characters/{id}/farming** dengan ID lokal tersebut. Untuk menghitung tiga talent sekaligus, isi `talent_count` dengan `3`. Lihat `data.total.mora` dan `data.total.materials`.
+4. Untuk mencoba akses akun, gunakan **Autentikasi** → **register** lalu **login** dengan akun uji. Tempel hanya `data.accessToken` ke **Authorize** tanpa awalan `Bearer`. Jalankan **GET /api/auth/me**. Setelah selesai, jalankan **POST /api/auth/logout** dan bersihkan token di **Authorize**.
+
+Operasi tulis katalog memerlukan admin dan benar-benar mengubah database. Gunakan data uji. Jangan masukkan password, access token, refresh token atau isi header Authorization ke screenshot.
+
+### Katalog dan farming
+
+| Tujuan | Permintaan GET |
+| --- | --- |
+| Cari karakter, senjata, makanan, artefak, wilayah atau elemen | `/api/characters`, `/api/weapons`, `/api/foods`, `/api/artifacts`, `/api/regions`, `/api/elements` |
+| Hitung biaya sebagian | `/api/characters/{id}/materials?ascension_from=4&ascension_to=6&talent_from=8&talent_to=10` |
+| Lihat asal material dan biaya upgrade | `/api/characters/{id}/farming` |
+| Cari material | [Fairy Wormwood](http://localhost:3000/api/materials?search=Fairy%20Wormwood) |
+| Temukan musuh berdasarkan drop | [Shattered Stability Anchor](http://localhost:3000/api/materials/113093/enemies) |
+| Lihat hadiah boss mingguan | [Matrix of Eternally Transcendent Algorithms](http://localhost:3000/api/weekly-bosses/29170101) |
+| Temukan domain berdasarkan material dan hari | [Teachings of Charity pada Senin](http://localhost:3000/api/materials/104365/domains?day=Senin) |
+
+Enam koleksi PostgreSQL memakai `id` lokal. Material, musuh, boss mingguan, dan domain memakai `source_id` dataset. Perhitungan awal mencakup ascension tahap 0–6 dan satu talent level 1–10. EXP karakter dan senjata tidak termasuk. Nilai `null` pada jadwal atau drop berarti data belum tersedia.
+
+### Status server
 
 | Metode | Alamat lokal | Respons sukses |
 | --- | --- | --- |
@@ -136,9 +163,19 @@ Health check menunjukkan bahwa Express merespons. Server memeriksa koneksi Postg
 
 ## Bukti pengujian
 
-Setelah mengisi katalog, jalankan `npm run test:skills` untuk melihat tabel skill dan konstelasi Anastasya. Tes membuka server sementara dan hanya membaca database. Jalankan `npm run test:catalog` untuk menguji operasi katalog dengan data sementara.
+Jalankan `npm test` dari folder proyek setelah menyiapkan PostgreSQL lokal, konfigurasi autentikasi, dan data seed. Tes membuka server sementara sendiri. Tes autentikasi dan katalog memakai akun serta entri uji sementara.
 
-Untuk menguji login, profil, rotasi token, dan logout, nyalakan PostgreSQL lokal lalu jalankan `npm run test:auth` dari folder proyek. [Cara menyimpan screenshot hasil tes](docs/AUTH.md#uji-otomatis-di-cmd).
+| Perintah | Fokus |
+| --- | --- |
+| `npm run test:auth` | Login, JWT, sesi dan logout |
+| `npm run test:catalog` | CRUD, hak akses, pencarian dan pagination |
+| `npm run test:skills` | Skill dan konstelasi |
+| `npm run test:materials` | Biaya ascension dan talent |
+| `npm run test:enemies` | Musuh dan drop |
+| `npm run test:domains` | Jadwal, boss mingguan dan farming |
+| `npm run test:docs` | OpenAPI, aset Swagger UI, GET publik dan akses tanpa token |
+
+[Panduan bukti tes autentikasi](docs/AUTH.md#uji-otomatis-di-cmd)
 
 Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 
@@ -157,8 +194,9 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 - [x] Membatasi perubahan katalog ke akun admin.
 - [x] Menyusun seeder, validasi input, penanganan error, serta operasi tambah, baca, ubah, hapus, dan pencarian untuk wilayah, elemen, karakter, makanan, senjata, dan artefak.
 - [x] Menampilkan skill dan konstelasi karakter melalui API dan menguji responsnya.
-- [ ] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
-- [ ] Melengkapi SRS, diagram use case, dokumentasi Swagger, dan pengujian Postman.
+- [x] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
+- [x] Menyediakan Swagger UI, OpenAPI 3.0.3 dan pengujian dokumentasi melalui HTTP.
+- [ ] Melengkapi SRS, diagram use case dan pengujian Postman.
 - [ ] Menguji deployment aplikasi di Vercel dengan PostgreSQL di Supabase.
 
 <details>
@@ -170,6 +208,7 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 | 21 Desember 2026 | Setup backend, konfigurasi database, root dan health check, dokumentasi arsitektur, serta bukti pengujian awal. |
 | 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, autentikasi, dan tes integrasi. |
 | 22 Desember 2026 | Impor katalog, pengujian CRUD, serta endpoint skill dan konstelasi karakter. |
+| 22 Desember 2026 | Kalkulator material, drop musuh, domain, boss mingguan, farming, dan Swagger UI. |
 
 </details>
 

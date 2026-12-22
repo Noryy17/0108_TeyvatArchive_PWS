@@ -2,7 +2,7 @@
 
 # System Design
 
-**Teyvat Archive** menggunakan PostgreSQL untuk akun, sesi, dan enam koleksi katalog. Express membaca nama skill dan konstelasi dari snapshot JSON 7.3 berdasarkan identitas sumber karakter.
+**Teyvat Archive** menggunakan PostgreSQL untuk akun, sesi, dan enam koleksi katalog. Express menyajikan [Swagger UI](http://localhost:3000/api-docs/) dan menghubungkan karakter di database ke skill, biaya, serta sumber material di snapshot JSON 7.3.
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
@@ -15,6 +15,8 @@ flowchart TD
     C -->|Ya| E["Express mendengarkan di PORT"]
     C -->|Tidak| X["Catat error dan keluar"]
     U["Browser atau Postman"] --> E
+    E --> W["Swagger UI · /api-docs/"]
+    W --> O["GET /openapi.json"]
     E --> R["GET /"]
     E --> H["GET /api/health"]
     E --> A["Auth routes · /api/auth"]
@@ -30,7 +32,7 @@ flowchart TD
     V --> M
     E --> L["Katalog · /api"]
     L --> M
-    F --> I["Indeks skill dan konstelasi"]
+    F --> I["Skill, biaya, musuh dan domain"]
     L --> I
     L --> J
     classDef navy fill:#07152E,stroke:#B9E5FF,color:#F0F7FF
@@ -158,6 +160,17 @@ Contohnya, Anastasya memiliki `source_id` karakter `10000149` dan set skill `149
 | 31 musuh memiliki `drops: null`. | Pertahankan perbedaan antara data belum diketahui dan daftar drop kosong. |
 | 39 pintu masuk memuat 288 tantangan. | Simpan jadwal dan hadiah pada tingkat tantangan. |
 | Sebuah artefak bisa memiliki beberapa rarity dan lokasi. | Gunakan nilai tertinggi untuk ringkasan. Pertahankan variasi dan hubungan ke tantangan saat memperluas skema. |
+
+### Dari biaya ke sumber material
+
+1. [Route material](../src/routes/materials.routes.js) mengambil karakter dengan ID lokal. [Validator](../src/validators/catalog.js) memeriksa rentang ascension, level talent, jumlah talent, dan pilihan set skill.
+2. [Kalkulator](../src/utils/upgrade-costs.js) menjumlahkan biaya setelah level awal sampai level tujuan. Mora dihitung terpisah dari daftar material. Jika data tidak tersedia, API mengembalikan `available: false` dan `total: null`.
+3. [Pemetaan farming](../src/utils/farming.js) memperkaya total yang sama dengan sumber lokal, tantangan domain, dan musuh. Jadwal yang tidak tercantum tetap `null`. Filter hari dan hadiah harus cocok pada tantangan yang sama.
+4. [Route musuh](../src/routes/enemies.routes.js) memakai daftar musuh yang sama untuk pencarian drop dan boss mingguan. [Route domain](../src/routes/domains.routes.js) mengelompokkan 288 tantangan pada 39 pintu masuk.
+
+### Dokumentasi interaktif
+
+[Swagger UI](../src/docs/index.js) memuat [spesifikasi OpenAPI](../src/docs/openapi.js) dari `/openapi.json`. [Skema](../src/docs/schemas.js) memisahkan field input dari ID dan relasi hasil baca. Permintaan di **Try it out** menuju server yang sedang dibuka. Swagger UI tidak menyimpan token setelah halaman dimuat ulang. Jalankan `npm run test:docs` untuk menguji aset, referensi skema, akses tanpa JWT, dan endpoint baca publik.
 
 ### Contoh penelusuran
 
