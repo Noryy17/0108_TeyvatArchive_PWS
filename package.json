@@ -24,6 +24,7 @@
     "test:catalog": "node --test --test-reporter=spec tests/catalog.test.js",
     "test:skills": "node --test --test-reporter=spec tests/skills.test.js",
     "test:materials": "node --test --test-reporter=spec tests/materials.test.js",
-    "test:enemies": "node --test --test-reporter=spec tests/enemies.test.js"
+    "test:enemies": "node --test --test-reporter=spec tests/enemies.test.js",
+    "test:domains": "node --test --test-reporter=spec tests/domains.test.js"
   }
 }
