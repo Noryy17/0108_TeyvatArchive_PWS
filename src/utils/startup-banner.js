@@ -13,7 +13,7 @@ const gate = `                              ✦
                   ╱───────────────────────╲`.split('\n');
 
 function startupBanner(port, columns, color) {
-    const width = Math.min(columns || 80, 81);
+    const width = columns || 80;
     const center = line => ' '.repeat(Math.max(0, Math.floor((width - line.length) / 2))) + line;
     const paint = (code, line) => color && line ? `\x1b[${code}m${line}\x1b[0m` : line;
     const gold = line => paint('1;93', line);
