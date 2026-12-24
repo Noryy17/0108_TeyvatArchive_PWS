@@ -19,7 +19,8 @@ const json = schema => ({ 'application/json': { schema } });
 const errorMessages = {
     400: 'Parameter atau input tidak valid.', 401: 'Kredensial, token atau sesi tidak valid.',
     403: 'Akses dibatasi untuk admin.', 404: 'Data tidak ditemukan.',
-    409: 'Data duplikat atau konflik relasi.', 413: 'Body terlalu besar.', 500: 'Kesalahan server.'
+    409: 'Data duplikat atau konflik relasi.', 413: 'Body terlalu besar.', 500: 'Kesalahan server.',
+    503: 'Database sementara tidak tersedia.'
 };
 
 function operation(method, path, tag, summary, options) {
@@ -34,6 +35,7 @@ function operation(method, path, tag, summary, options) {
         [status]: { description: status === 201 ? 'Data berhasil dibuat.' : 'Berhasil.', content: json(schema) }
     };
     const codes = [...errors, 500];
+    if (auth || admin || /^\/api\/(auth|characters|weapons|foods|regions|artifacts|elements)\b/.test(path)) codes.push(503);
     if (params.length || body) codes.push(400);
     if (body) codes.push(413);
     if (auth || admin) codes.push(401);

@@ -7,6 +7,21 @@ const docs = require('./docs');
 
 const app = express();
 
+// Vercel adds a sharing token to some requests. Keep it out of catalog filters.
+if (process.env.VERCEL === '1') {
+    app.use((req, res, next) => {
+        const index = req.url.indexOf('?');
+        if (index >= 0) {
+            const params = new URLSearchParams(req.url.slice(index + 1));
+            if (params.has('_vercel_share')) {
+                params.delete('_vercel_share');
+                req.url = req.url.slice(0, index) + (params.size ? '?' + params : '');
+            }
+        }
+        next();
+    });
+}
+
 app.use(cors());
 app.use(express.json());
 
@@ -53,7 +68,13 @@ app.use((err, req, res, next) => {
         });
     }
 
-    console.error('Request failed:', err.name);
+    // Log a driver error code, never SQL, query parameters or connection strings.
+    const cause = err.original || err.parent || err;
+    const code = /^[A-Z0-9_]{2,55}$/.test(cause.code) ? cause.code : 'UNKNOWN';
+    console.error('Request failed:', err.name, code);
+    if (err.name?.startsWith('SequelizeConnection') || err.name === 'SequelizeHostNotFoundError') {
+        return res.status(503).json({ success: false, message: 'Database sementara tidak tersedia.' });
+    }
 
     res.status(500).json({
         success: false,
