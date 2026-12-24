@@ -12,7 +12,7 @@ const { hashToken } = require('../src/utils/token');
 
 test('Teyvat Archive - Batch 5 / PostgreSQL', async t => {
     if (process.env.NODE_ENV === 'production' ||
-        !['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST)) {
+        !['localhost', '127.0.0.1', '::1'].includes(sequelize.config.host)) {
         throw new Error('Gunakan database pengembangan lokal untuk pengujian ini.');
     }
     const email = 'test-' + randomUUID() + '@example.com';

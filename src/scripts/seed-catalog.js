@@ -2,10 +2,15 @@ const assert = require('node:assert/strict');
 const { sequelize, Region, Element, Character, Weapon, Food, Artifact } = require('../models');
 const d = require('../data/teyvat-archive-7.3.json');
 
-async function seed() {
+async function seed({ cloud = false } = {}) {
     assert.equal(d.metadata.game_version, '7.3');
-    assert.ok(['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST)
-        && process.env.NODE_ENV !== 'production', 'Gunakan PostgreSQL lokal');
+    if (cloud) {
+        assert.equal(Character.getTableName().schema, 'teyvat');
+        assert.equal(process.env.TEYVAT_SETUP, '1');
+    } else {
+        assert.ok(['localhost', '127.0.0.1', '::1'].includes(sequelize.config.host)
+            && process.env.NODE_ENV !== 'production', 'Gunakan PostgreSQL lokal');
+    }
 
     for (const k of ['regions', 'elements', 'characters', 'weapons', 'foods', 'artifacts']) {
         assert.equal(d[k].length, d.metadata.counts[k], k);
@@ -54,9 +59,9 @@ async function seed() {
         }
         // Existing databases created with db:sync also need the unique source ID.
         for (const model of [Character, Weapon, Food, Artifact]) {
-            const table = model.tableName;
+            const table = sequelize.getQueryInterface().queryGenerator.quoteTable(model.getTableName());
             await sequelize.query(
-                'ALTER TABLE "' + table + '" ADD COLUMN IF NOT EXISTS source_id INTEGER UNIQUE',
+                'ALTER TABLE ' + table + ' ADD COLUMN IF NOT EXISTS source_id INTEGER UNIQUE',
                 opts
             );
         }
@@ -87,7 +92,9 @@ async function seed() {
     console.log('PASS - Anastasya ditemukan di PostgreSQL');
 }
 
-seed().catch(err => {
+module.exports = seed;
+
+if (require.main === module) seed().catch(err => {
     console.error('Seed gagal:', err.message);
     process.exitCode = 1;
 }).finally(() => sequelize.close());

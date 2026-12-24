@@ -1,17 +1,6 @@
-require('dotenv').config();
-
 const { Sequelize } = require('sequelize');
+const databaseOptions = require('./db-options');
 
-const sequelize = new Sequelize(
-    process.env.DB_NAME,
-    process.env.DB_USER,
-    process.env.DB_PASSWORD,
-    {
-        host: process.env.DB_HOST,
-        port: Number(process.env.DB_PORT || 5432),
-        dialect: 'postgres',
-        logging: false
-    }
-);
-
-module.exports = sequelize;
+const setup = process.env.TEYVAT_SETUP === '1';
+if (!setup && process.env.VERCEL !== '1') require('dotenv').config();
+module.exports = new Sequelize(databaseOptions(process.env, setup));

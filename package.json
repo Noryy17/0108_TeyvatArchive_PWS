@@ -27,6 +27,11 @@
     "test:enemies": "node --test --test-reporter=spec tests/enemies.test.js",
     "test:domains": "node --test --test-reporter=spec tests/domains.test.js",
     "test:docs": "node --test --test-reporter=spec tests/docs.test.js",
-    "test": "node --test --test-concurrency=1 --test-reporter=spec"
+    "test": "node --test --test-concurrency=1 --test-reporter=spec",
+    "admin:create": "node src/scripts/admin.js",
+    "cloud:init": "node src/scripts/cloud-init.js",
+    "cloud:prepare": "node src/scripts/cloud-prepare.js",
+    "build": "node src/scripts/build-docs.js",
+    "verify:api": "node src/scripts/verify-api.js"
   }
 }
