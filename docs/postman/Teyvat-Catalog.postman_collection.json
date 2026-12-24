@@ -1,0 +1,1818 @@
+{
+  "info": {
+    "name": "Teyvat Archive · Katalog lokal",
+    "description": "Jalankan seluruh koleksi berurutan sekali. Gunakan nilai lokal adminEmail dan adminPassword dari .env.admin.local. Hanya localhost:3000. Entri sementara diberi awalan TA dan dihapus pada akhir run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('adminEmail') || !pm.variables.get('adminPassword')) { pm.execution.setNextRequest(null); throw Error('Isi adminEmail dan adminPassword lokal'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.user?.role === 'admin' && !!data.accessToken);",
+              "pm.test('200 · Login admin', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemoToken',data.accessToken); pm.variables.set('taDemoTag','TA'+Date.now()); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/regions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}regions\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'regions');",
+              "pm.test('201 · regions · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_regions',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/regions?search={{taDemoTag}}regions",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_regions'));",
+              "pm.test('200 · regions · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions'));",
+              "pm.test('200 · regions · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions') && data.description === 'Uji PATCH');",
+              "pm.test('200 · regions · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}regions\",\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions') && data.description === 'Uji PUT');",
+              "pm.test('200 · regions · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/elements",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}elements\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'elements');",
+              "pm.test('201 · elements · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_elements',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/elements?search={{taDemoTag}}elements",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_elements'));",
+              "pm.test('200 · elements · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/elements/{{taDemo_elements}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements'));",
+              "pm.test('200 · elements · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/elements/{{taDemo_elements}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements') && data.description === 'Uji PATCH');",
+              "pm.test('200 · elements · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/elements/{{taDemo_elements}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}elements\",\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements') && data.description === 'Uji PUT');",
+              "pm.test('200 · elements · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/characters",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}characters\",\n  \"region_id\": \"{{taDemo_regions}}\",\n  \"element_id\": \"{{taDemo_elements}}\",\n  \"rarity\": 5,\n  \"weapon_type\": \"Bow\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'characters');",
+              "pm.test('201 · characters · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_characters',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/characters?search={{taDemoTag}}characters",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_characters'));",
+              "pm.test('200 · characters · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/characters/{{taDemo_characters}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters'));",
+              "pm.test('200 · characters · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/characters/{{taDemo_characters}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters') && data.description === 'Uji PATCH');",
+              "pm.test('200 · characters · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/characters/{{taDemo_characters}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}characters\",\n  \"region_id\": \"{{taDemo_regions}}\",\n  \"element_id\": \"{{taDemo_elements}}\",\n  \"rarity\": 5,\n  \"weapon_type\": \"Bow\",\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters') && data.description === 'Uji PUT');",
+              "pm.test('200 · characters · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/weapons",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}weapons\",\n  \"origin_region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 4,\n  \"weapon_type\": \"Sword\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'weapons');",
+              "pm.test('201 · weapons · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_weapons',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/weapons?search={{taDemoTag}}weapons",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_weapons'));",
+              "pm.test('200 · weapons · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/weapons/{{taDemo_weapons}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons'));",
+              "pm.test('200 · weapons · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/weapons/{{taDemo_weapons}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons') && data.description === 'Uji PATCH');",
+              "pm.test('200 · weapons · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/weapons/{{taDemo_weapons}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}weapons\",\n  \"origin_region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 4,\n  \"weapon_type\": \"Sword\",\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons') && data.description === 'Uji PUT');",
+              "pm.test('200 · weapons · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/foods",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}foods\",\n  \"region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'foods');",
+              "pm.test('201 · foods · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_foods',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/foods?search={{taDemoTag}}foods",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_foods'));",
+              "pm.test('200 · foods · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/foods/{{taDemo_foods}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods'));",
+              "pm.test('200 · foods · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/foods/{{taDemo_foods}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods') && data.description === 'Uji PATCH');",
+              "pm.test('200 · foods · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/foods/{{taDemo_foods}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}foods\",\n  \"region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 3,\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods') && data.description === 'Uji PUT');",
+              "pm.test('200 · foods · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · tambah",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/artifacts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}artifacts\",\n  \"origin_region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'artifacts');",
+              "pm.test('201 · artifacts · tambah', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_artifacts',data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · cari",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/artifacts?search={{taDemoTag}}artifacts",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_artifacts'));",
+              "pm.test('200 · artifacts · cari', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · detail",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/artifacts/{{taDemo_artifacts}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts'));",
+              "pm.test('200 · artifacts · detail', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · sebagian",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/artifacts/{{taDemo_artifacts}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Uji PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts') && data.description === 'Uji PATCH');",
+              "pm.test('200 · artifacts · sebagian', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · ganti",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/artifacts/{{taDemo_artifacts}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{taDemoTag}}artifacts\",\n  \"origin_region_id\": \"{{taDemo_regions}}\",\n  \"rarity\": 5,\n  \"description\": \"Uji PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts') && data.description === 'Uji PUT');",
+              "pm.test('200 · artifacts · ganti', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wilayah masih dipakai",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 409 && (true);",
+              "pm.test('409 · Wilayah masih dipakai', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/artifacts/{{taDemo_artifacts}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · artifacts · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "artifacts · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/artifacts/{{taDemo_artifacts}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · artifacts · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/foods/{{taDemo_foods}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · foods · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "foods · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/foods/{{taDemo_foods}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · foods · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/weapons/{{taDemo_weapons}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · weapons · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weapons · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/weapons/{{taDemo_weapons}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · weapons · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/characters/{{taDemo_characters}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · characters · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "characters · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/characters/{{taDemo_characters}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · characters · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/elements/{{taDemo_elements}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · elements · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "elements · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/elements/{{taDemo_elements}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · elements · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · hapus",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · regions · hapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "regions · sudah terhapus",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/regions/{{taDemo_regions}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 404 && (true);",
+              "pm.test('404 · regions · sudah terhapus', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/auth/logout",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (true);",
+              "pm.test('200 · Logout', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sesi setelah logout",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/auth/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{taDemoToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.variables.get('taDemoToken') || !pm.variables.get('taDemoTag')) { pm.execution.setNextRequest(null); pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const ok = pm.response.code === 401 && (true);",
+              "pm.test('401 · Sesi setelah logout', () => pm.expect(ok).to.eql(true));",
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.unset('taDemoToken'); pm.variables.unset('taDemoTag'); }"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
