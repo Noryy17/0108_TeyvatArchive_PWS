@@ -236,6 +236,10 @@ test('Batch 7 - Catalog API', async t => {
     for (const [key, fields] of Object.entries(inputs)) {
         await t.test('CRUD admin - ' + key, async () => {
             const row = await create(key, fields);
+            const result = await get(key + '?search=' + tag + key);
+            assert.equal(result.data[0].id, row.id);
+            assert.equal(result.data[0][key === 'characters' || key === 'foods'
+                ? 'region_id' : 'origin_region_id'], region.id);
             const path = key + '/' + row.id;
 
             assert.equal(
@@ -273,6 +277,22 @@ test('Batch 7 - Catalog API', async t => {
 
             await write('DELETE', path, 200);
 
+            await get(path, 404);
+        });
+    }
+
+    // Setelah entri anak dihapus, wilayah dan elemen uji bisa dihapus lewat API.
+    for (const [key, row] of [['elements', element], ['regions', region]]) {
+        await t.test('CRUDS admin - ' + key, async () => {
+            const path = key + '/' + row.id;
+            const list = await get(key + '?search=' + tag + key);
+            assert.equal(list.data[0].id, row.id);
+            assert.equal((await get(path)).data.name, tag + key);
+            await write('PATCH', path, 200, { description: 'Patch' });
+            assert.equal((await get(path)).data.description, 'Patch');
+            await write('PUT', path, 200, { name: tag + key });
+            assert.equal((await get(path)).data.description, null);
+            await write('DELETE', path, 200);
             await get(path, 404);
         });
     }
