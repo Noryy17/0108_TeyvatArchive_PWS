@@ -26,3 +26,10 @@ test('Supabase memakai schema terpisah, TLS terverifikasi dan port sesuai tahap'
         assert.equal(config.pool.max, 2);
     }
 });
+
+test('Peran aplikasi hanya untuk runtime, bukan untuk sinkronisasi tabel', () => {
+    const app = { ...remote, VERCEL: '1', SUPABASE_USER: 'teyvat_app.example' };
+    assert.equal(options(app).username, app.SUPABASE_USER);
+    assert.throws(() => options(app, true), /SUPABASE/);
+    assert.throws(() => options({ ...app, SUPABASE_USER: 'other.example' }), /SUPABASE/);
+});

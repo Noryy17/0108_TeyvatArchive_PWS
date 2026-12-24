@@ -10,7 +10,8 @@ function databaseOptions(env, setup = false) {
     const host = env.SUPABASE_HOST?.trim();
     const username = env.SUPABASE_USER?.trim();
     if (!/^[a-z0-9-]+\.pooler\.supabase\.com$/.test(host) ||
-        !/^postgres\.[a-z0-9]+$/.test(username) || !env.SUPABASE_PASSWORD) {
+        !/^(?:postgres|teyvat_app)\.[a-z0-9]+$/.test(username) ||
+        (setup && !username.startsWith('postgres.')) || !env.SUPABASE_PASSWORD) {
         throw new Error('Periksa SUPABASE_HOST, SUPABASE_USER dan SUPABASE_PASSWORD dari Shared Pooler.');
     }
 
