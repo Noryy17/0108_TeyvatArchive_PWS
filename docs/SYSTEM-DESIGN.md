@@ -6,6 +6,8 @@
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
+[Kebutuhan dan diagram use case](SRS.md) · [Diagram ERD ringkas](diagrams/erd.svg)
+
 ## Arsitektur saat ini
 
 ```mermaid
@@ -31,7 +33,8 @@ flowchart TD
     F["Snapshot JSON 7.3"] --> V["npm run db:seed"]
     V --> M
     E --> L["Katalog · /api"]
-    L --> M
+    L --> Q["Controller katalog"]
+    Q --> M
     F --> I["Skill, biaya, musuh dan domain"]
     L --> I
     L --> J
@@ -146,7 +149,7 @@ Seeder memeriksa versi dan jumlah entri, lalu menyimpan wilayah serta elemen ber
 
 ### Skill dan konstelasi
 
-[Route katalog](../src/routes/catalog.routes.js) membangun dua indeks saat modul dimuat. Untuk `GET /api/characters/:id/skills`, server mencari karakter dengan ID lokal di PostgreSQL. Nilai `source_id` karakter menunjuk ke daftar `skill_set_ids` di snapshot. Setiap ID dalam daftar itu menunjuk ke satu entri `skill_sets`. Urutan set mengikuti urutan pada karakter.
+[Controller katalog](../src/controllers/catalog.controller.js) membangun dua indeks saat modul dimuat. Untuk `GET /api/characters/:id/skills`, server mencari karakter dengan ID lokal di PostgreSQL. Nilai `source_id` karakter menunjuk ke daftar `skill_set_ids` di snapshot. Setiap ID dalam daftar itu menunjuk ke satu entri `skill_sets`. Urutan set mengikuti urutan pada karakter.
 
 Contohnya, Anastasya memiliki `source_id` karakter `10000149` dan set skill `14901`. Nama di respons mengikuti nama karakter di PostgreSQL. Karakter lokal tanpa pasangan di snapshot mendapat `skill_sets: []`. Setelah mengganti snapshot, mulai ulang aplikasi agar indeks dimuat kembali.
 
@@ -228,7 +231,7 @@ sequenceDiagram
 
 ## Deployment
 
-**Target** · Klien mengakses Express melalui HTTPS di Vercel. Sequelize terhubung ke PostgreSQL di Supabase. Konfigurasi deployment, pengelolaan koneksi, dan pengujian produksi masih perlu dikerjakan.
+[Panduan deployment](DEPLOYMENT.md) menjelaskan aktivasi dan verifikasi produksi. Vercel memuat `src/app.js` dan melayani aset Swagger dari `public/api-docs`. Sequelize menggunakan koneksi TLS ke transaction pooler, maksimal dua koneksi per instance dan skema privat `teyvat`. Database Supabase telah diisi. Akses dari URL produksi masih harus diverifikasi.
 
 ```mermaid
 flowchart LR

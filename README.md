@@ -16,6 +16,8 @@ Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap keb
 
 PostgreSQL menyimpan akun, sesi, dan enam koleksi katalog. API menghubungkan karakter dengan skill, biaya upgrade, drop musuh, serta jadwal domain dari dataset lokal.
 
+[SRS dan use case](docs/SRS.md) · [ERD](docs/diagrams/erd.svg) · [Deployment dan verifikasi](docs/DEPLOYMENT.md)
+
 ## Catatan petualang
 
 ### Amber · Mondstadt
@@ -94,10 +96,14 @@ Isi `DB_USER` dan `DB_PASSWORD` di `.env` sesuai akun PostgreSQL lokal. [Contoh 
 node src/scripts/init-auth.js
 npm run db:sync
 npm run db:seed
+npm run admin:create
+npm test
 npm run dev
 ```
 
 Skrip inisialisasi menambahkan `JWT_SECRET` ke `.env` lokal jika belum ada. Sinkronisasi menyiapkan tabel dari model Sequelize. Jalankan `db:seed` hanya di PostgreSQL lokal. Skrip mengisi enam koleksi dan memperbarui entri yang cocok dengan sumber. Sebanyak 120 dari 128 karakter memiliki wilayah dan elemen yang dibutuhkan untuk impor. Gunakan `npm start` untuk menjalankan server tanpa nodemon.
+
+Simpan kredensial admin lokal di `.env.admin.local` secara privat. Perintah pembuatan admin bisa dijalankan lagi tanpa mengganti akun yang sama.
 
 ## Endpoint
 
@@ -177,6 +183,17 @@ Jalankan `npm test` dari folder proyek setelah menyiapkan PostgreSQL lokal, konf
 
 [Panduan bukti tes autentikasi](docs/AUTH.md#uji-otomatis-di-cmd)
 
+### Koleksi Postman
+
+- [Autentikasi](docs/postman/Teyvat-Auth.postman_collection.json) menguji 11 permintaan dengan akun contoh.
+- [Katalog lokal](docs/postman/Teyvat-Catalog.postman_collection.json) menguji 46 permintaan terhadap localhost port 3000. Setelah impor, masukkan `adminEmail` dan `adminPassword` sebagai nilai environment lokal Postman dari `.env.admin.local`. Jangan bagikan atau sinkronkan rahasia. Jalankan koleksi lengkap berurutan, satu iterasi, dengan penyimpanan respons dinonaktifkan. Entri sementara berawalan TA dihapus pada akhir alur. Jika proses berhenti, periksa entri uji sebelum menghapusnya.
+
+### Bukti tersimpan
+
+[Validasi](docs/screenshots/05-dataset-validation.png) · [Karakter](docs/screenshots/06-character-data.png) · [Skill](docs/screenshots/07-character-skills.png) · [Material](docs/screenshots/08-ascension-materials.png) · [Musuh dan domain](docs/screenshots/09-enemies-domains.png)
+
+[Tes auth](docs/screenshots/10-auth-integration.png) · [Postman 1](docs/screenshots/11-auth-postman1.png) · [Postman 2](docs/screenshots/11-auth-postman2.png) · [Impor](docs/screenshots/12-database-seeding.png) · [Impor ulang](docs/screenshots/13-seeder-idempotency.png)
+
 Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 
 | Server dan koneksi PostgreSQL | Tabel database |
@@ -196,7 +213,9 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 - [x] Menampilkan skill dan konstelasi karakter melalui API dan menguji responsnya.
 - [x] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
 - [x] Menyediakan Swagger UI, OpenAPI 3.0.3 dan pengujian dokumentasi melalui HTTP.
-- [ ] Melengkapi SRS, diagram use case dan pengujian Postman.
+- [x] Menyiapkan SRS, diagram use case dan ERD.
+- [x] Mengisi enam katalog di Supabase dan menyediakan koleksi Postman untuk pengujian admin.
+- [ ] Menyimpan bukti Collection Runner untuk katalog lokal.
 - [ ] Menguji deployment aplikasi di Vercel dengan PostgreSQL di Supabase.
 
 <details>
@@ -209,6 +228,7 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 | 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, autentikasi, dan tes integrasi. |
 | 22 Desember 2026 | Impor katalog, pengujian CRUD, serta endpoint skill dan konstelasi karakter. |
 | 22 Desember 2026 | Kalkulator material, drop musuh, domain, boss mingguan, farming, dan Swagger UI. |
+| 24 Desember 2026 | Pemisahan controller, pengujian enam katalog, konfigurasi Vercel, Supabase, diagram dan SRS. Tes lokal lulus 84/84. |
 
 </details>
 

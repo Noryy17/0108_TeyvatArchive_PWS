@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="834" viewBox="0 0 1080 834"><rect width="1080" height="834" fill="#f4f8fc"/><g font-family="DejaVu Sans, sans-serif" font-size="21" fill="#123150"><rect x="308" y="16" width="748" height="800" rx="22" fill="white" stroke="#7a9bb7" stroke-width="3"/><text x="344" y="65" font-size="26" font-weight="bold">Teyvat Archive   /   REST API</text>
+<circle cx="143" cy="138" r="19" fill="white" stroke="#406583" stroke-width="3"/><path d="M143 157v44l-30 35m30 -35l30 35M101 174h84" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<text x="143" y="270" text-anchor="middle" font-weight="bold" font-size="24">Pengunjung</text>
+<path d="M188 174L387 119" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="119" rx="303" ry="34" fill="#edf5fe" stroke="#658bad" stroke-width="2"/><text x="690" y="127" text-anchor="middle" font-size="23">Mencari dan membaca katalog</text>
+<path d="M188 174L387 201" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="201" rx="303" ry="34" fill="#edf5fe" stroke="#658bad" stroke-width="2"/><text x="690" y="209" text-anchor="middle" font-size="23">Melihat skill dan menghitung kebutuhan</text>
+<path d="M188 174L387 283" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="283" rx="303" ry="34" fill="#edf5fe" stroke="#658bad" stroke-width="2"/><text x="690" y="291" text-anchor="middle" font-size="23">Menelusuri sumber dan jadwal farming</text>
+<path d="M188 174L387 365" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="365" rx="303" ry="34" fill="#edf5fe" stroke="#658bad" stroke-width="2"/><text x="690" y="373" text-anchor="middle" font-size="23">Mendaftar atau masuk</text>
+<circle cx="143" cy="452" r="19" fill="white" stroke="#406583" stroke-width="3"/><path d="M143 471v44l-30 35m30 -35l30 35M101 488h84" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<text x="143" y="574" text-anchor="middle" font-weight="bold" font-size="24">Pengguna</text>
+<path d="M188 488L387 457" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="457" rx="303" ry="34" fill="#e6f6f2" stroke="#26837b" stroke-width="2"/><text x="690" y="465" text-anchor="middle" font-size="23">Melihat profil sendiri</text>
+<path d="M188 488L387 539" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="539" rx="303" ry="34" fill="#e6f6f2" stroke="#26837b" stroke-width="2"/><text x="690" y="547" text-anchor="middle" font-size="23">Memperbarui sesi atau keluar</text>
+<circle cx="143" cy="649" r="19" fill="white" stroke="#406583" stroke-width="3"/><path d="M143 668v44l-30 35m30 -35l30 35M101 685h84" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<text x="143" y="781" text-anchor="middle" font-weight="bold" font-size="24">Admin</text>
+<path d="M188 685L387 658" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="658" rx="303" ry="34" fill="#fff2d5" stroke="#b98a32" stroke-width="2"/><text x="690" y="666" text-anchor="middle" font-size="23">Menambah atau mengubah entri</text>
+<path d="M188 685L387 740" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="690" cy="740" rx="303" ry="34" fill="#fff2d5" stroke="#b98a32" stroke-width="2"/><text x="690" y="748" text-anchor="middle" font-size="23">Menghapus entri katalog</text>
+<path d="M143 630V621" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<path d="M143 607l-11 17h22z" fill="#fff" stroke="#406583" stroke-width="3"/></g></svg>

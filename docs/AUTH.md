@@ -47,6 +47,6 @@ Saat login, server menerbitkan JWT dengan masa berlaku maksimal 15 menit dan ref
 - [Controller](../src/controllers/auth.controller.js) menangani hash password, akun, dan transaksi rotasi sesi.
 - [Token](../src/utils/token.js) menerbitkan serta memverifikasi JWT, membuat refresh token, dan menghitung hash.
 - [Authenticate](../src/middlewares/authenticate.js) memeriksa JWT dan status sesi di database.
-- [AuthorizeRole](../src/middlewares/authorizeRole.js) memeriksa hak akses setelah autentikasi. Route admin di [tes integrasi](../tests/auth.test.js) hanya ada selama pengujian. Route mutasi katalog menyusul di batch berikutnya.
+- [AuthorizeRole](../src/middlewares/authorizeRole.js) memeriksa hak akses setelah autentikasi. Route admin di [tes integrasi](../tests/auth.test.js) hanya ada selama pengujian. Semua operasi tulis di [rute katalog](../src/routes/catalog.routes.js) memerlukan akun admin. Jalankan `npm run admin:create` untuk membuat akun demo lokal. Kredensial tersimpan di `.env.admin.local` dan tidak boleh masuk Git.
 
 Sebelum deployment publik, siapkan pembatasan percobaan login, HTTPS, kebijakan CORS sesuai klien, dan pengelolaan secret di hosting.

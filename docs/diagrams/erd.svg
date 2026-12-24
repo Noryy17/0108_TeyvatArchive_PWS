@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="792" viewBox="0 0 1080 792"><rect width="1080" height="792" fill="#f4f8fc"/><g font-family="DejaVu Sans, sans-serif" font-size="21" fill="#123150"><rect x="20" y="25" width="292" height="114" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="20" y="25" width="292" height="42" rx="7" fill="#153859"/><text x="36" y="54" fill="white" font-weight="bold" font-size="23">elements</text>
+<text x="34" y="95" >PK   id</text>
+<text x="34" y="126" >UQ   name</text>
+<rect x="20" y="209" width="292" height="114" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="20" y="209" width="292" height="42" rx="7" fill="#153859"/><text x="36" y="238" fill="white" font-weight="bold" font-size="23">regions</text>
+<text x="34" y="279" >PK   id</text>
+<text x="34" y="310" >UQ   name</text>
+<rect x="394" y="25" width="292" height="238" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="394" y="25" width="292" height="42" rx="7" fill="#153859"/><text x="410" y="54" fill="white" font-weight="bold" font-size="23">characters</text>
+<text x="408" y="95" >PK   id</text>
+<text x="408" y="126" >FK   element_id</text>
+<text x="408" y="157" >FK   region_id</text>
+<text x="408" y="188" >UQ   source_id</text>
+<text x="408" y="219" >name, rarity</text>
+<text x="408" y="250" >weapon_type</text>
+<rect x="770" y="25" width="292" height="176" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="770" y="25" width="292" height="42" rx="7" fill="#153859"/><text x="786" y="54" fill="white" font-weight="bold" font-size="23">weapons</text>
+<text x="784" y="95" >PK   id</text>
+<text x="784" y="126" >FK   origin_region_id</text>
+<text x="784" y="157" >UQ   source_id</text>
+<text x="784" y="188" >name, rarity</text>
+<rect x="770" y="268" width="292" height="176" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="770" y="268" width="292" height="42" rx="7" fill="#153859"/><text x="786" y="297" fill="white" font-weight="bold" font-size="23">foods</text>
+<text x="784" y="338" >PK   id</text>
+<text x="784" y="369" >FK   region_id</text>
+<text x="784" y="400" >UQ   source_id</text>
+<text x="784" y="431" >name, rarity</text>
+<rect x="394" y="362" width="292" height="176" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="394" y="362" width="292" height="42" rx="7" fill="#153859"/><text x="410" y="391" fill="white" font-weight="bold" font-size="23">artifacts</text>
+<text x="408" y="432" >PK   id</text>
+<text x="408" y="463" >FK   origin_region_id</text>
+<text x="408" y="494" >UQ   source_id</text>
+<text x="408" y="525" >name, rarity</text>
+<rect x="20" y="585" width="292" height="145" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="20" y="585" width="292" height="42" rx="7" fill="#096863"/><text x="36" y="614" fill="white" font-weight="bold" font-size="23">users</text>
+<text x="34" y="655" >PK   id</text>
+<text x="34" y="686" >UQ   email</text>
+<text x="34" y="717" >password_hash, role</text>
+<rect x="770" y="585" width="292" height="176" rx="10" stroke="#aac1d6" stroke-width="2" fill="white"/><rect x="770" y="585" width="292" height="42" rx="7" fill="#096863"/><text x="786" y="614" fill="white" font-weight="bold" font-size="23">refresh_tokens</text>
+<text x="784" y="655" >PK   id</text>
+<text x="784" y="686" >FK   user_id</text>
+<text x="784" y="717" >UQ   token_hash</text>
+<text x="784" y="748" >expires_at, revoked_at</text>
+<path d="M312 100H394 M312 244H350V162H394 M312 304H730V102H770 M730 304V345H770 M166 323V444H394 M312 665H770" fill="none" stroke="#406583" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="730" cy="304" r="6" fill="#406583"/><text x="324" y="91" font-size="19" font-weight="bold">1</text>
+<text x="348" y="91" font-size="19" font-weight="bold">0..*</text>
+<text x="321" y="232" font-size="19" font-weight="bold">1</text>
+<text x="352" y="154" font-size="19" font-weight="bold">0..*</text>
+<text x="320" y="295" font-size="19" font-weight="bold">0..1</text>
+<text x="730" y="88" font-size="19" font-weight="bold">0..*</text>
+<text x="730" y="332" font-size="19" font-weight="bold">0..*</text>
+<text x="176" y="354" font-size="19" font-weight="bold">0..1</text>
+<text x="345" y="435" font-size="19" font-weight="bold">0..*</text>
+<text x="325" y="654" font-size="19" font-weight="bold">1</text>
+<text x="714" y="654" font-size="19" font-weight="bold">0..*</text>
+<text x="540" y="650" text-anchor="middle">sesi pengguna</text>
+<text x="540" y="717" text-anchor="middle">PK  primer     FK  asing</text>
+<text x="540" y="750" text-anchor="middle">UQ  unik</text>
+</g></svg>
