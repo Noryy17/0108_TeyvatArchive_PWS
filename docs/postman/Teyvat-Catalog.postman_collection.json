@@ -41,10 +41,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.user?.role === 'admin' && !!data.accessToken);",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.user?.role === 'admin' && !!responseData.accessToken);",
               "pm.test('200 · Login admin', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemoToken',data.accessToken); pm.variables.set('taDemoTag','TA'+Date.now()); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemoToken',responseData.accessToken); pm.variables.set('taDemoTag','TA'+Date.now()); }"
             ]
           }
         }
@@ -90,10 +90,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'regions');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'regions');",
               "pm.test('201 · regions · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_regions',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_regions',responseData.id); }"
             ]
           }
         }
@@ -121,8 +121,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_regions'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_regions'));",
               "pm.test('200 · regions · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -152,8 +152,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_regions'));",
               "pm.test('200 · regions · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -201,8 +201,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_regions') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · regions · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -250,8 +250,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_regions') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_regions') && responseData.description === 'Uji PUT');",
               "pm.test('200 · regions · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -299,10 +299,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'elements');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'elements');",
               "pm.test('201 · elements · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_elements',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_elements',responseData.id); }"
             ]
           }
         }
@@ -330,8 +330,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_elements'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_elements'));",
               "pm.test('200 · elements · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -361,8 +361,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_elements'));",
               "pm.test('200 · elements · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -410,8 +410,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_elements') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · elements · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -459,8 +459,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_elements') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_elements') && responseData.description === 'Uji PUT');",
               "pm.test('200 · elements · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -508,10 +508,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'characters');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'characters');",
               "pm.test('201 · characters · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_characters',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_characters',responseData.id); }"
             ]
           }
         }
@@ -539,8 +539,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_characters'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_characters'));",
               "pm.test('200 · characters · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -570,8 +570,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_characters'));",
               "pm.test('200 · characters · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -619,8 +619,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_characters') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · characters · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -668,8 +668,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_characters') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_characters') && responseData.description === 'Uji PUT');",
               "pm.test('200 · characters · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -717,10 +717,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'weapons');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'weapons');",
               "pm.test('201 · weapons · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_weapons',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_weapons',responseData.id); }"
             ]
           }
         }
@@ -748,8 +748,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_weapons'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_weapons'));",
               "pm.test('200 · weapons · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -779,8 +779,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_weapons'));",
               "pm.test('200 · weapons · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -828,8 +828,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_weapons') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · weapons · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -877,8 +877,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_weapons') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_weapons') && responseData.description === 'Uji PUT');",
               "pm.test('200 · weapons · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -926,10 +926,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'foods');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'foods');",
               "pm.test('201 · foods · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_foods',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_foods',responseData.id); }"
             ]
           }
         }
@@ -957,8 +957,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_foods'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_foods'));",
               "pm.test('200 · foods · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -988,8 +988,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_foods'));",
               "pm.test('200 · foods · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1037,8 +1037,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_foods') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · foods · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1086,8 +1086,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_foods') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_foods') && responseData.description === 'Uji PUT');",
               "pm.test('200 · foods · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1135,10 +1135,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 201 && (Number.isInteger(data?.id) && data.id > 0 && data.name === pm.variables.get('taDemoTag')+'artifacts');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 201 && (Number.isInteger(responseData?.id) && responseData.id > 0 && responseData.name === pm.variables.get('taDemoTag')+'artifacts');",
               "pm.test('201 · artifacts · tambah', () => pm.expect(ok).to.eql(true));",
-              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_artifacts',data.id); }"
+              "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.set('taDemo_artifacts',responseData.id); }"
             ]
           }
         }
@@ -1166,8 +1166,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.[0]?.id === pm.variables.get('taDemo_artifacts'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.[0]?.id === pm.variables.get('taDemo_artifacts'));",
               "pm.test('200 · artifacts · cari', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1197,8 +1197,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts'));",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_artifacts'));",
               "pm.test('200 · artifacts · detail', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1246,8 +1246,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts') && data.description === 'Uji PATCH');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_artifacts') && responseData.description === 'Uji PATCH');",
               "pm.test('200 · artifacts · sebagian', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1295,8 +1295,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
-              "const ok = pm.response.code === 200 && (data?.id === pm.variables.get('taDemo_artifacts') && data.description === 'Uji PUT');",
+              "const responseData = pm.response.json().data;",
+              "const ok = pm.response.code === 200 && (responseData?.id === pm.variables.get('taDemo_artifacts') && responseData.description === 'Uji PUT');",
               "pm.test('200 · artifacts · ganti', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
             ]
@@ -1331,7 +1331,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 409 && (true);",
               "pm.test('409 · Wilayah masih dipakai', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1367,7 +1367,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · artifacts · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1398,7 +1398,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · artifacts · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1434,7 +1434,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · foods · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1465,7 +1465,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · foods · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1501,7 +1501,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · weapons · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1532,7 +1532,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · weapons · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1568,7 +1568,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · characters · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1599,7 +1599,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · characters · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1635,7 +1635,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · elements · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1666,7 +1666,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · elements · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1702,7 +1702,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · regions · hapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1733,7 +1733,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 404 && (true);",
               "pm.test('404 · regions · sudah terhapus', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1769,7 +1769,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 200 && (true);",
               "pm.test('200 · Logout', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null);"
@@ -1805,7 +1805,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const data = pm.response.json().data;",
+              "const responseData = pm.response.json().data;",
               "const ok = pm.response.code === 401 && (true);",
               "pm.test('401 · Sesi setelah logout', () => pm.expect(ok).to.eql(true));",
               "if (!ok) pm.execution.setNextRequest(null); else { pm.variables.unset('taDemoToken'); pm.variables.unset('taDemoTag'); }"

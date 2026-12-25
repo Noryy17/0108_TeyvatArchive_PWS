@@ -148,9 +148,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('200 · Login', function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json().data;",
-              "pm.variables.set('taAccess', data.accessToken);",
-              "pm.variables.set('taRefresh', data.refreshToken);"
+              "const responseData = pm.response.json().data;",
+              "pm.variables.set('taAccess', responseData.accessToken);",
+              "pm.variables.set('taRefresh', responseData.refreshToken);"
             ]
           }
         }
@@ -229,9 +229,9 @@
             "exec": [
               "pm.test('200 · Rotasi sesi', function () { pm.response.to.have.status(200); });",
               "pm.variables.set('taOldRefresh', pm.variables.get('taRefresh'));",
-              "const data = pm.response.json().data;",
-              "pm.variables.set('taAccess', data.accessToken);",
-              "pm.variables.set('taRefresh', data.refreshToken);"
+              "const responseData = pm.response.json().data;",
+              "pm.variables.set('taAccess', responseData.accessToken);",
+              "pm.variables.set('taRefresh', responseData.refreshToken);"
             ]
           }
         }
