@@ -71,9 +71,16 @@ test('Teyvat Archive - Batch 5 / PostgreSQL', async t => {
     await t.test('400 - pendaftaran tidak boleh memilih role admin', async () => {
         await post('register', 400, { ...input, role: 'admin' });
     });
-    await t.test('201 - register user dan cek hash password di PostgreSQL', async () => {
-        const user = await post('register', 201, input);
+    await t.test('201 - register user dan cek hash password di PostgreSQL', async t => {
+        let fields;
+        User.beforeCreate('captureRegistrationFields', (_, options) => {
+            fields = [...options.fields];
+        });
+        t.after(() => User.removeHook('beforeCreate', 'captureRegistrationFields'));
+        const user = await post('register', 201, { ...input, id: -99 });
         id = user.id;
+        assert.ok(!fields.includes('id'), 'INSERT tidak boleh meminta hak tulis kolom id');
+        assert.ok(id > 0);
         assert.equal(user.role, 'user');
         const row = await User.findByPk(id);
         assert.ok(await bcrypt.compare(password, row.password_hash));

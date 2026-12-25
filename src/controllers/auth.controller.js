@@ -24,6 +24,9 @@ async function register(req, res) {
     try {
         const user = await User.create({
             username, email, password_hash: await bcrypt.hash(password, rounds), role: 'user'
+        }, {
+            // The server role may insert profile fields, but PostgreSQL owns the ID.
+            fields: ['username', 'email', 'password_hash', 'role']
         });
         return res.status(201).json({ success: true, data: profile(user) });
     } catch (err) {
