@@ -22,6 +22,8 @@ async function verify(base) {
     await check('/api-docs/swagger-ui-bundle.js', 'javascript');
     await check('/api-docs/swagger-ui-standalone-preset.js', 'javascript');
     await check('/api-docs/swagger-ui.css', 'css');
+    await check('/api-docs/favicon-16x16.png', 'image/png');
+    await check('/api-docs/favicon-32x32.png', 'image/png');
     await check('/api-docs/docs.css', 'css');
     await check('/api-docs/moon.webp', 'image/webp');
     await check('/api/auth/me', 'json', 401);

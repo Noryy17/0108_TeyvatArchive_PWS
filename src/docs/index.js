@@ -21,11 +21,24 @@ const options = {
 };
 
 router.get('/openapi.json', (req, res) => res.json(spec));
-// On Vercel, immutable dependencies are served from public/ by the CDN.
+// Vercel can route asset requests to Express as well as to the CDN.
 // Absolute URLs support both /api-docs and /api-docs/ without a redirect loop.
 if (process.env.VERCEL === '1') {
     const html = swaggerUi.generateHTML(null, options).replaceAll('"./', '"/api-docs/');
     router.get('/api-docs', (req, res) => res.type('html').send(html));
+}
+
+// Static imports let Vercel trace the exact files into the serverless bundle.
+// The set of served paths is fixed and never comes from a request parameter.
+const uiAssets = [
+    require.resolve('swagger-ui-dist/swagger-ui-bundle.js'),
+    require.resolve('swagger-ui-dist/swagger-ui-standalone-preset.js'),
+    require.resolve('swagger-ui-dist/swagger-ui.css'),
+    require.resolve('swagger-ui-dist/favicon-16x16.png'),
+    require.resolve('swagger-ui-dist/favicon-32x32.png')
+];
+for (const file of uiAssets) {
+    router.get('/api-docs/' + path.basename(file), (req, res) => res.sendFile(file));
 }
 
 router.get('/api-docs/docs.css', (req, res) => res.sendFile(path.join(__dirname, 'docs.css')));

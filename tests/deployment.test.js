@@ -55,6 +55,16 @@ test('Vercel mengabaikan parameter berbagi, filter asing tetap ditolak dan error
     t.after(async () => { server.close(); await sequelize.close(); });
     await once(server, 'listening');
     const api = 'http://127.0.0.1:' + server.address().port + '/api/characters';
+    const docs = new URL('/api-docs/', api);
+    const html = await (await fetch(docs)).text();
+    const assets = Array.from(html.matchAll(/(?:href|src)="(\/api-docs\/[^"]+)"/g), m => m[1]);
+    assert.ok(assets.includes('/api-docs/swagger-ui-bundle.js'));
+    for (const path of assets) {
+        const asset = await fetch(new URL(path, docs));
+        assert.equal(asset.status, 200, path);
+        assert.doesNotMatch(asset.headers.get('content-type'), /html|json/);
+        assert.ok((await asset.arrayBuffer()).byteLength > 0, path);
+    }
     let observed;
     t.mock.method(Character, 'findAndCountAll', async ({ where }) => {
         observed = where.source_id;
