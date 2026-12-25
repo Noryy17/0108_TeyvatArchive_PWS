@@ -1,5 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { X509Certificate } = require('node:crypto');
 const options = require('../src/config/db-options');
 
 const remote = {
@@ -25,6 +26,16 @@ test('Supabase memakai schema terpisah, TLS terverifikasi dan port sesuai tahap'
         assert.equal(config.dialectOptions.ssl.rejectUnauthorized, true);
         assert.equal(config.pool.max, 2);
     }
+});
+
+test('CA Supabase dan nama host diverifikasi hanya pada koneksi cloud', () => {
+    const { ssl } = options({ ...remote, VERCEL: '1' }).dialectOptions;
+    const cert = new X509Certificate(ssl.ca);
+    assert.equal(cert.ca, true);
+    assert.equal(cert.fingerprint256,
+        '80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA');
+    assert.equal(ssl.servername, remote.SUPABASE_HOST);
+    assert.equal(options({ DB_HOST: 'localhost' }).dialectOptions?.ssl, undefined);
 });
 
 test('Peran aplikasi hanya untuk runtime, bukan untuk sinkronisasi tabel', () => {

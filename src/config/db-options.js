@@ -1,3 +1,6 @@
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
 function databaseOptions(env, setup = false) {
     const base = { dialect: 'postgres', dialectModule: require('pg'), logging: false };
     if (!setup && env.VERCEL !== '1' && env.NODE_ENV !== 'production') {
@@ -20,7 +23,15 @@ function databaseOptions(env, setup = false) {
         ...base, database: 'postgres', username, password: env.SUPABASE_PASSWORD,
         host, port: setup ? 5432 : 6543,
         define: { schema: 'teyvat' },
-        dialectOptions: { ssl: { rejectUnauthorized: true }, connectionTimeoutMillis: 10000 },
+        dialectOptions: {
+            // Supabase issues its own CA. Trust it only for this PostgreSQL connection.
+            ssl: {
+                ca: readFileSync(join(__dirname, 'supabase-root-2021.crt'), 'utf8'),
+                rejectUnauthorized: true,
+                servername: host
+            },
+            connectionTimeoutMillis: 10000
+        },
         pool: { min: 0, max: 2, idle: 5000, acquire: 15000 }
     };
 }
