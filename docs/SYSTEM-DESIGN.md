@@ -2,7 +2,7 @@
 
 # System Design
 
-**Teyvat Archive** menggunakan PostgreSQL untuk akun, sesi, dan enam koleksi katalog. Express menyajikan [Swagger UI](http://localhost:3000/api-docs/) dan menghubungkan karakter di database ke skill, biaya, serta sumber material di snapshot JSON 7.3.
+**Teyvat Archive** menggunakan PostgreSQL untuk akun, sesi, dan enam koleksi katalog. Express menyajikan [Swagger UI](https://teyvat-archive-0108.vercel.app/api-docs/) dan menghubungkan karakter di database ke skill, biaya, serta sumber material di snapshot JSON 7.3.
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
@@ -231,7 +231,9 @@ sequenceDiagram
 
 ## Deployment
 
-[Panduan deployment](DEPLOYMENT.md) menjelaskan aktivasi dan verifikasi produksi. Vercel memuat `src/app.js` dan melayani aset Swagger dari `public/api-docs`. Sequelize menggunakan koneksi TLS ke transaction pooler, maksimal dua koneksi per instance dan skema privat `teyvat`. Database Supabase telah diisi. Akses dari URL produksi masih harus diverifikasi.
+Vercel memuat [aplikasi Express](../src/app.js) langsung dari branch `main`. Alur awal melalui `src/server.js` pada diagram pertama berlaku untuk server lokal. Build menyiapkan delapan aset di `public/api-docs`. [Router dokumentasi](../src/docs/index.js) melayani berkas yang sama jika permintaan diteruskan ke Express.
+
+Sequelize membuka maksimal dua koneksi per proses ke transaction pooler Supabase pada port 6543. Driver memverifikasi sertifikat TLS dan nama host. Peran aplikasi mengakses delapan tabel di skema `teyvat`. PostgreSQL menghasilkan ID pengguna, sedangkan controller pendaftaran hanya menulis nama, email, hash kata sandi dan peran `user`.
 
 ```mermaid
 flowchart LR
@@ -240,6 +242,6 @@ flowchart LR
     V -->|Sequelize| S[("Supabase PostgreSQL")]
 ```
 
-Sesudah konfigurasi, uji koneksi dan endpoint pada URL deployment. Verifikasi operasi katalog terhadap database dan simpan bukti pengujian tanpa kredensial.
+Pada 25 Desember 2026, [pencarian Anastasya](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149), operasi admin, autentikasi dan rotasi sesi berhasil diuji di server publik. Lihat [panduan deployment](DEPLOYMENT.md) dan [bukti pengujian](TEST-RESULTS.md).
 
 [← Kembali ke progres proyek](../README.md#progres)

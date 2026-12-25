@@ -1,42 +1,44 @@
 # Menjalankan Teyvat Archive di Vercel
 
-Gunakan GitHub untuk kode, Vercel untuk Express, dan PostgreSQL Supabase untuk data. Server lokal tetap memakai konfigurasi PostgreSQL di `.env`.
+[Swagger UI](https://teyvat-archive-0108.vercel.app/api-docs/) · [Pencarian karakter](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149) · [Hasil pengujian](TEST-RESULTS.md)
+
+GitHub menyimpan kode, Vercel menjalankan Express, dan PostgreSQL Supabase menyimpan data. Server lokal tetap memakai konfigurasi PostgreSQL di `.env`.
 
 ## Database Teyvat Archive yang sudah disiapkan
 
 Skema privat `teyvat` memuat delapan tabel dengan RLS. Enam tabel katalog berisi 872 baris awal. Peran database `teyvat_app` dapat membaca dan mengubah katalog, membuat akun biasa, dan mengelola sesi. Peran ini tidak bisa mengubah peran pengguna, membuat akun admin, atau menjalankan fungsi aktivasi.
 
-1. Di dashboard Supabase, pilih proyek **Teyvat Archive**. Buka **Connect → Transaction pooler → View parameters**. Salin hanya **Host** yang berakhiran `.pooler.supabase.com`. Port runtime sudah ditetapkan ke 6543 di kode.
-2. Untuk aktivasi pertama saja, buka SQL Editor sebagai pemilik proyek. Jalankan perintah berikut secara privat. Fungsi ini khusus untuk database yang sudah disiapkan.
+### Akun demo untuk presentasi
+
+Di proyek Supabase yang sudah disiapkan, pemilik dapat membuat satu admin demo menggunakan SQL Editor. Jalankan satu kali secara privat dengan peran postgres.
 
 ```sql
-select * from teyvat.setup_vercel();
+select * from teyvat.create_demo_admin();
 ```
 
-3. Simpan kelima nilai hasilnya di pengelola kata sandi sebelum menutup tab. Fungsi mengaktifkan login database terbatas dan membuat satu admin demo. Eksekusi kedua akan ditolak agar kredensial yang sudah dipakai tidak tertimpa. Jangan bagikan tangkapan layar hasilnya.
-4. Gunakan `admin_email` dan `admin_password` hanya untuk login API saat demo online. Keduanya berbeda dari akun lokal dan tidak perlu dimasukkan ke Vercel.
+Simpan `admin_email` dan `admin_password` di pengelola kata sandi sebelum menutup hasil. Gunakan keduanya sebagai `email` dan `password` pada `POST /api/auth/login`. Akun ini hanya untuk login API, terpisah dari akun admin lokal. Fungsi menolak eksekusi ulang jika sudah ada admin dan tidak dapat dipanggil oleh peran aplikasi. Jangan menampilkan hasil SQL, token, password, atau Authorization selama merekam demo.
 
-## Konfigurasi aplikasi
+## Konfigurasi Vercel
 
-Di [Vercel](https://vercel.com/new), impor repository `Noryy17/0108_TeyvatArchive_PWS`, pilih branch produksi `main` dan direktori root. Jika diminta nama proyek gunakan `teyvat-archive-0108`. Biarkan Vercel mendeteksi Express. Gunakan Node.js 22.x dan biarkan pengaturan output bawaan. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan delapan aset Swagger tanpa mengakses database.
+Proyek `teyvat-archive-0108` di Vercel terhubung ke branch produksi `main` pada repository `Noryy17/0108_TeyvatArchive_PWS`. Direktori root memakai preset Express dan Node.js 22.x dengan region fungsi Singapura. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan delapan aset Swagger tanpa mengakses database.
 
-Masukkan hanya empat environment variable berikut pada lingkungan **Production**. Isi nilai tanpa tanda kutip.
+Gunakan empat variabel berikut pada lingkungan **Production**. Untuk instalasi baru, gunakan kredensial proyek sendiri.
 
-| Nama | Sumber |
+| Nama | Isi |
 | --- | --- |
-| `SUPABASE_HOST` | Host Transaction pooler dari langkah 1, tanpa protokol, port atau path |
-| `SUPABASE_USER` | Kolom SUPABASE_USER, termasuk akhiran referensi proyek |
-| `SUPABASE_PASSWORD` | Kolom SUPABASE_PASSWORD, tandai sensitif |
-| `JWT_SECRET` | Kolom JWT_SECRET, tandai sensitif |
+| `SUPABASE_HOST` | **Connect → Transaction pooler → View parameters → Host**, tanpa protokol, port atau path |
+| `SUPABASE_USER` | Peran aplikasi diikuti titik dan referensi proyek |
+| `SUPABASE_PASSWORD` | Password peran aplikasi, tandai sensitif |
+| `JWT_SECRET` | Rahasia penandatanganan JWT khusus produksi, tandai sensitif |
 
-Klik **Deploy**. Jika mengubah variabel setelah deployment, lakukan redeploy. Jangan unggah file .env, kunci layanan, token, atau rekaman layar yang memperlihatkan kredensial. Pastikan akses produksi publik sesuai kebutuhan penilaian, dengan operasi tulis tetap dilindungi autentikasi admin.
+Server memakai transaction pooler di port 6543. [Konfigurasi PostgreSQL](../src/config/db-options.js) memeriksa nama host dan rantai sertifikat menggunakan [CA Supabase](../src/config/supabase-root-2021.crt) khusus koneksi ini. Saat rotasi sertifikat, cocokkan dengan [sertifikat dari Supabase](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) dan ulangi verifikasi. Perubahan variabel memerlukan deployment baru. Jangan unggah file .env atau kredensial. Operasi tulis harus tetap dilindungi autentikasi admin.
 
 ## Verifikasi URL
 
-Ganti contoh URL dengan domain produksi yang benar dari Vercel.
+Jalankan dari direktori proyek untuk menguji domain produksi.
 
 ```cmd
-npm run verify:api -- https://nama-proyek.vercel.app
+npm run verify:api -- https://teyvat-archive-0108.vercel.app
 ```
 
 Pemeriksaan membaca status, halaman Swagger, OpenAPI dan aset, mengecek penolakan profil tanpa token, kemudian mencari Anastasya dan menghitung 2.072.500 Mora. Health check saja tidak memeriksa database. Buka `/api-docs/` di jendela privat dan coba satu permintaan lewat **Try it out**. Untuk menguji tulis, login sebagai admin demo, gunakan access token di **Authorize**, buat satu wilayah uji bernama unik, cari, ubah, lalu hapus hanya ID hasil pembuatan tersebut. Logout dan bersihkan **Authorize**.
@@ -45,6 +47,6 @@ Jika Swagger terbuka tetapi pencarian karakter gagal, cek host, nama peran beser
 
 ## Instalasi baru di database terpisah
 
-Fungsi aktivasi di atas hanya terpasang di proyek yang telah disiapkan. Untuk instalasi mandiri, buat database Supabase kosong khusus proyek. Gunakan `npm run cloud:init`, isi tiga parameter koneksi pemilik di `.env.cloud`, lalu jalankan `npm run cloud:prepare`. Skrip memakai session pooler 5432 untuk membuat skema, mengisi katalog jika kosong dan menyimpan kredensial admin di `.env.admin.cloud`. Gunakan peran server terbatas sebelum membuka akses publik. Jangan gunakan alur ini untuk menimpa instalasi yang sudah aktif.
+Fungsi pembuatan admin di atas hanya terpasang di proyek yang telah disiapkan. Untuk instalasi mandiri, buat database Supabase kosong khusus proyek. Gunakan `npm run cloud:init`, isi tiga parameter koneksi pemilik di `.env.cloud`, lalu jalankan `npm run cloud:prepare`. Skrip memakai session pooler 5432 untuk membuat skema, mengisi katalog jika kosong dan menyimpan kredensial admin di `.env.admin.cloud`. Gunakan peran server terbatas sebelum membuka akses publik. Jangan gunakan alur ini untuk menimpa instalasi yang sudah aktif.
 
 [Dokumentasi Express di Vercel](https://vercel.com/docs/frameworks/backend/express) · [Koneksi PostgreSQL Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Kembali ke README](../README.md)

@@ -12,9 +12,15 @@ Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap keb
 
 <img src="docs/assets/teyvat-index.png" width="100%" alt="Arsip 7.3 berisi 128 karakter, 259 senjata, 535 material, dan 39 domain.">
 
-**[Swagger UI lokal](http://localhost:3000/api-docs/)** · [Cara mencoba API](#coba-api-di-swagger-ui) · [Dataset 7.3](src/data/teyvat-archive-7.3.json)
+**[Buka Swagger UI](https://teyvat-archive-0108.vercel.app/api-docs/)** · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) · [Hasil pengujian](docs/TEST-RESULTS.md)
 
-PostgreSQL menyimpan akun, sesi, dan enam koleksi katalog. API menghubungkan karakter dengan skill, biaya upgrade, drop musuh, serta jadwal domain dari dataset lokal.
+### Demo dari HP atau laptop
+
+Tanpa instalasi atau login, buka [profil Anastasya](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149), [skill dan konstelasi](https://teyvat-archive-0108.vercel.app/api/characters/6/skills), lalu [rencana farming](https://teyvat-archive-0108.vercel.app/api/characters/6/farming). Cari `total.mora` di dalam `data`. Enam tahap ascension dan satu talent level 1–10 membutuhkan **2.072.500 Mora**. ID `6` berlaku di database demo saat pengujian.
+
+Untuk menjalankan permintaan sendiri, buka [GET /api/health di Swagger](https://teyvat-archive-0108.vercel.app/api-docs/#/Server/get_api_health) → **Try it out** → **Execute**. Hasil yang diharapkan adalah HTTP `200` dan status `online`.
+
+PostgreSQL menyimpan akun, sesi, dan enam koleksi katalog. API menghubungkan karakter dengan skill, biaya upgrade, drop musuh, serta jadwal domain dari [dataset 7.3](src/data/teyvat-archive-7.3.json). Dari 128 entri karakter, 120 memenuhi syarat impor. Delapan lainnya masih menunggu data wilayah.
 
 [SRS dan use case](docs/SRS.md) · [ERD](docs/diagrams/erd.svg) · [Deployment dan verifikasi](docs/DEPLOYMENT.md)
 
@@ -107,7 +113,7 @@ Simpan kredensial admin lokal di `.env.admin.local` secara privat. Perintah pemb
 
 ## Endpoint
 
-Setelah `npm run dev` aktif, buka **[Swagger UI](http://localhost:3000/api-docs/)** atau [OpenAPI JSON](http://localhost:3000/openapi.json). Dokumentasi memuat 56 operasi pada 32 path. Jika kamu mengubah `PORT`, sesuaikan alamat lokalnya.
+Gunakan **[Swagger UI online](https://teyvat-archive-0108.vercel.app/api-docs/)**. Untuk pengembangan di laptop, jalankan `npm run dev`, lalu buka [Swagger UI lokal](http://localhost:3000/api-docs/) atau [OpenAPI JSON lokal](http://localhost:3000/openapi.json). Dokumentasi memuat 56 operasi pada 32 path. Jika kamu mengubah `PORT`, sesuaikan alamat lokalnya.
 
 ### Coba API di Swagger UI
 
@@ -139,7 +145,7 @@ Enam koleksi PostgreSQL memakai `id` lokal. Material, musuh, boss mingguan, dan 
 | GET | [`/`](http://localhost:3000/) | `200` · Pesan sambutan dan versi API `1.0.0` |
 | GET | [`/api/health`](http://localhost:3000/api/health) | `200` · `{"success":true,"status":"online"}` |
 
-Health check menunjukkan bahwa Express merespons. Server memeriksa koneksi PostgreSQL saat mulai berjalan, tanpa mengulang pemeriksaan itu pada setiap panggilan health check.
+Health check menunjukkan bahwa Express merespons. Saat dijalankan secara lokal, `src/server.js` memeriksa koneksi PostgreSQL sebelum membuka port. Di Vercel, gunakan [pencarian karakter](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149) untuk menguji koneksi database.
 
 ### Skill dan konstelasi
 
@@ -169,6 +175,12 @@ Health check menunjukkan bahwa Express merespons. Server memeriksa koneksi Postg
 
 ## Bukti pengujian
 
+**25 Desember 2026** · 86/86 tes Node.js lulus. Newman menjalankan 57 permintaan Postman dengan 58 pemeriksaan yang lulus. Seluruh 27 operasi GET publik pada spesifikasi OpenAPI merespons HTTP `200` di Vercel. [Buka laporan tes, cakupan kode dan hasil uji akses](docs/TEST-RESULTS.md).
+
+| Swagger UI di Vercel | Hasil Execute untuk GET /api/health |
+| :---: | :---: |
+| [![Halaman dokumentasi Teyvat Archive](docs/screenshots/14-swagger-production.jpg)](docs/screenshots/14-swagger-production.jpg) | [![Respons 200 dan status online dari deployment publik](docs/screenshots/15-health-production.jpg)](docs/screenshots/15-health-production.jpg) |
+
 Jalankan `npm test` dari folder proyek setelah menyiapkan PostgreSQL lokal, konfigurasi autentikasi, dan data seed. Tes membuka server sementara sendiri. Tes autentikasi dan katalog memakai akun serta entri uji sementara.
 
 | Perintah | Fokus |
@@ -180,6 +192,7 @@ Jalankan `npm test` dari folder proyek setelah menyiapkan PostgreSQL lokal, konf
 | `npm run test:enemies` | Musuh dan drop |
 | `npm run test:domains` | Jadwal, boss mingguan dan farming |
 | `npm run test:docs` | OpenAPI, aset Swagger UI, GET publik dan akses tanpa token |
+| `npm run verify:api -- https://teyvat-archive-0108.vercel.app` | Periksa deployment publik, akses tanpa token dan kalkulasi farming tanpa mengubah data |
 
 [Panduan bukti tes autentikasi](docs/AUTH.md#uji-otomatis-di-cmd)
 
@@ -215,8 +228,8 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 - [x] Menyediakan Swagger UI, OpenAPI 3.0.3 dan pengujian dokumentasi melalui HTTP.
 - [x] Menyiapkan SRS, diagram use case dan ERD.
 - [x] Mengisi enam katalog di Supabase dan menyediakan koleksi Postman untuk pengujian admin.
-- [ ] Menyimpan bukti Collection Runner untuk katalog lokal.
-- [ ] Menguji deployment aplikasi di Vercel dengan PostgreSQL di Supabase.
+- [x] Menjalankan kedua koleksi Postman melalui Newman dan menyimpan [hasilnya](docs/TEST-RESULTS.md#postman-dan-newman).
+- [x] Menguji deployment Vercel dengan PostgreSQL Supabase, termasuk login, rotasi sesi, pembatasan akses dan CRUD admin.
 
 <details>
 <summary><b>Jurnal pengembangan</b></summary>
@@ -229,6 +242,7 @@ Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
 | 22 Desember 2026 | Impor katalog, pengujian CRUD, serta endpoint skill dan konstelasi karakter. |
 | 22 Desember 2026 | Kalkulator material, drop musuh, domain, boss mingguan, farming, dan Swagger UI. |
 | 24 Desember 2026 | Pemisahan controller, pengujian enam katalog, konfigurasi Vercel, Supabase, diagram dan SRS. Tes lokal lulus 84/84. |
+| 25 Desember 2026 | Verifikasi TLS Supabase, perbaikan aset Swagger dan registrasi, pengujian Vercel, perbaikan kompatibilitas Newman, serta laporan tes. |
 
 </details>
 

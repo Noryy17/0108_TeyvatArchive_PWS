@@ -28,9 +28,15 @@ Panduan visual dokumentasi Teyvat Archive. Cahaya bulan di atas hamparan bunga b
 
 ![128 karakter, 259 senjata, 535 material, dan 39 domain](assets/teyvat-index.png)
 
+## Swagger UI
+
+[Contoh produksi](screenshots/14-swagger-production.jpg) · [Respons server](screenshots/15-health-production.jpg) · [Stylesheet](../src/docs/docs.css)
+
+Di layar lebar, judul Georgia dan petunjuk penggunaan berada di sisi kiri. Foto bulan mengisi sisi kanan. Pada lebar 760 piksel ke bawah, foto berada di atas teks, judul berukuran 34 piksel, dan path panjang dapat berpindah baris. Pertahankan nama metode HTTP dan kode status dalam teks agar hasil tetap terbaca tanpa bergantung pada warna.
+
 ## Saat memperbarui arsip
 
 1. Jalankan validasi di bagian [Catatan petualang](../README.md#catatan-petualang). Cocokkan hasilnya dengan panel, teks alternatif, dan tabel indeks sebelum memperbarui gambar.
-2. Simpan gambar presentasi di `docs/assets/` dan bukti aktual di `docs/screenshots/`. Gunakan huruf kecil dan tanda hubung. Nomor berikutnya untuk bukti dataset adalah `05-dataset-validation.png`.
+2. Simpan gambar presentasi di `docs/assets/` dan bukti aktual di `docs/screenshots/`. Gunakan huruf kecil dan tanda hubung. Gunakan nomor urut baru untuk bukti tambahan agar riwayat sebelumnya tetap tersedia.
 3. Tambahkan tautan screenshot setelah berkas tersedia. Periksa huruf besar-kecil setiap path dan buka setiap gambar dari README.
 4. Periksa ulang tampilan terang dan gelap, termasuk saat layar sempit. Pertahankan informasi utama dalam teks agar tetap terbaca tanpa gambar.
