@@ -45,6 +45,9 @@ router.get('/api-docs/docs.css', (req, res) => res.sendFile(path.join(__dirname,
 router.get('/api-docs/moon.webp', (req, res) =>
     res.sendFile(path.join(__dirname, '../../docs/assets/teyvat-moon.webp'))
 );
+router.get('/api-docs/data-teyvat-archive.xlsx', (req, res) =>
+    res.sendFile(path.join(__dirname, '../../docs/data-teyvat-archive.xlsx'))
+);
 
 router.use('/api-docs', swaggerUi.serveFiles(null, options));
 router.get('/api-docs/', swaggerUi.setup(null, options));

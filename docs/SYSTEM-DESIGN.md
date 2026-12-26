@@ -231,7 +231,7 @@ sequenceDiagram
 
 ## Deployment
 
-Vercel memuat [aplikasi Express](../src/app.js) langsung dari branch `main`. Alur awal melalui `src/server.js` pada diagram pertama berlaku untuk server lokal. Build menyiapkan delapan aset di `public/api-docs`. [Router dokumentasi](../src/docs/index.js) melayani berkas yang sama jika permintaan diteruskan ke Express.
+Vercel memuat [aplikasi Express](../src/app.js) langsung dari branch `main`. Alur awal melalui `src/server.js` pada diagram pertama berlaku untuk server lokal. Build menyiapkan sembilan aset di `public/api-docs`, termasuk [data lengkap dalam Excel](data-teyvat-archive.xlsx) yang bisa diunduh dari Swagger UI. [Router dokumentasi](../src/docs/index.js) melayani berkas yang sama jika permintaan diteruskan ke Express.
 
 Sequelize membuka maksimal dua koneksi per proses ke transaction pooler Supabase pada port 6543. Driver memverifikasi sertifikat TLS dan nama host. Peran aplikasi mengakses delapan tabel di skema `teyvat`. PostgreSQL menghasilkan ID pengguna, sedangkan controller pendaftaran hanya menulis nama, email, hash kata sandi dan peran `user`.
 

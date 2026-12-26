@@ -245,7 +245,8 @@ module.exports = {
             '2. Ketik nama di kolom **search**, misalnya Xiao. Kolom lain biarkan saja.\n' +
             '3. Klik **Execute**. Hasilnya muncul di **Response body**.\n\n' +
             'Mencari data tidak perlu login. Tanda gembok berarti perlu login.\n\n' +
-            '[Buka spesifikasi OpenAPI](/openapi.json)'
+            '**Belum tahu mau cari apa?** Unduh daftar nama dan ID semua data, lalu pilih yang ingin dicoba.\n\n' +
+            '[Unduh data lengkap (Excel)](/api-docs/data-teyvat-archive.xlsx) [Buka spesifikasi OpenAPI](/openapi.json)'
     },
     servers: [{ url: '/', description: 'Server saat ini' }],
     tags: Object.entries({

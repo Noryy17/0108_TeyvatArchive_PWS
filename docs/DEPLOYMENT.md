@@ -20,7 +20,7 @@ Simpan `admin_email` dan `admin_password` di pengelola kata sandi sebelum menutu
 
 ## Konfigurasi Vercel
 
-Proyek `teyvat-archive-0108` di Vercel terhubung ke branch produksi `main` pada repository `Noryy17/0108_TeyvatArchive_PWS`. Direktori root memakai preset Express dan Node.js 22.x dengan region fungsi Singapura. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan delapan aset Swagger tanpa mengakses database.
+Proyek `teyvat-archive-0108` di Vercel terhubung ke branch produksi `main` pada repository `Noryy17/0108_TeyvatArchive_PWS`. Direktori root memakai preset Express dan Node.js 22.x dengan region fungsi Singapura. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan sembilan aset Swagger tanpa mengakses database.
 
 Gunakan empat variabel berikut pada lingkungan **Production**. Untuk instalasi baru, gunakan kredensial proyek sendiri.
 

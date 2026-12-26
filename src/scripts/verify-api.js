@@ -26,6 +26,7 @@ async function verify(base) {
     await check('/api-docs/favicon-32x32.png', 'image/png');
     await check('/api-docs/docs.css', 'css');
     await check('/api-docs/moon.webp', 'image/webp');
+    await check('/api-docs/data-teyvat-archive.xlsx', 'spreadsheetml.sheet');
     await check('/api/auth/me', 'json', 401);
 
     const result = await check('/api/characters?source_id=10000149');
