@@ -173,7 +173,7 @@ Contohnya, Anastasya memiliki `source_id` karakter `10000149` dan set skill `149
 
 ### Dokumentasi interaktif
 
-[Swagger UI](../src/docs/index.js) memuat [spesifikasi OpenAPI](../src/docs/openapi.js) dari `/openapi.json`. [Skema](../src/docs/schemas.js) memisahkan field input dari ID dan relasi hasil baca. Permintaan di **Try it out** menuju server yang sedang dibuka. Swagger UI tidak menyimpan token setelah halaman dimuat ulang. Jalankan `npm run test:docs` untuk menguji aset, referensi skema, akses tanpa JWT, dan endpoint baca publik.
+[Swagger UI](../src/docs/index.js) memuat [spesifikasi OpenAPI](../src/docs/openapi.js) dari `/openapi.json`. [Skema](../src/docs/schemas.js) memisahkan field input dari ID dan relasi hasil baca. Formulir setiap endpoint langsung terbuka, dan permintaan dari **Execute** menuju server yang sedang dibuka. Swagger UI tidak menyimpan token setelah halaman dimuat ulang. Jalankan `npm run test:docs` untuk menguji aset, referensi skema, akses tanpa JWT, dan endpoint baca publik.
 
 ### Contoh penelusuran
 

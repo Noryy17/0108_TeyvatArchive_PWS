@@ -120,7 +120,7 @@ ERD dan use case diagram memakai garis dan teks hitam di atas latar putih. Setia
 
 ### Swagger UI
 
-Tampilan diatur di [docs.css](../src/docs/docs.css) dengan tema malam: latar `#141a2e`, panel `#1d2540`, garis emas `#d3bc8e`, dan teks krem `#ece5d8`. Warna lain hanya menandai metode HTTP dan pesan kesalahan. Di layar lebar, judul berada di kiri dan gambar bulan di kanan. Pada lebar 760 piksel ke bawah, gambar berpindah ke atas judul. [Lihat contohnya](screenshots/14-swagger-production.jpg).
+Tampilan diatur di [docs.css](../src/docs/docs.css) dengan tema malam: latar `#141a2e`, panel `#1d2540`, garis emas `#d3bc8e`, dan teks krem `#ece5d8`. Warna lain hanya menandai metode HTTP dan pesan kesalahan. Di layar lebar, judul berada di kiri dan gambar bulan di kanan. Pada lebar 760 piksel ke bawah, gambar berpindah ke atas judul. Setiap endpoint menjelaskan apa yang diisi dan tombol yang diklik, sehingga bisa dicoba tanpa membaca dokumen lain. [Lihat contohnya](screenshots/14-swagger-production.jpg).
 
 ## Gaya bahasa
 

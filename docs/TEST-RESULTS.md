@@ -16,7 +16,7 @@ Jumlah per baris memakai satuan yang berbeda dan sebagian skenario saling tumpan
 
 ## Demo publik
 
-1. Buka [GET /api/health di Swagger](https://teyvat-archive-0108.vercel.app/api-docs/#/Server/get_api_health) dan pilih **Try it out → Execute**. Respons `200` dengan `status` bernilai `online` membuktikan Express merespons.
+1. Buka [GET /api/health di Swagger](https://teyvat-archive-0108.vercel.app/api-docs/#/Server/get_api_health) dan klik **Execute**. Respons `200` dengan `status` bernilai `online` membuktikan Express merespons.
 2. Buka [pencarian Anastasya](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149) untuk memeriksa pembacaan PostgreSQL. Gunakan ID dari `data[0].id` untuk permintaan berikutnya.
 3. Bandingkan [skill](https://teyvat-archive-0108.vercel.app/api/characters/6/skills), [material](https://teyvat-archive-0108.vercel.app/api/characters/6/materials) dan [farming](https://teyvat-archive-0108.vercel.app/api/characters/6/farming). Hasil farming menyertakan lokasi dan jadwal untuk material yang memiliki data sumber.
 4. Buka [profil tanpa token](https://teyvat-archive-0108.vercel.app/api/auth/me) di tab baru. Pada langkah ini server harus menolak akses dengan HTTP `401`.

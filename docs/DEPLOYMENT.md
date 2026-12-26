@@ -41,7 +41,7 @@ Jalankan dari direktori proyek untuk menguji domain produksi.
 npm run verify:api -- https://teyvat-archive-0108.vercel.app
 ```
 
-Pemeriksaan membaca status, halaman Swagger, OpenAPI dan aset, mengecek penolakan profil tanpa token, kemudian mencari Anastasya dan menghitung 2.072.500 Mora. Health check saja tidak memeriksa database. Buka `/api-docs/` di jendela privat dan coba satu permintaan lewat **Try it out**. Untuk menguji tulis, login sebagai admin demo, gunakan access token di **Authorize**, buat satu wilayah uji bernama unik, cari, ubah, lalu hapus hanya ID hasil pembuatan tersebut. Logout dan bersihkan **Authorize**.
+Pemeriksaan membaca status, halaman Swagger, OpenAPI dan aset, mengecek penolakan profil tanpa token, kemudian mencari Anastasya dan menghitung 2.072.500 Mora. Health check saja tidak memeriksa database. Buka `/api-docs/` di jendela privat dan coba satu permintaan lewat **Execute**. Untuk menguji tulis, login sebagai admin demo, gunakan access token di **Authorize**, buat satu wilayah uji bernama unik, cari, ubah, lalu hapus hanya ID hasil pembuatan tersebut. Logout dan bersihkan **Authorize**.
 
 Jika Swagger terbuka tetapi pencarian karakter gagal, cek host, nama peran beserta referensi proyek, port, dan konfigurasi Production. Jangan matikan verifikasi sertifikat TLS. Untuk masalah login, pastikan akun yang dipakai sesuai server. Tes integrasi `npm test` hanya dijalankan dengan PostgreSQL lokal.
 
