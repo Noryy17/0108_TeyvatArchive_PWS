@@ -1,93 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1377" viewBox="0 0 1260 1377" role="img" aria-labelledby="t d"><title id="t">Use case diagram Teyvat Archive</title><desc id="d">Pengunjung memakai delapan fitur publik. Pengguna mewarisi akses pengunjung dan mengelola sesi sendiri. Admin mewarisi akses pengguna dan mengelola entri katalog.</desc><rect width="1260" height="1377" rx="16" fill="#F0F7FF"/><g font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-<rect x="250" y="30" width="984" height="1317" rx="18" fill="#fff" stroke="#123971" stroke-width="2.5"/>
-<text x="278" y="76" font-size="25" fill="#123971" font-weight="700" text-anchor="start">Teyvat Archive REST API</text>
-<defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#07152E" stroke-width="1.8"/></marker></defs>
-<path d="M164 435.0L308 148" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 228" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 308" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 388" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 494" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 574" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 654" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 435.0L308 734" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 922.0L308 848" fill="none" stroke="#126157" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 922.0L308 928" fill="none" stroke="#126157" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 922.0L308 1008" fill="none" stroke="#126157" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 1196.0L308 1122" fill="none" stroke="#B98A32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 1196.0L308 1202" fill="none" stroke="#B98A32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M164 1196.0L308 1282" fill="none" stroke="#B98A32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M118 864.0V553.0" fill="none" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M118 533.0l-12 20h24z" fill="#fff" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M118 1138.0V1040.0" fill="none" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M118 1020.0l-12 20h24z" fill="#fff" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="118" cy="399.0" r="17" fill="#E8F3FE" stroke="#123971" stroke-width="3"/>
-<path d="M118 416.0V453.0M84 433.0H152M118 453.0l-24 30M118 453.0l24 30" fill="none" stroke="#123971" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="118" y="505.0" font-size="21" fill="#123971" font-weight="700" text-anchor="middle">Pengunjung</text>
-<text x="118" y="525.0" font-size="15.5" fill="#47627F" font-weight="400" text-anchor="middle">tanpa login</text>
-<circle cx="118" cy="886.0" r="17" fill="#E3F4F0" stroke="#126157" stroke-width="3"/>
-<path d="M118 903.0V940.0M84 920.0H152M118 940.0l-24 30M118 940.0l24 30" fill="none" stroke="#126157" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="118" y="992.0" font-size="21" fill="#126157" font-weight="700" text-anchor="middle">Pengguna</text>
-<text x="118" y="1012.0" font-size="15.5" fill="#47627F" font-weight="400" text-anchor="middle">sudah login</text>
-<circle cx="118" cy="1160.0" r="17" fill="#FFF1D2" stroke="#8A5A00" stroke-width="3"/>
-<path d="M118 1177.0V1214.0M84 1194.0H152M118 1214.0l-24 30M118 1214.0l24 30" fill="none" stroke="#8A5A00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="118" y="1266.0" font-size="21" fill="#8A5A00" font-weight="700" text-anchor="middle">Admin</text>
-<text x="118" y="1286.0" font-size="15.5" fill="#47627F" font-weight="400" text-anchor="middle">peran admin</text>
-<path d="M772 928L944.4199492209895 951.2999931379716" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="858.2099746104948" y="922" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M772 1008L944.4199492209895 984.7000068620284" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="858.2099746104948" y="1026" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M772 1122L967.8594571772667 1174.9349884262883" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="877.9297285886333" y="1134.4674942131442" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M772 1202L932.0 1202.0" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="852.0" y="1194" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M772 1282L967.8594571772667 1229.0650115737117" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="877.9297285886333" y="1281.5325057868558" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M1068 1162L1068 1008.0" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="1078" y="1090.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start" font-style="italic">«include»</text>
-<path d="M540 463L540 419" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="552" y="446.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start" font-style="italic">«include»</text>
-<ellipse cx="540" cy="148" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="155" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-01  Mencari dan memfilter katalog</text>
-<ellipse cx="540" cy="228" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="235" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-02  Melihat detail katalog</text>
-<ellipse cx="540" cy="308" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="315" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-03  Melihat skill dan konstelasi</text>
-<ellipse cx="540" cy="388" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="395" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-04  Menghitung biaya upgrade</text>
-<ellipse cx="540" cy="494" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="501" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-05  Menyusun rencana farming</text>
-<ellipse cx="540" cy="574" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="581" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-06  Menelusuri material, musuh, domain</text>
-<ellipse cx="540" cy="654" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="661" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-07  Mendaftar akun</text>
-<ellipse cx="540" cy="734" rx="232" ry="31" fill="#E8F3FE" stroke="#3B709B" stroke-width="2"/>
-<text x="540" y="741" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-08  Login</text>
-<ellipse cx="540" cy="848" rx="232" ry="31" fill="#E3F4F0" stroke="#126157" stroke-width="2"/>
-<text x="540" y="855" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-09  Memperbarui sesi</text>
-<ellipse cx="540" cy="928" rx="232" ry="31" fill="#E3F4F0" stroke="#126157" stroke-width="2"/>
-<text x="540" y="935" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-10  Melihat profil sendiri</text>
-<ellipse cx="540" cy="1008" rx="232" ry="31" fill="#E3F4F0" stroke="#126157" stroke-width="2"/>
-<text x="540" y="1015" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-11  Logout</text>
-<ellipse cx="540" cy="1122" rx="232" ry="31" fill="#FFF1D2" stroke="#B98A32" stroke-width="2"/>
-<text x="540" y="1129" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-12  Menambah entri katalog</text>
-<ellipse cx="540" cy="1202" rx="232" ry="31" fill="#FFF1D2" stroke="#B98A32" stroke-width="2"/>
-<text x="540" y="1209" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-13  Mengubah entri katalog</text>
-<ellipse cx="540" cy="1282" rx="232" ry="31" fill="#FFF1D2" stroke="#B98A32" stroke-width="2"/>
-<text x="540" y="1289" font-size="19.5" fill="#07152E" font-weight="500" text-anchor="middle">UC-14  Menghapus entri katalog</text>
-<ellipse cx="1068" cy="968.0" rx="136" ry="40" fill="#F2F5F9" stroke="#7C93AC" stroke-width="2"/>
-<text x="1068" y="963.0" font-size="18.5" fill="#07152E" font-weight="500" text-anchor="middle">Memverifikasi</text>
-<text x="1068" y="987.0" font-size="18.5" fill="#07152E" font-weight="500" text-anchor="middle">access token</text>
-<ellipse cx="1068" cy="1202" rx="136" ry="40" fill="#F2F5F9" stroke="#7C93AC" stroke-width="2"/>
-<text x="1068" y="1197" font-size="18.5" fill="#07152E" font-weight="500" text-anchor="middle">Memverifikasi</text>
-<text x="1068" y="1221" font-size="18.5" fill="#07152E" font-weight="500" text-anchor="middle">peran admin</text>
-<rect x="926" y="118" width="284" height="190" rx="10" fill="none" stroke="#A9C4DC" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="944" y="152" font-size="19" fill="#07152E" font-weight="700" text-anchor="start">Cara membaca</text>
-<path d="M944 184h50" fill="none" stroke="#3B709B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1010" y="190" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">aktor memakai fitur</text>
-<path d="M944 220h46" fill="none" stroke="#07152E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
-<text x="1010" y="226" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">selalu menjalankan</text>
-<path d="M944 256h34" fill="none" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M996 256l-18 -10v20z" fill="#fff" stroke="#07152E" stroke-width="2.4" stroke-linejoin="round"/>
-<text x="1010" y="262" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">mewarisi akses</text>
-<text x="1010" y="284" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">aktor yang ditunjuk</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1377" viewBox="0 0 1260 1377" role="img" aria-labelledby="t d"><title id="t">Use case diagram Teyvat Archive</title><desc id="d">Pengunjung memakai delapan fitur publik. Pengguna mewarisi akses pengunjung dan mengelola sesi sendiri. Admin mewarisi akses pengguna dan mengelola entri katalog.</desc><rect width="1260" height="1377" fill="#fff"/><g font-family="Arial, 'Liberation Sans', sans-serif">
+<rect x="250" y="30" width="984" height="1317" rx="0" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="278" y="76" font-size="25" fill="#000" font-weight="700" text-anchor="start">Teyvat Archive REST API</text>
+<defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#000" stroke-width="1.8"/></marker></defs>
+<path d="M164 435.0L308 148" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 228" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 308" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 388" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 494" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 574" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 654" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 435.0L308 734" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 922.0L308 848" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 922.0L308 928" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 922.0L308 1008" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 1196.0L308 1122" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 1196.0L308 1202" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 1196.0L308 1282" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 864.0V553.0" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 533.0l-12 20h24z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M118 1138.0V1040.0" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 1020.0l-12 20h24z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="118" cy="399.0" r="17" fill="#fff" stroke="#000" stroke-width="3"/>
+<path d="M118 416.0V453.0M84 433.0H152M118 453.0l-24 30M118 453.0l24 30" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="505.0" font-size="21" fill="#000" font-weight="700" text-anchor="middle">Pengunjung</text>
+<text x="118" y="525.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle">tanpa login</text>
+<circle cx="118" cy="886.0" r="17" fill="#fff" stroke="#000" stroke-width="3"/>
+<path d="M118 903.0V940.0M84 920.0H152M118 940.0l-24 30M118 940.0l24 30" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="992.0" font-size="21" fill="#000" font-weight="700" text-anchor="middle">Pengguna</text>
+<text x="118" y="1012.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle">sudah login</text>
+<circle cx="118" cy="1160.0" r="17" fill="#fff" stroke="#000" stroke-width="3"/>
+<path d="M118 1177.0V1214.0M84 1194.0H152M118 1214.0l-24 30M118 1214.0l24 30" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="1266.0" font-size="21" fill="#000" font-weight="700" text-anchor="middle">Admin</text>
+<text x="118" y="1286.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle">peran admin</text>
+<path d="M772 928L944.4199492209895 951.2999931379716" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="858.2099746104948" y="922" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M772 1008L944.4199492209895 984.7000068620284" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="858.2099746104948" y="1026" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M772 1122L967.8594571772667 1174.9349884262883" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="877.9297285886333" y="1134.4674942131442" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M772 1202L932.0 1202.0" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="852.0" y="1194" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M772 1282L967.8594571772667 1229.0650115737117" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="877.9297285886333" y="1281.5325057868558" font-size="15.5" fill="#000" font-weight="400" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M1068 1162L1068 1008.0" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="1078" y="1090.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start" font-style="italic">«include»</text>
+<path d="M540 463L540 419" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="552" y="446.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start" font-style="italic">«include»</text>
+<ellipse cx="540" cy="148" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="155" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-01  Mencari dan memfilter katalog</text>
+<ellipse cx="540" cy="228" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="235" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-02  Melihat detail katalog</text>
+<ellipse cx="540" cy="308" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="315" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-03  Melihat skill dan konstelasi</text>
+<ellipse cx="540" cy="388" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="395" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-04  Menghitung biaya upgrade</text>
+<ellipse cx="540" cy="494" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="501" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-05  Menyusun rencana farming</text>
+<ellipse cx="540" cy="574" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="581" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-06  Menelusuri material, musuh, domain</text>
+<ellipse cx="540" cy="654" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="661" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-07  Mendaftar akun</text>
+<ellipse cx="540" cy="734" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="741" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-08  Login</text>
+<ellipse cx="540" cy="848" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="855" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-09  Memperbarui sesi</text>
+<ellipse cx="540" cy="928" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="935" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-10  Melihat profil sendiri</text>
+<ellipse cx="540" cy="1008" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="1015" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-11  Logout</text>
+<ellipse cx="540" cy="1122" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="1129" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-12  Menambah entri katalog</text>
+<ellipse cx="540" cy="1202" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="1209" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-13  Mengubah entri katalog</text>
+<ellipse cx="540" cy="1282" rx="232" ry="31" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="540" y="1289" font-size="19.5" fill="#000" font-weight="500" text-anchor="middle">UC-14  Menghapus entri katalog</text>
+<ellipse cx="1068" cy="968.0" rx="136" ry="40" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1068" y="963.0" font-size="18.5" fill="#000" font-weight="500" text-anchor="middle">Memverifikasi</text>
+<text x="1068" y="987.0" font-size="18.5" fill="#000" font-weight="500" text-anchor="middle">access token</text>
+<ellipse cx="1068" cy="1202" rx="136" ry="40" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1068" y="1197" font-size="18.5" fill="#000" font-weight="500" text-anchor="middle">Memverifikasi</text>
+<text x="1068" y="1221" font-size="18.5" fill="#000" font-weight="500" text-anchor="middle">peran admin</text>
+<rect x="926" y="118" width="284" height="190" rx="0" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="944" y="152" font-size="19" fill="#000" font-weight="700" text-anchor="start">Cara membaca</text>
+<path d="M944 184h50" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1010" y="190" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">aktor memakai fitur</text>
+<path d="M944 220h46" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="1010" y="226" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">selalu menjalankan</text>
+<path d="M944 256h34" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M996 256l-18 -10v20z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1010" y="262" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">mewarisi akses</text>
+<text x="1010" y="284" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">aktor yang ditunjuk</text>
 </g></svg>

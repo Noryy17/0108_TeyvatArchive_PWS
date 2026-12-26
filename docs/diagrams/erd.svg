@@ -1,230 +1,230 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1298" viewBox="0 0 1280 1298" role="img" aria-labelledby="t d"><title id="t">ERD Teyvat Archive</title><desc id="d">Delapan tabel PostgreSQL. regions dan elements memiliki banyak characters. regions juga menjadi asal opsional weapons, foods, dan artifacts. users memiliki banyak refresh_tokens.</desc><rect width="1280" height="1298" rx="16" fill="#F0F7FF"/><g font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-<text x="30" y="48" font-size="24" fill="#123971" font-weight="700" text-anchor="start">Katalog</text>
-<text x="134" y="48" font-size="18" fill="#47627F" font-weight="400" text-anchor="start">6 entitas utama yang saling berelasi</text>
-<text x="30" y="1008" font-size="24" fill="#126157" font-weight="700" text-anchor="start">Akun dan sesi</text>
-<text x="206" y="1008" font-size="18" fill="#47627F" font-weight="400" text-anchor="start">2 tabel autentikasi</text>
-<path d="M370 201.0H470" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M380 192.0L380 210.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M388 192.0L388 210.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M453 201.0L470 191.0M453 201.0L470 211.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="446" cy="201.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M640.0 558V462" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M631.0 548L649.0 548" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M631.0 540L649.0 540" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M640.0 479L630.0 462M640.0 479L650.0 462" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="640.0" cy="486" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M470 651.0H370" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M460 642.0L460 660.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="446" cy="651.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M387 651.0L370 641.0M387 651.0L370 661.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="394" cy="651.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M810 651.0H910" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M820 642.0L820 660.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="834" cy="651.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M893 651.0L910 641.0M893 651.0L910 661.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="886" cy="651.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M810 621.0H860V171.0H910" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M820 612.0L820 630.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="834" cy="621.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M893 171.0L910 161.0M893 171.0L910 181.0" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="886" cy="171.0" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<path d="M370 1127.0H470" fill="none" stroke="#126157" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M380 1118.0L380 1136.0" fill="none" stroke="#126157" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M388 1118.0L388 1136.0" fill="none" stroke="#126157" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M453 1127.0L470 1117.0M453 1127.0L470 1137.0" fill="none" stroke="#126157" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="446" cy="1127.0" r="7" fill="#F0F7FF" stroke="#126157" stroke-width="2.6"/>
-<rect x="30" y="138.0" width="340" height="174" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M30 184.0V148.0a10 10 0 0 1 10 -10H360a10 10 0 0 1 10 10V184.0Z" fill="#123971"/>
-<text x="46" y="169.0" font-size="22" fill="#fff" font-weight="700" text-anchor="start">elements</text>
-<rect x="32" y="186.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="44" y="207.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="78" y="207.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="356" y="207.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<text x="44" y="237.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="78" y="237.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">name</text>
-<text x="356" y="237.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(50)</text>
-<text x="78" y="267.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="356" y="267.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="78" y="297.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="356" y="297.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="470" y="78" width="340" height="384" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M470 124V88a10 10 0 0 1 10 -10H800a10 10 0 0 1 10 10V124Z" fill="#123971"/>
-<text x="486" y="109" font-size="22" fill="#fff" font-weight="700" text-anchor="start">characters</text>
-<rect x="472" y="126.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="484" y="147.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="518" y="147.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="796" y="147.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="472" y="156.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="484" y="177.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">FK</text>
-<text x="518" y="177.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">region_id</text>
-<text x="796" y="177.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="472" y="186.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="484" y="207.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">FK</text>
-<text x="518" y="207.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">element_id</text>
-<text x="796" y="207.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<text x="484" y="237.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="518" y="237.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">source_id</text>
-<text x="796" y="237.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="518" y="267.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">name</text>
-<text x="796" y="267.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="518" y="297.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">rarity</text>
-<text x="796" y="297.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer 1–5</text>
-<text x="518" y="327.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">weapon_type</text>
-<text x="796" y="327.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(30)</text>
-<text x="518" y="357.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">is_playable</text>
-<text x="796" y="357.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">boolean</text>
-<text x="518" y="387.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="796" y="387.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="518" y="417.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">image_url</text>
-<text x="796" y="417.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(2048) ?</text>
-<text x="518" y="447.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="796" y="447.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="910" y="78" width="340" height="324" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M910 124V88a10 10 0 0 1 10 -10H1240a10 10 0 0 1 10 10V124Z" fill="#123971"/>
-<text x="926" y="109" font-size="22" fill="#fff" font-weight="700" text-anchor="start">weapons</text>
-<rect x="912" y="126.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="924" y="147.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="958" y="147.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="1236" y="147.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="912" y="156.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="924" y="177.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">FK</text>
-<text x="958" y="177.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">origin_region_id</text>
-<text x="1236" y="177.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="924" y="207.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="958" y="207.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">source_id</text>
-<text x="1236" y="207.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="958" y="237.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">name</text>
-<text x="1236" y="237.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="958" y="267.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">rarity</text>
-<text x="1236" y="267.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer 1–5</text>
-<text x="958" y="297.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">weapon_type</text>
-<text x="1236" y="297.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(30)</text>
-<text x="958" y="327.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="1236" y="327.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="958" y="357.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">image_url</text>
-<text x="1236" y="357.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(2048) ?</text>
-<text x="958" y="387.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="1236" y="387.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="30" y="558" width="340" height="384" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M30 604V568a10 10 0 0 1 10 -10H360a10 10 0 0 1 10 10V604Z" fill="#123971"/>
-<text x="46" y="589" font-size="22" fill="#fff" font-weight="700" text-anchor="start">artifacts</text>
-<rect x="32" y="606.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="44" y="627.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="78" y="627.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="356" y="627.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="32" y="636.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="44" y="657.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">FK</text>
-<text x="78" y="657.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">origin_region_id</text>
-<text x="356" y="657.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="44" y="687.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="78" y="687.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">source_id</text>
-<text x="356" y="687.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="78" y="717.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">name</text>
-<text x="356" y="717.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="78" y="747.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">rarity</text>
-<text x="356" y="747.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer 1–5</text>
-<text x="78" y="777.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">two_piece_effect</text>
-<text x="356" y="777.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="78" y="807.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">four_piece_effect</text>
-<text x="356" y="807.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="78" y="837.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">domain_location</text>
-<text x="356" y="837.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(150) ?</text>
-<text x="78" y="867.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="356" y="867.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="78" y="897.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">image_url</text>
-<text x="356" y="897.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(2048) ?</text>
-<text x="78" y="927.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="356" y="927.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="470" y="558" width="340" height="174" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M470 604V568a10 10 0 0 1 10 -10H800a10 10 0 0 1 10 10V604Z" fill="#123971"/>
-<text x="486" y="589" font-size="22" fill="#fff" font-weight="700" text-anchor="start">regions</text>
-<rect x="472" y="606.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="484" y="627.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="518" y="627.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="796" y="627.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<text x="484" y="657.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="518" y="657.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">name</text>
-<text x="796" y="657.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="518" y="687.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="796" y="687.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="518" y="717.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="796" y="717.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="910" y="558" width="340" height="294" rx="10" fill="#fff" stroke="#123971" stroke-width="2"/>
-<path d="M910 604V568a10 10 0 0 1 10 -10H1240a10 10 0 0 1 10 10V604Z" fill="#123971"/>
-<text x="926" y="589" font-size="22" fill="#fff" font-weight="700" text-anchor="start">foods</text>
-<rect x="912" y="606.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="924" y="627.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">PK</text>
-<text x="958" y="627.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="1236" y="627.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="912" y="636.0" width="336" height="30" fill="#DEEFFD"/>
-<text x="924" y="657.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">FK</text>
-<text x="958" y="657.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">region_id</text>
-<text x="1236" y="657.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="924" y="687.0" font-size="15" fill="#123971" font-weight="700" text-anchor="start">UQ</text>
-<text x="958" y="687.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">source_id</text>
-<text x="1236" y="687.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer ?</text>
-<text x="958" y="717.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">name</text>
-<text x="1236" y="717.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="958" y="747.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">rarity</text>
-<text x="1236" y="747.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer 1–5</text>
-<text x="958" y="777.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">description</text>
-<text x="1236" y="777.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">text ?</text>
-<text x="958" y="807.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">image_url</text>
-<text x="1236" y="807.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(2048) ?</text>
-<text x="958" y="837.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="1236" y="837.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="30" y="1034" width="340" height="234" rx="10" fill="#fff" stroke="#126157" stroke-width="2"/>
-<path d="M30 1080V1044a10 10 0 0 1 10 -10H360a10 10 0 0 1 10 10V1080Z" fill="#126157"/>
-<text x="46" y="1065" font-size="22" fill="#fff" font-weight="700" text-anchor="start">users</text>
-<rect x="32" y="1082.0" width="336" height="30" fill="#E3F4F0"/>
-<text x="44" y="1103.0" font-size="15" fill="#126157" font-weight="700" text-anchor="start">PK</text>
-<text x="78" y="1103.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="356" y="1103.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<text x="44" y="1133.0" font-size="15" fill="#126157" font-weight="700" text-anchor="start">UQ</text>
-<text x="78" y="1133.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">email</text>
-<text x="356" y="1133.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(255)</text>
-<text x="78" y="1163.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">username</text>
-<text x="356" y="1163.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(100)</text>
-<text x="78" y="1193.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">password_hash</text>
-<text x="356" y="1193.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(255)</text>
-<text x="78" y="1223.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">role</text>
-<text x="356" y="1223.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">user | admin</text>
-<text x="78" y="1253.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="356" y="1253.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="470" y="1034" width="340" height="234" rx="10" fill="#fff" stroke="#126157" stroke-width="2"/>
-<path d="M470 1080V1044a10 10 0 0 1 10 -10H800a10 10 0 0 1 10 10V1080Z" fill="#126157"/>
-<text x="486" y="1065" font-size="22" fill="#fff" font-weight="700" text-anchor="start">refresh_tokens</text>
-<rect x="472" y="1082.0" width="336" height="30" fill="#E3F4F0"/>
-<text x="484" y="1103.0" font-size="15" fill="#126157" font-weight="700" text-anchor="start">PK</text>
-<text x="518" y="1103.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">id</text>
-<text x="796" y="1103.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<rect x="472" y="1112.0" width="336" height="30" fill="#E3F4F0"/>
-<text x="484" y="1133.0" font-size="15" fill="#126157" font-weight="700" text-anchor="start">FK</text>
-<text x="518" y="1133.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">user_id</text>
-<text x="796" y="1133.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">integer</text>
-<text x="484" y="1163.0" font-size="15" fill="#126157" font-weight="700" text-anchor="start">UQ</text>
-<text x="518" y="1163.0" font-size="17" fill="#07152E" font-weight="600" text-anchor="start">token_hash</text>
-<text x="796" y="1163.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">varchar(64)</text>
-<text x="518" y="1193.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">expires_at</text>
-<text x="796" y="1193.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<text x="518" y="1223.0" font-size="17" fill="#07152E" font-weight="400" text-anchor="start">revoked_at</text>
-<text x="796" y="1223.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz ?</text>
-<text x="518" y="1253.0" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start">created_at, updated_at</text>
-<text x="796" y="1253.0" font-size="15" fill="#47627F" font-weight="400" text-anchor="end">timestamptz</text>
-<rect x="910" y="1034" width="340" height="234" rx="10" fill="none" stroke="#A9C4DC" stroke-width="2" stroke-dasharray="6 6"/>
-<text x="928" y="1066" font-size="19" fill="#07152E" font-weight="700" text-anchor="start">Cara membaca</text>
-<path d="M928 1096H984" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M938 1087L938 1105" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M946 1087L946 1105" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1002" y="1102" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">tepat satu</text>
-<path d="M928 1128H984" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M938 1119L938 1137" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="952" cy="1128" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<text x="1002" y="1134" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">nol atau satu</text>
-<path d="M928 1160H984" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M945 1160L928 1150M945 1160L928 1170" fill="none" stroke="#3B709B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="952" cy="1160" r="7" fill="#F0F7FF" stroke="#3B709B" stroke-width="2.6"/>
-<text x="1002" y="1166" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">nol atau banyak</text>
-<text x="928" y="1198" font-size="16" fill="#123971" font-weight="700" text-anchor="start">PK</text><text x="960" y="1198" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">primer</text><text x="1034" y="1198" font-size="16" fill="#123971" font-weight="700" text-anchor="start">FK</text><text x="1066" y="1198" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">asing</text><text x="1132" y="1198" font-size="16" fill="#123971" font-weight="700" text-anchor="start">UQ</text><text x="1166" y="1198" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">unik</text>
-<text x="928" y="1228" font-size="18" fill="#47627F" font-weight="700" text-anchor="start">?</text><text x="960" y="1228" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">boleh kosong (NULL)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1298" viewBox="0 0 1280 1298" role="img" aria-labelledby="t d"><title id="t">ERD Teyvat Archive</title><desc id="d">Delapan tabel PostgreSQL. regions dan elements memiliki banyak characters. regions juga menjadi asal opsional weapons, foods, dan artifacts. users memiliki banyak refresh_tokens.</desc><rect width="1280" height="1298" fill="#fff"/><g font-family="Arial, 'Liberation Sans', sans-serif">
+<text x="30" y="48" font-size="24" fill="#000" font-weight="700" text-anchor="start">Katalog</text>
+<text x="134" y="48" font-size="18" fill="#000" font-weight="400" text-anchor="start">6 entitas utama yang saling berelasi</text>
+<text x="30" y="1008" font-size="24" fill="#000" font-weight="700" text-anchor="start">Akun dan sesi</text>
+<text x="206" y="1008" font-size="18" fill="#000" font-weight="400" text-anchor="start">2 tabel autentikasi</text>
+<path d="M370 201.0H470" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 192.0L380 210.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M388 192.0L388 210.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M453 201.0L470 191.0M453 201.0L470 211.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="446" cy="201.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M640.0 558V462" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M631.0 548L649.0 548" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M631.0 540L649.0 540" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.0 479L630.0 462M640.0 479L650.0 462" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640.0" cy="486" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M470 651.0H370" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M460 642.0L460 660.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="446" cy="651.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M387 651.0L370 641.0M387 651.0L370 661.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="394" cy="651.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M810 651.0H910" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M820 642.0L820 660.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="834" cy="651.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M893 651.0L910 641.0M893 651.0L910 661.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="886" cy="651.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M810 621.0H860V171.0H910" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M820 612.0L820 630.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="834" cy="621.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M893 171.0L910 161.0M893 171.0L910 181.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="886" cy="171.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<path d="M370 1127.0H470" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 1118.0L380 1136.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M388 1118.0L388 1136.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M453 1127.0L470 1117.0M453 1127.0L470 1137.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="446" cy="1127.0" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<rect x="30" y="138.0" width="340" height="174" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M30 184.0H370" stroke="#000" stroke-width="2"/>
+<text x="200.0" y="169.0" font-size="22" fill="#000" font-weight="700" text-anchor="middle">elements</text>
+<rect x="32" y="186.0" width="336" height="30" fill="#fff"/>
+<text x="44" y="207.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="78" y="207.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="356" y="207.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<text x="44" y="237.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="78" y="237.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">name</text>
+<text x="356" y="237.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(50)</text>
+<text x="78" y="267.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="356" y="267.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="78" y="297.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="356" y="297.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="470" y="78" width="340" height="384" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M470 124H810" stroke="#000" stroke-width="2"/>
+<text x="640.0" y="109" font-size="22" fill="#000" font-weight="700" text-anchor="middle">characters</text>
+<rect x="472" y="126.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="147.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="518" y="147.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="796" y="147.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="472" y="156.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="177.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="518" y="177.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">region_id</text>
+<text x="796" y="177.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="472" y="186.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="207.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="518" y="207.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">element_id</text>
+<text x="796" y="207.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<text x="484" y="237.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="518" y="237.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">source_id</text>
+<text x="796" y="237.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="518" y="267.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">name</text>
+<text x="796" y="267.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="518" y="297.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">rarity</text>
+<text x="796" y="297.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer 1–5</text>
+<text x="518" y="327.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">weapon_type</text>
+<text x="796" y="327.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(30)</text>
+<text x="518" y="357.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">is_playable</text>
+<text x="796" y="357.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">boolean</text>
+<text x="518" y="387.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="796" y="387.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="518" y="417.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">image_url</text>
+<text x="796" y="417.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(2048) ?</text>
+<text x="518" y="447.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="796" y="447.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="910" y="78" width="340" height="324" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M910 124H1250" stroke="#000" stroke-width="2"/>
+<text x="1080.0" y="109" font-size="22" fill="#000" font-weight="700" text-anchor="middle">weapons</text>
+<rect x="912" y="126.0" width="336" height="30" fill="#fff"/>
+<text x="924" y="147.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="958" y="147.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="1236" y="147.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="912" y="156.0" width="336" height="30" fill="#fff"/>
+<text x="924" y="177.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="958" y="177.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">origin_region_id</text>
+<text x="1236" y="177.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="924" y="207.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="958" y="207.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">source_id</text>
+<text x="1236" y="207.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="958" y="237.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">name</text>
+<text x="1236" y="237.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="958" y="267.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">rarity</text>
+<text x="1236" y="267.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer 1–5</text>
+<text x="958" y="297.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">weapon_type</text>
+<text x="1236" y="297.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(30)</text>
+<text x="958" y="327.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="1236" y="327.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="958" y="357.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">image_url</text>
+<text x="1236" y="357.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(2048) ?</text>
+<text x="958" y="387.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="1236" y="387.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="30" y="558" width="340" height="384" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M30 604H370" stroke="#000" stroke-width="2"/>
+<text x="200.0" y="589" font-size="22" fill="#000" font-weight="700" text-anchor="middle">artifacts</text>
+<rect x="32" y="606.0" width="336" height="30" fill="#fff"/>
+<text x="44" y="627.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="78" y="627.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="356" y="627.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="32" y="636.0" width="336" height="30" fill="#fff"/>
+<text x="44" y="657.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="78" y="657.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">origin_region_id</text>
+<text x="356" y="657.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="44" y="687.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="78" y="687.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">source_id</text>
+<text x="356" y="687.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="78" y="717.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">name</text>
+<text x="356" y="717.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="78" y="747.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">rarity</text>
+<text x="356" y="747.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer 1–5</text>
+<text x="78" y="777.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">two_piece_effect</text>
+<text x="356" y="777.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="78" y="807.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">four_piece_effect</text>
+<text x="356" y="807.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="78" y="837.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">domain_location</text>
+<text x="356" y="837.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(150) ?</text>
+<text x="78" y="867.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="356" y="867.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="78" y="897.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">image_url</text>
+<text x="356" y="897.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(2048) ?</text>
+<text x="78" y="927.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="356" y="927.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="470" y="558" width="340" height="174" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M470 604H810" stroke="#000" stroke-width="2"/>
+<text x="640.0" y="589" font-size="22" fill="#000" font-weight="700" text-anchor="middle">regions</text>
+<rect x="472" y="606.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="627.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="518" y="627.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="796" y="627.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<text x="484" y="657.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="518" y="657.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">name</text>
+<text x="796" y="657.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="518" y="687.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="796" y="687.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="518" y="717.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="796" y="717.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="910" y="558" width="340" height="294" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M910 604H1250" stroke="#000" stroke-width="2"/>
+<text x="1080.0" y="589" font-size="22" fill="#000" font-weight="700" text-anchor="middle">foods</text>
+<rect x="912" y="606.0" width="336" height="30" fill="#fff"/>
+<text x="924" y="627.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="958" y="627.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="1236" y="627.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="912" y="636.0" width="336" height="30" fill="#fff"/>
+<text x="924" y="657.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="958" y="657.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">region_id</text>
+<text x="1236" y="657.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="924" y="687.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="958" y="687.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">source_id</text>
+<text x="1236" y="687.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer ?</text>
+<text x="958" y="717.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">name</text>
+<text x="1236" y="717.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="958" y="747.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">rarity</text>
+<text x="1236" y="747.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer 1–5</text>
+<text x="958" y="777.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">description</text>
+<text x="1236" y="777.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">text ?</text>
+<text x="958" y="807.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">image_url</text>
+<text x="1236" y="807.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(2048) ?</text>
+<text x="958" y="837.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="1236" y="837.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="30" y="1034" width="340" height="234" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M30 1080H370" stroke="#000" stroke-width="2"/>
+<text x="200.0" y="1065" font-size="22" fill="#000" font-weight="700" text-anchor="middle">users</text>
+<rect x="32" y="1082.0" width="336" height="30" fill="#fff"/>
+<text x="44" y="1103.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="78" y="1103.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="356" y="1103.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<text x="44" y="1133.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="78" y="1133.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">email</text>
+<text x="356" y="1133.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(255)</text>
+<text x="78" y="1163.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">username</text>
+<text x="356" y="1163.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(100)</text>
+<text x="78" y="1193.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">password_hash</text>
+<text x="356" y="1193.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(255)</text>
+<text x="78" y="1223.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">role</text>
+<text x="356" y="1223.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">user | admin</text>
+<text x="78" y="1253.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="356" y="1253.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="470" y="1034" width="340" height="234" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M470 1080H810" stroke="#000" stroke-width="2"/>
+<text x="640.0" y="1065" font-size="22" fill="#000" font-weight="700" text-anchor="middle">refresh_tokens</text>
+<rect x="472" y="1082.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="1103.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">PK</text>
+<text x="518" y="1103.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">id</text>
+<text x="796" y="1103.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<rect x="472" y="1112.0" width="336" height="30" fill="#fff"/>
+<text x="484" y="1133.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">FK</text>
+<text x="518" y="1133.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">user_id</text>
+<text x="796" y="1133.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">integer</text>
+<text x="484" y="1163.0" font-size="15" fill="#000" font-weight="700" text-anchor="start">UQ</text>
+<text x="518" y="1163.0" font-size="17" fill="#000" font-weight="600" text-anchor="start">token_hash</text>
+<text x="796" y="1163.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">varchar(64)</text>
+<text x="518" y="1193.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">expires_at</text>
+<text x="796" y="1193.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<text x="518" y="1223.0" font-size="17" fill="#000" font-weight="400" text-anchor="start">revoked_at</text>
+<text x="796" y="1223.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz ?</text>
+<text x="518" y="1253.0" font-size="15.5" fill="#000" font-weight="400" text-anchor="start">created_at, updated_at</text>
+<text x="796" y="1253.0" font-size="15" fill="#000" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="910" y="1034" width="340" height="234" rx="0" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="928" y="1066" font-size="19" fill="#000" font-weight="700" text-anchor="start">Cara membaca</text>
+<path d="M928 1096H984" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M938 1087L938 1105" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M946 1087L946 1105" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1002" y="1102" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">tepat satu</text>
+<path d="M928 1128H984" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M938 1119L938 1137" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="952" cy="1128" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<text x="1002" y="1134" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">nol atau satu</text>
+<path d="M928 1160H984" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M945 1160L928 1150M945 1160L928 1170" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="952" cy="1160" r="7" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<text x="1002" y="1166" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">nol atau banyak</text>
+<text x="928" y="1198" font-size="16" fill="#000" font-weight="700" text-anchor="start">PK</text><text x="960" y="1198" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">primer</text><text x="1034" y="1198" font-size="16" fill="#000" font-weight="700" text-anchor="start">FK</text><text x="1066" y="1198" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">asing</text><text x="1132" y="1198" font-size="16" fill="#000" font-weight="700" text-anchor="start">UQ</text><text x="1166" y="1198" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">unik</text>
+<text x="928" y="1228" font-size="18" fill="#000" font-weight="700" text-anchor="start">?</text><text x="960" y="1228" font-size="16.5" fill="#000" font-weight="400" text-anchor="start">boleh kosong (NULL)</text>
 </g></svg>
