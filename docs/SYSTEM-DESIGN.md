@@ -1,4 +1,4 @@
-[← Teyvat Archive](../README.md) · [Panduan visual](DESIGN-SYSTEM.md)
+[← Teyvat Archive](../README.md) · [Design system](DESIGN-SYSTEM.md)
 
 # System Design
 
@@ -6,7 +6,7 @@
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
-[Kebutuhan dan diagram use case](SRS.md) · [Diagram ERD ringkas](diagrams/erd.svg)
+[Kebutuhan dan diagram use case](SRS.md) · [Gambar ERD](diagrams/erd.svg) · [Kamus data di Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing)
 
 ## Arsitektur saat ini
 
