@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="994" viewBox="0 0 1280 994" role="img" aria-labelledby="t d"><title id="t">Lembar design system Teyvat Archive</title><desc id="d">Delapan warna beserta kontrasnya, empat tingkat tipografi, serta contoh tabel, catatan, navigasi, dan langkah.</desc><rect width="1280" height="994" rx="16" fill="#F0F7FF"/><g font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<path d="M42 34L44.2 41.8L52 44L44.2 46.2L42 54L39.8 46.2L32 44L39.8 41.8Z" fill="#123971"/>
+<text x="64" y="52" font-size="25" fill="#123971" font-weight="700" text-anchor="start">Warna</text>
+<text x="1240" y="52" font-size="17" fill="#47627F" font-weight="400" text-anchor="end">kontras teks di atas setiap warna</text>
+<path d="M30 70H1250" stroke="#B8CDE0" stroke-width="1.5"/>
+<rect x="30" y="94" width="290" height="138" rx="12" fill="#07152E"/>
+<text x="50" y="132" font-size="22" fill="#F0F7FF" font-weight="700" text-anchor="start">Midnight</text>
+<text x="50" y="160" font-size="18" fill="#F0F7FF" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#07152E</text>
+<text x="50" y="190" font-size="16.5" fill="#F0F7FF" font-weight="400" text-anchor="start">Teks utama, panel gelap</text>
+<text x="50" y="214" font-size="15" fill="#F0F7FF" font-weight="400" text-anchor="start" opacity="1">Kontras 16,8 : 1</text>
+<rect x="340" y="94" width="290" height="138" rx="12" fill="#123971"/>
+<text x="360" y="132" font-size="22" fill="#F0F7FF" font-weight="700" text-anchor="start">Atlas Blue</text>
+<text x="360" y="160" font-size="18" fill="#F0F7FF" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#123971</text>
+<text x="360" y="190" font-size="16.5" fill="#F0F7FF" font-weight="400" text-anchor="start">Judul, kepala tabel</text>
+<text x="360" y="214" font-size="15" fill="#F0F7FF" font-weight="400" text-anchor="start" opacity="1">Kontras 10,5 : 1</text>
+<rect x="650" y="94" width="290" height="138" rx="12" fill="#126157"/>
+<text x="670" y="132" font-size="22" fill="#F0F7FF" font-weight="700" text-anchor="start">Teal</text>
+<text x="670" y="160" font-size="18" fill="#F0F7FF" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#126157</text>
+<text x="670" y="190" font-size="16.5" fill="#F0F7FF" font-weight="400" text-anchor="start">Akun dan sesi</text>
+<text x="670" y="214" font-size="15" fill="#F0F7FF" font-weight="400" text-anchor="start" opacity="1">Kontras 6,8 : 1</text>
+<rect x="960" y="94" width="290" height="138" rx="12" fill="#8A5A00"/>
+<text x="980" y="132" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="start">Amber</text>
+<text x="980" y="160" font-size="18" fill="#FFFFFF" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#8A5A00</text>
+<text x="980" y="190" font-size="16.5" fill="#FFFFFF" font-weight="400" text-anchor="start">Akses admin</text>
+<text x="980" y="214" font-size="15" fill="#FFFFFF" font-weight="400" text-anchor="start" opacity="1">Kontras 5,9 : 1</text>
+<rect x="30" y="250" width="290" height="138" rx="12" fill="#B9E5FF" stroke="#A9C4DC" stroke-width="1.5"/>
+<text x="50" y="288" font-size="22" fill="#07152E" font-weight="700" text-anchor="start">Starlight</text>
+<text x="50" y="316" font-size="18" fill="#07152E" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#B9E5FF</text>
+<text x="50" y="346" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Aksen di latar gelap</text>
+<text x="50" y="370" font-size="15" fill="#07152E" font-weight="400" text-anchor="start" opacity="1">Kontras 13,6 : 1</text>
+<rect x="340" y="250" width="290" height="138" rx="12" fill="#DEEFFD" stroke="#A9C4DC" stroke-width="1.5"/>
+<text x="360" y="288" font-size="22" fill="#07152E" font-weight="700" text-anchor="start">Frost</text>
+<text x="360" y="316" font-size="18" fill="#07152E" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#DEEFFD</text>
+<text x="360" y="346" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Sorotan baris, node</text>
+<text x="360" y="370" font-size="15" fill="#07152E" font-weight="400" text-anchor="start" opacity="1">Kontras 15,5 : 1</text>
+<rect x="650" y="250" width="290" height="138" rx="12" fill="#F0F7FF" stroke="#A9C4DC" stroke-width="1.5"/>
+<text x="670" y="288" font-size="22" fill="#07152E" font-weight="700" text-anchor="start">Moonlight</text>
+<text x="670" y="316" font-size="18" fill="#07152E" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#F0F7FF</text>
+<text x="670" y="346" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Latar diagram</text>
+<text x="670" y="370" font-size="15" fill="#07152E" font-weight="400" text-anchor="start" opacity="1">Kontras 16,8 : 1</text>
+<rect x="960" y="250" width="290" height="138" rx="12" fill="#47627F"/>
+<text x="980" y="288" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="start">Slate</text>
+<text x="980" y="316" font-size="18" fill="#FFFFFF" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#47627F</text>
+<text x="980" y="346" font-size="16.5" fill="#FFFFFF" font-weight="400" text-anchor="start">Teks pendukung</text>
+<text x="980" y="370" font-size="15" fill="#FFFFFF" font-weight="400" text-anchor="start" opacity="1">Kontras 6,3 : 1</text>
+<path d="M42 436L44.2 443.8L52 446L44.2 448.2L42 456L39.8 448.2L32 446L39.8 443.8Z" fill="#123971"/>
+<text x="64" y="454" font-size="25" fill="#123971" font-weight="700" text-anchor="start">Tipografi</text>
+<text x="1240" y="454" font-size="17" fill="#47627F" font-weight="400" text-anchor="end">tiga ukuran judul, satu ukuran isi</text>
+<path d="M30 472H1250" stroke="#B8CDE0" stroke-width="1.5"/>
+<text x="40" y="520" font-size="17" fill="#47627F" font-weight="400" text-anchor="start">Judul halaman</text>
+<text x="230" y="520" font-size="38" fill="#07152E" font-weight="700" text-anchor="start">Teyvat Archive</text>
+<text x="1240" y="520" font-size="16.5" fill="#123971" font-weight="500" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace"># satu kali per halaman</text>
+<text x="40" y="572" font-size="17" fill="#47627F" font-weight="400" text-anchor="start">Judul bagian</text>
+<text x="230" y="572" font-size="28" fill="#07152E" font-weight="700" text-anchor="start">Mulai lokal</text>
+<text x="1240" y="572" font-size="16.5" fill="#123971" font-weight="500" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">## 1 sampai 4 kata</text>
+<text x="40" y="624" font-size="17" fill="#47627F" font-weight="400" text-anchor="start">Subjudul</text>
+<text x="230" y="624" font-size="22" fill="#07152E" font-weight="700" text-anchor="start">Koleksi Postman</text>
+<text x="1240" y="624" font-size="16.5" fill="#123971" font-weight="500" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">### hanya jika bagian panjang</text>
+<text x="40" y="676" font-size="17" fill="#47627F" font-weight="400" text-anchor="start">Isi</text>
+<text x="230" y="676" font-size="18" fill="#07152E" font-weight="400" text-anchor="start">Satu paragraf menjelaskan satu hal.</text>
+<text x="1240" y="676" font-size="16.5" fill="#123971" font-weight="500" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">paragraf maksimal 3 kalimat</text>
+<path d="M42 730L44.2 737.8L52 740L44.2 742.2L42 750L39.8 742.2L32 740L39.8 737.8Z" fill="#123971"/>
+<text x="64" y="748" font-size="25" fill="#123971" font-weight="700" text-anchor="start">Komponen</text>
+<text x="1240" y="748" font-size="17" fill="#47627F" font-weight="400" text-anchor="end">dipakai berulang di semua halaman</text>
+<path d="M30 766H1250" stroke="#B8CDE0" stroke-width="1.5"/>
+<rect x="30" y="792" width="393" height="172" rx="12" fill="#fff" stroke="#B8CDE0" stroke-width="1.5"/>
+<text x="50" y="826" font-size="18" fill="#123971" font-weight="700" text-anchor="start">Tabel</text>
+<rect x="50" y="844" width="353" height="32" fill="#123971"/><text x="64" y="866" font-size="16" fill="#fff" font-weight="700" text-anchor="start">Metode</text><text x="160" y="866" font-size="16" fill="#fff" font-weight="700" text-anchor="start">Alamat</text><text x="389" y="866" font-size="16" fill="#fff" font-weight="700" text-anchor="end">Akses</text>
+<path d="M50 910h353" stroke="#B8CDE0"/><text x="64" y="899" font-size="15.5" fill="#07152E" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">GET</text><text x="160" y="899" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">/api/characters</text><text x="389" y="899" font-size="16" fill="#126157" font-weight="600" text-anchor="end">Publik</text>
+<path d="M50 944h353" stroke="#B8CDE0"/><text x="64" y="933" font-size="15.5" fill="#07152E" font-weight="700" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">POST</text><text x="160" y="933" font-size="15.5" fill="#07152E" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">/api/characters</text><text x="389" y="933" font-size="16" fill="#8A5A00" font-weight="600" text-anchor="end">Admin</text>
+<rect x="443" y="792" width="393" height="172" rx="12" fill="#fff" stroke="#B8CDE0" stroke-width="1.5"/>
+<text x="463" y="826" font-size="18" fill="#123971" font-weight="700" text-anchor="start">Catatan</text>
+<rect x="463" y="846" width="5" height="92" fill="#3B709B"/><text x="485" y="868" font-size="17" fill="#3B709B" font-weight="700" text-anchor="start">Catatan</text><text x="485" y="896" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Satu informasi yang mudah terlewat.</text><text x="485" y="922" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Paling banyak satu per bagian.</text>
+<rect x="856" y="792" width="393" height="172" rx="12" fill="#fff" stroke="#B8CDE0" stroke-width="1.5"/>
+<text x="876" y="826" font-size="18" fill="#123971" font-weight="700" text-anchor="start">Navigasi dan langkah</text>
+<text x="876" y="868" font-size="16.5" fill="#3B709B" font-weight="700" text-anchor="start">Mulai lokal</text><path d="M980 854L981.76 860.24L988 862L981.76 863.76L980 870L978.24 863.76L972 862L978.24 860.24Z" fill="#3B709B"/><text x="998" y="868" font-size="16.5" fill="#3B709B" font-weight="400" text-anchor="start">Endpoint</text><path d="M1082 854L1083.76 860.24L1090 862L1083.76 863.76L1082 870L1080.24 863.76L1074 862L1080.24 860.24Z" fill="#3B709B"/><text x="1100" y="868" font-size="16.5" fill="#3B709B" font-weight="400" text-anchor="start">Progres</text>
+<circle cx="889" cy="896" r="13" fill="#123971"/><text x="889" y="902" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text><text x="914" y="902" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Mulai dengan kata kerja</text>
+<circle cx="889" cy="930" r="13" fill="#123971"/><text x="889" y="936" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text><text x="914" y="936" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Satu tindakan per langkah</text>
+</g></svg>

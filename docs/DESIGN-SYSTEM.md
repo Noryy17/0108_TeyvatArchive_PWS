@@ -1,42 +1,144 @@
-[← Teyvat Archive](../README.md) · [Arsitektur & ERD](SYSTEM-DESIGN.md)
+[← Teyvat Archive](../README.md) · [Rancangan sistem](SYSTEM-DESIGN.md)
 
-# Design System
+# Design system
 
-Panduan visual dokumentasi Teyvat Archive. Cahaya bulan di atas hamparan bunga biru menjadi acuan palet. Motif bintang menghubungkan judul arsip, navigasi, dan panel statistik.
+Panduan ini menjaga README, dokumen, diagram, dan Swagger UI tetap seragam. Gunakan saat menambah atau mengubah halaman dokumentasi.
 
-![Sampul statis Teyvat Archive di bawah cahaya bulan](assets/teyvat-moon.webp)
+[Prinsip](#prinsip) · [Susunan README](#susunan-readme) · [Warna](#warna) · [Tipografi](#tipografi) · [Komponen](#komponen) · [Gaya bahasa](#gaya-bahasa) · [Pemeriksaan](#pemeriksaan)
 
-## Palet
+![Lembar ringkas berisi delapan warna, empat tingkat tipografi, dan contoh komponen](assets/design-system.svg)
 
-| Warna | Nilai | Pemakaian |
+## Prinsip
+
+1. **Yang paling dicari berada paling atas.** Tautan project muncul sebelum penjelasan teknis.
+2. **Satu bagian menjawab satu pertanyaan.** Jika jawabannya sudah ada di halaman lain, beri tautan.
+3. **Informasi penting ditulis sebagai teks.** Gambar dan warna hanya membantu, sehingga halaman tetap dapat dipahami tanpa keduanya.
+4. **Tulis yang sudah ada.** Fitur yang belum dibuat diberi keterangan "Belum dibuat".
+
+## Susunan README
+
+Urutan ini mengikuti pertanyaan pembaca. Pertahankan saat menambah isi.
+
+| Urutan | Bagian | Pertanyaan yang dijawab |
+| ---: | --- | --- |
+| 1 | Sampul dan ringkasan | Project apa ini? |
+| 2 | Tautan project | Di mana saya membukanya? |
+| 3 | Fitur | Apa yang bisa dilakukan, dan apakah ketentuannya terpenuhi? |
+| 4 | Rancangan | Bagaimana sistemnya disusun? |
+| 5 | Mulai lokal | Bagaimana menjalankannya? |
+| 6 | Endpoint | Bagaimana memakainya? |
+| 7 | Bukti pengujian | Apa buktinya berfungsi? |
+| 8 | Progres | Kapan dikerjakan? |
+| 9 | Catatan petualang dan kredit | Dari mana datanya? |
+
+## Warna
+
+Palet diambil dari gambar sampul, yaitu cahaya bulan di atas hamparan bunga biru. Teal dan Amber menandai hak akses.
+
+| Nama | Nilai | Dipakai untuk | Warna teks di atasnya |
+| --- | --- | --- | --- |
+| Midnight | `#07152E` | Teks utama dan panel gelap | Moonlight |
+| Atlas Blue | `#123971` | Judul, kepala tabel, dan katalog | Moonlight |
+| Teal | `#126157` | Akun, sesi, dan akses pengguna | Moonlight |
+| Amber | `#8A5A00` | Akses admin | Putih |
+| Starlight | `#B9E5FF` | Bintang dan aksen di latar gelap | Midnight |
+| Frost | `#DEEFFD` | Baris yang disorot dan node diagram | Midnight |
+| Moonlight | `#F0F7FF` | Latar diagram | Midnight |
+| Slate | `#47627F` | Keterangan dan teks pendukung | Putih |
+
+Semua pasangan di atas memiliki kontras minimal 4,5 : 1. Pasangan baru harus memenuhi batas yang sama.
+
+## Tipografi
+
+| Tingkat | Markdown | Aturan |
 | --- | --- | --- |
-| Midnight | `#07152E` | Latar gelap panel statistik |
-| Atlas Blue | `#123971` | Bagian tengah panel dan latar diagram |
-| Starlight | `#B9E5FF` | Aksen, label di atas latar gelap, dan bintang |
-| Moonlight | `#F0F7FF` | Angka dan judul di atas latar gelap |
-| Frost | `#DEEFFD` | Latar node diagram dengan teks Midnight |
+| Judul halaman | `#` | Satu kali per halaman |
+| Judul bagian | `##` | 1 sampai 4 kata |
+| Subjudul | `###` | Hanya untuk bagian yang panjang |
+| Isi | Paragraf | Maksimal 3 kalimat |
+| Kode | `` `kode` `` | Perintah, endpoint, nama berkas, kolom, dan nilai |
 
-## Tipografi dan komponen
+Halaman GitHub memakai font bawaan GitHub. Diagram memakai Inter dengan cadangan font sistem. Judul Swagger UI memakai Georgia.
 
-- **Sampul** — Pertahankan komposisi gambar 735 × 415 piksel. Letakkan judul di bawah gambar agar tidak menutupi bulan atau siluet karakter.
-- **Gerak** — GIF 8 detik pada 20 fps berulang dengan riak di air, kelopak yang melayang, dan bintang berpendar. Versi WebP statis disediakan melalui elemen `<picture>` untuk tampilan yang mendukung `prefers-reduced-motion`.
-- **Navigasi** — Tautan teks yang tetap bisa diklik. Batasi hingga lima tujuan utama. Gunakan bintang sebagai pemisah.
-- **Indeks** — Angka serif Liberation Serif, label Lato Bold. Gunakan empat metrik dan simpan padanan teks di atribut alt. Hitung domain berdasarkan pintu masuk.
-- **Isi** — Gunakan tipografi bawaan GitHub. Judul tingkat dua untuk bagian utama dan tingkat tiga untuk contoh. Gunakan monospace untuk perintah, endpoint, nama file, dan atribut.
-- **Status** — Checkbox menandai pekerjaan yang sudah selesai. Pisahkan diagram rancangan dari fitur aktif dengan label tertulis.
-- **Galeri** — Dua kolom, caption pendek, dan tautan ke berkas asli. Pastikan hasil terbaca saat gambar dibuka. Hindari menampilkan token, password, atau isi berkas konfigurasi privat.
+## Komponen
 
-![128 karakter, 259 senjata, 535 material, dan 39 domain](assets/teyvat-index.png)
+### Sampul
 
-## Swagger UI
+Gambar berada di atas, disusul judul, satu baris teknologi, dan navigasi. Judul diletakkan di luar gambar agar bulan dan siluet karakter tetap terlihat. Versi WebP yang tidak bergerak tampil untuk pembaca yang mengurangi animasi di perangkatnya.
 
-[Contoh produksi](screenshots/14-swagger-production.jpg) · [Respons server](screenshots/15-health-production.jpg) · [Stylesheet](../src/docs/docs.css)
+### Navigasi
 
-Di layar lebar, judul Georgia dan petunjuk penggunaan berada di sisi kiri. Foto bulan mengisi sisi kanan. Pada lebar 760 piksel ke bawah, foto berada di atas teks, judul berukuran 34 piksel, dan path panjang dapat berpindah baris. Pertahankan nama metode HTTP dan kode status dalam teks agar hasil tetap terbaca tanpa bergantung pada warna.
+Maksimal lima tautan, dipisahkan bintang. Tautan terpenting ditulis tebal di posisi pertama.
 
-## Saat memperbarui arsip
+```html
+<p><a href="#tautan-project"><b>Tautan project</b></a>　✦　<a href="#fitur">Fitur</a></p>
+```
 
-1. Jalankan validasi di bagian [Catatan petualang](../README.md#catatan-petualang). Cocokkan hasilnya dengan panel, teks alternatif, dan tabel indeks sebelum memperbarui gambar.
-2. Simpan gambar presentasi di `docs/assets/` dan bukti aktual di `docs/screenshots/`. Gunakan huruf kecil dan tanda hubung. Gunakan nomor urut baru untuk bukti tambahan agar riwayat sebelumnya tetap tersedia.
-3. Tambahkan tautan screenshot setelah berkas tersedia. Periksa huruf besar-kecil setiap path dan buka setiap gambar dari README.
-4. Periksa ulang tampilan terang dan gelap, termasuk saat layar sempit. Pertahankan informasi utama dalam teks agar tetap terbaca tanpa gambar.
+### Tabel
+
+Gunakan untuk data yang memiliki pola sama. Pakai dua sampai empat kolom, dengan kata kunci di kolom pertama. Angka dibuat rata kanan.
+
+```markdown
+| Metode | Alamat | Kegunaan | Akses |
+| --- | --- | --- | --- |
+| GET | `/api/characters` | Mencari karakter | Publik |
+```
+
+### Langkah
+
+Gunakan daftar bernomor jika urutannya penting. Setiap langkah berisi satu tindakan dan diawali kata kerja. Perintah yang perlu disalin ditulis dalam blok kode dengan nama bahasanya.
+
+### Catatan
+
+Gunakan `NOTE` untuk informasi yang mudah terlewat dan `IMPORTANT` untuk hal yang berisiko. Paling banyak satu catatan per bagian.
+
+```markdown
+> [!IMPORTANT]
+> Jangan mengunggah `.env`.
+```
+
+### Bagian lipat
+
+Simpan rincian yang jarang dibaca, seperti log, screenshot tambahan, dan perintah pemeriksaan. Judulnya harus menjelaskan isi di dalamnya.
+
+```html
+<details>
+<summary><b>Rincian per tanggal</b></summary>
+
+Isi ditulis setelah satu baris kosong.
+
+</details>
+```
+
+### Gambar
+
+Simpan gambar presentasi di `docs/assets`, diagram di `docs/diagrams`, dan bukti pengujian di `docs/screenshots`. Nama berkas memakai huruf kecil dan tanda hubung. Setiap gambar memiliki teks alternatif dan dapat diklik untuk ukuran penuh.
+
+### Diagram
+
+Atlas Blue menandai katalog, Teal menandai akun dan sesi, dan Amber menandai akses admin. Setiap diagram memiliki latar Moonlight serta kotak "Cara membaca". Garis relasi tidak boleh saling bertumpuk.
+
+### Swagger UI
+
+Tampilan diatur di [docs.css](../src/docs/docs.css) dengan palet yang sama. Di layar lebar, judul berada di kiri dan gambar bulan di kanan. Pada lebar 760 piksel ke bawah, gambar berpindah ke atas judul. [Lihat contohnya](screenshots/14-swagger-production.jpg).
+
+## Gaya bahasa
+
+| Aturan | Tulis | Hindari |
+| --- | --- | --- |
+| Mulai dari tindakan | Buka Swagger UI, lalu klik **Authorize** | Untuk dapat melakukan otorisasi, pengguna diharapkan membuka Swagger UI |
+| Pakai istilah yang sama | Selalu "karakter" | Berganti antara "karakter", "tokoh", dan "hero" |
+| Sebut angka dan bukti | 86 dari 86 tes lulus | Sudah diuji dengan sangat baik |
+| Jelaskan arti status | `409` berarti data masih dipakai | Muncul error `409` |
+
+Istilah teknis seperti endpoint, token, dan deployment tetap ditulis dalam bahasa Inggris.
+
+## Pemeriksaan
+
+Lakukan sebelum mengunggah perubahan dokumentasi.
+
+- [ ] Semua tautan dan gambar terbuka.
+- [ ] Halaman terbaca di mode terang, mode gelap, dan layar ponsel.
+- [ ] Jumlah data cocok dengan [hasil validasi dataset](../README.md#catatan-petualang).
+- [ ] Tidak ada password, token, atau isi `.env` di teks dan screenshot.
+- [ ] Tabel progres sudah memuat minggu ini.
