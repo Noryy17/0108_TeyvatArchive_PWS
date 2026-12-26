@@ -5,32 +5,294 @@
   </picture>
   <h1>✦ Teyvat Archive ✦</h1>
   <p><b>Genshin Impact REST API</b> · Node.js · Express · Sequelize · PostgreSQL</p>
-  <p><a href="#mulai-lokal"><b>Mulai lokal</b></a>　✦　<a href="#endpoint">Endpoint</a>　✦　<a href="docs/SYSTEM-DESIGN.md">Arsitektur & ERD</a>　✦　<a href="#bukti-pengujian">Bukti pengujian</a>　✦　<a href="#progres">Progres</a></p>
+  <p><a href="#tautan-project"><b>Tautan project</b></a>　✦　<a href="#fitur">Fitur</a>　✦　<a href="#mulai-lokal">Mulai lokal</a>　✦　<a href="#endpoint">Endpoint</a>　✦　<a href="#progres">Progres</a></p>
 </div>
 
-Dari karakter hingga lokasi farming, **Teyvat Archive** menghubungkan setiap kebutuhan upgrade dengan sumber materialnya. Proyek ini dikembangkan untuk mata kuliah Pengembangan Web Service di Universitas Muhammadiyah Yogyakarta.
+**Teyvat Archive** adalah REST API untuk mencari data Genshin Impact dan menyusun rencana farming. Pilih satu karakter, lalu API menghitung material upgrade yang dibutuhkan, musuh yang menjatuhkannya, dan jadwal domainnya.
+
+Project ini dibuat untuk mata kuliah Pengembangan Web Service, Universitas Muhammadiyah Yogyakarta.
 
 <img src="docs/assets/teyvat-index.png" width="100%" alt="Arsip 7.3 berisi 128 karakter, 259 senjata, 535 material, dan 39 domain.">
 
-**[Buka Swagger UI](https://teyvat-archive-0108.vercel.app/api-docs/)** · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) · [Hasil pengujian](docs/TEST-RESULTS.md)
+## Tautan project
 
-### Demo dari HP atau laptop
+| Berkas | Tautan |
+| --- | --- |
+| Repository | [Noryy17/0108_TeyvatArchive_PWS](https://github.com/Noryy17/0108_TeyvatArchive_PWS) |
+| API di Vercel | [teyvat-archive-0108.vercel.app](https://teyvat-archive-0108.vercel.app) |
+| Swagger UI | [Buka /api-docs](https://teyvat-archive-0108.vercel.app/api-docs/) · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) |
+| ERD | [Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing) · [Gambar](docs/diagrams/erd.svg) |
+| Use case diagram | [Google Docs](https://docs.google.com/document/d/1H7pMfgJsTXHKEcew1fBDOtqelDdRu2rY8nICjOPZwe4/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) |
+| Dokumen pendukung | [SRS](docs/SRS.md) · [Rancangan sistem](docs/SYSTEM-DESIGN.md) · [Hasil pengujian](docs/TEST-RESULTS.md) |
 
-Tanpa instalasi atau login, buka [profil Anastasya](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149), [skill dan konstelasi](https://teyvat-archive-0108.vercel.app/api/characters/6/skills), lalu [rencana farming](https://teyvat-archive-0108.vercel.app/api/characters/6/farming). Cari `total.mora` di dalam `data`. Enam tahap ascension dan satu talent level 1–10 membutuhkan **2.072.500 Mora**. ID `6` berlaku di database demo saat pengujian.
+### Coba tanpa instalasi
 
-Untuk menjalankan permintaan sendiri, buka [GET /api/health di Swagger](https://teyvat-archive-0108.vercel.app/api-docs/#/Server/get_api_health) → **Try it out** → **Execute**. Hasil yang diharapkan adalah HTTP `200` dan status `online`.
+Buka tiga tautan ini secara berurutan. Tidak perlu login.
 
-PostgreSQL menyimpan akun, sesi, dan enam koleksi katalog. API menghubungkan karakter dengan skill, biaya upgrade, drop musuh, serta jadwal domain dari [dataset 7.3](src/data/teyvat-archive-7.3.json). Dari 128 entri karakter, 120 memenuhi syarat impor. Delapan lainnya masih menunggu data wilayah.
+1. [Cari karakter Anastasya](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149).
+2. [Lihat skill dan konstelasinya](https://teyvat-archive-0108.vercel.app/api/characters/6/skills).
+3. [Lihat rencana farming-nya](https://teyvat-archive-0108.vercel.app/api/characters/6/farming). Nilai `data.total.mora` adalah **2.072.500**, yaitu biaya enam tahap ascension dan satu talent dari level 1 ke 10.
 
-[SRS dan use case](docs/SRS.md) · [ERD](docs/diagrams/erd.svg) · [Deployment dan verifikasi](docs/DEPLOYMENT.md)
+## Fitur
+
+| Fitur | Yang bisa dilakukan | Akses |
+| --- | --- | --- |
+| Enam katalog | Mencari, memfilter, dan melihat detail karakter, senjata, makanan, artefak, wilayah, dan elemen | Publik |
+| Pengelolaan katalog | Menambah, mengubah, dan menghapus entri di keenam katalog | Admin |
+| Skill dan konstelasi | Melihat serangan, talent pasif, dan C1 sampai C6 | Publik |
+| Kalkulator upgrade | Menghitung Mora dan material untuk rentang ascension dan talent | Publik |
+| Rencana farming | Menampilkan musuh, domain, dan jadwal untuk setiap material | Publik |
+| Akun dan sesi | Mendaftar, login, melihat profil, memperbarui sesi, dan logout | Pengguna |
+
+### Pemenuhan ketentuan
+
+| Ketentuan | Implementasi |
+| --- | --- |
+| Authentication | Register, login, JWT access token, dan refresh token yang diganti setiap kali dipakai |
+| Authorization | Dua peran, `user` dan `admin` |
+| Minimal 4 entitas utama berelasi | 6 entitas: `regions`, `elements`, `characters`, `weapons`, `foods`, `artifacts` |
+| Minimal 5 fitur CRUDS | 6 katalog dengan create, read, update, delete, dan search |
+| Validasi dan error handling | Respons JSON dengan status `400`, `401`, `403`, `404`, `409`, `413`, `500`, dan `503` |
+| Dokumentasi API | OpenAPI 3.0.3 dengan 56 operasi pada 32 path |
+| Deployment | Vercel untuk Express dan Supabase untuk PostgreSQL |
+| File storage (opsional) | Belum dibuat. Alamat gambar dapat disimpan di kolom `image_url` |
+
+## Rancangan
+
+```mermaid
+flowchart LR
+    C["Client<br>Swagger, Postman"] --> R["Routes"]
+    R --> M["Middleware<br>JWT dan peran"]
+    M --> K["Controller"]
+    R --> K
+    K --> O["Model Sequelize"]
+    O --> P[("PostgreSQL")]
+    R --> J["JSON 7.3<br>skill, material, musuh, domain"]
+    classDef navy fill:#123971,stroke:#B9E5FF,color:#F0F7FF
+    classDef frost fill:#DEEFFD,stroke:#3B709B,color:#07152E
+    class P,J navy
+    class C,R,M,K,O frost
+```
+
+Akun, sesi, dan enam katalog disimpan di PostgreSQL. Data skill, material, musuh, dan domain hanya dibaca, sehingga disimpan di [dataset JSON 7.3](src/data/teyvat-archive-7.3.json).
+
+| Folder | Isi |
+| --- | --- |
+| `src/routes` | Alamat endpoint |
+| `src/middlewares` | Pemeriksaan access token dan peran |
+| `src/controllers` | Logika autentikasi dan katalog |
+| `src/models` | Delapan model Sequelize dan relasinya |
+| `src/validators`, `src/utils` | Validasi input, token, kalkulator upgrade, dan pencarian farming |
+| `src/docs` | Spesifikasi OpenAPI dan tampilan Swagger UI |
+| `src/scripts` | Persiapan database, admin, dan deployment |
+| `tests` | Tes integrasi |
+
+### ERD
+
+[![ERD berisi delapan tabel. regions dan elements terhubung ke characters. regions juga terhubung ke weapons, foods, dan artifacts. users terhubung ke refresh_tokens.](docs/diagrams/erd.svg)](docs/diagrams/erd.svg)
+
+[Baca kamus data dan alasan rancangan di Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing)
+
+### Use case diagram
+
+[![Use case diagram berisi tiga aktor. Pengunjung memakai fitur publik, Pengguna mengelola sesi, dan Admin mengelola katalog.](docs/diagrams/use-case.svg)](docs/diagrams/use-case.svg)
+
+[Baca daftar use case dan skenarionya di Google Docs](https://docs.google.com/document/d/1H7pMfgJsTXHKEcew1fBDOtqelDdRu2rY8nICjOPZwe4/edit?usp=sharing)
+
+## Mulai lokal
+
+Siapkan Node.js 22, npm, Git, dan PostgreSQL. Perintah di bawah ditulis untuk Windows CMD.
+
+**1. Ambil project dan pasang dependensi.**
+
+```cmd
+git clone https://github.com/Noryy17/0108_TeyvatArchive_PWS.git
+cd 0108_TeyvatArchive_PWS
+npm ci
+if not exist .env copy .env.example .env
+```
+
+**2. Buat database** melalui pgAdmin atau psql, lalu isi `DB_USER` dan `DB_PASSWORD` di berkas `.env`.
+
+```sql
+CREATE DATABASE teyvat_archive;
+```
+
+**3. Siapkan tabel, data, dan akun admin.**
+
+```cmd
+node src/scripts/init-auth.js
+npm run db:sync
+npm run db:seed
+npm run admin:create
+```
+
+| Perintah | Kegunaan |
+| --- | --- |
+| `init-auth.js` | Mengisi `JWT_SECRET` di `.env` jika masih kosong |
+| `db:sync` | Membuat tabel dari model Sequelize |
+| `db:seed` | Mengisi enam katalog dari dataset 7.3. Aman dijalankan ulang |
+| `admin:create` | Membuat admin lokal dan menyimpan kredensialnya di `.env.admin.local` |
+
+**4. Jalankan server**, lalu buka [localhost:3000/api-docs](http://localhost:3000/api-docs/).
+
+```cmd
+npm run dev
+```
+
+> [!IMPORTANT]
+> Jangan mengunggah `.env` dan `.env.admin.local`. Keduanya berisi kredensial dan sudah dikecualikan dari Git.
+
+Untuk menjalankan API di Vercel dan Supabase, ikuti [panduan deployment](docs/DEPLOYMENT.md).
+
+## Endpoint
+
+Daftar lengkap beserta contoh request dan response tersedia di [Swagger UI](https://teyvat-archive-0108.vercel.app/api-docs/).
+
+### Katalog
+
+Ganti `{koleksi}` dengan `characters`, `weapons`, `foods`, `artifacts`, `regions`, atau `elements`.
+
+| Metode | Alamat | Kegunaan | Akses |
+| --- | --- | --- | --- |
+| GET | `/api/{koleksi}` | Mencari entri dengan `search`, `page`, `limit`, dan filter | Publik |
+| GET | `/api/{koleksi}/{id}` | Melihat detail | Publik |
+| POST | `/api/{koleksi}` | Menambah entri | Admin |
+| PUT | `/api/{koleksi}/{id}` | Mengganti seluruh isi entri | Admin |
+| PATCH | `/api/{koleksi}/{id}` | Mengubah sebagian isi entri | Admin |
+| DELETE | `/api/{koleksi}/{id}` | Menghapus entri | Admin |
+
+### Farming
+
+| Metode | Alamat | Kegunaan |
+| --- | --- | --- |
+| GET | `/api/characters/{id}/skills` | Skill dan konstelasi karakter |
+| GET | `/api/characters/{id}/materials` | Biaya ascension dan talent |
+| GET | `/api/characters/{id}/farming` | Biaya beserta sumber setiap material |
+| GET | `/api/materials`, `/api/materials/{id}` | Daftar dan detail material |
+| GET | `/api/materials/{id}/enemies` | [Musuh yang menjatuhkan material](https://teyvat-archive-0108.vercel.app/api/materials/113093/enemies) |
+| GET | `/api/materials/{id}/domains` | [Domain untuk material pada hari tertentu](https://teyvat-archive-0108.vercel.app/api/materials/104365/domains?day=Senin) |
+| GET | `/api/enemies`, `/api/enemies/{id}` | Musuh dan hadiahnya |
+| GET | `/api/weekly-bosses`, `/api/weekly-bosses/{id}` | [Boss mingguan dan hadiahnya](https://teyvat-archive-0108.vercel.app/api/weekly-bosses/29170101) |
+| GET | `/api/domains`, `/api/domains/{id}` | Domain, jadwal, dan tantangannya |
+
+Rentang upgrade dapat diatur. Contoh ini menghitung ascension tahap 4 ke 6 dan tiga talent dari level 8 ke 10. Biaya EXP karakter dan senjata tidak dihitung.
+
+```http
+GET /api/characters/6/farming?ascension_from=4&ascension_to=6&talent_from=8&talent_to=10&talent_count=3
+```
+
+> [!NOTE]
+> Karakter dan lima katalog lain memakai `id` dari PostgreSQL. Material, musuh, boss mingguan, dan domain memakai `source_id` dari dataset. Nilai `null` pada jadwal atau hadiah berarti datanya belum tersedia.
+
+### Autentikasi
+
+| Metode | Alamat | Yang dikirim |
+| --- | --- | --- |
+| POST | `/api/auth/register` | `username`, `email`, `password` |
+| POST | `/api/auth/login` | `email`, `password` |
+| GET | `/api/auth/me` | Bearer access token |
+| POST | `/api/auth/refresh` | `refreshToken` |
+| POST | `/api/auth/logout` | Bearer access token |
+
+Untuk mencobanya di Swagger UI:
+
+1. Jalankan **register**, lalu **login** dengan akun uji.
+2. Salin nilai `data.accessToken`.
+3. Klik **Authorize**, lalu tempel token tanpa kata `Bearer`.
+4. Jalankan **GET /api/auth/me**. Profil akun akan muncul.
+
+Access token berlaku paling lama 15 menit dan sesi berlaku 7 hari. Aturan lengkapnya ada di [panduan autentikasi](docs/AUTH.md).
+
+### Status server
+
+| Metode | Alamat | Kegunaan |
+| --- | --- | --- |
+| GET | [`/`](https://teyvat-archive-0108.vercel.app/) | Pesan sambutan dan versi API |
+| GET | [`/api/health`](https://teyvat-archive-0108.vercel.app/api/health) | Memeriksa apakah Express merespons, tanpa memeriksa database |
+
+## Bukti pengujian
+
+| Pengujian pada 25 Desember 2026 | Hasil |
+| --- | --- |
+| Tes otomatis Node.js dengan PostgreSQL lokal | 86 dari 86 lulus |
+| Koleksi Postman melalui Newman | 57 permintaan, 58 pemeriksaan lulus |
+| Seluruh GET publik di Vercel | 27 dari 27 merespons `200` |
+
+[Buka laporan lengkap](docs/TEST-RESULTS.md)
+
+| Swagger UI di Vercel | Respons GET /api/health |
+| :---: | :---: |
+| [![Halaman Swagger UI Teyvat Archive](docs/screenshots/14-swagger-production.jpg)](docs/screenshots/14-swagger-production.jpg) | [![Respons 200 dengan status online](docs/screenshots/15-health-production.jpg)](docs/screenshots/15-health-production.jpg) |
+
+Jalankan semua tes setelah menyelesaikan langkah [Mulai lokal](#mulai-lokal).
+
+```cmd
+npm test
+```
+
+<details>
+<summary><b>Jalankan satu kelompok tes</b></summary>
+
+| Perintah | Yang diuji |
+| --- | --- |
+| `npm run test:auth` | Login, JWT, sesi, dan logout |
+| `npm run test:catalog` | CRUDS, hak akses, dan pagination |
+| `npm run test:skills` | Skill dan konstelasi |
+| `npm run test:materials` | Biaya ascension dan talent |
+| `npm run test:enemies` | Musuh dan hadiahnya |
+| `npm run test:domains` | Jadwal domain, boss mingguan, dan farming |
+| `npm run test:docs` | OpenAPI, Swagger UI, dan akses tanpa token |
+| `npm run verify:api -- https://teyvat-archive-0108.vercel.app` | Deployment publik, tanpa mengubah data |
+
+</details>
+
+<details>
+<summary><b>Lihat screenshot lainnya</b></summary>
+
+| Tahap | Bukti |
+| --- | --- |
+| Server dan database | [Server aktif](docs/screenshots/01-server-startup.png) · [Endpoint utama](docs/screenshots/02-root-endpoint.png) · [Health check](docs/screenshots/03-health-check.png) · [Tabel PostgreSQL](docs/screenshots/04-database-tables.png) |
+| Dataset | [Validasi](docs/screenshots/05-dataset-validation.png) · [Karakter](docs/screenshots/06-character-data.png) · [Skill](docs/screenshots/07-character-skills.png) · [Material](docs/screenshots/08-ascension-materials.png) · [Musuh dan domain](docs/screenshots/09-enemies-domains.png) |
+| Autentikasi | [Tes integrasi](docs/screenshots/10-auth-integration.png) · [Postman 1](docs/screenshots/11-auth-postman1.png) · [Postman 2](docs/screenshots/11-auth-postman2.png) |
+| Impor data | [Impor pertama](docs/screenshots/12-database-seeding.png) · [Impor ulang](docs/screenshots/13-seeder-idempotency.png) |
+
+</details>
+
+### Koleksi Postman
+
+| Koleksi | Isi | Persiapan |
+| --- | --- | --- |
+| [Autentikasi](docs/postman/Teyvat-Auth.postman_collection.json) | 11 permintaan | Server lokal aktif |
+| [Katalog](docs/postman/Teyvat-Catalog.postman_collection.json) | 46 permintaan | Isi `adminEmail` dan `adminPassword` di environment lokal Postman dari `.env.admin.local` |
+
+Jalankan setiap koleksi secara berurutan, satu iterasi, dengan penyimpanan respons dinonaktifkan. Koleksi katalog membuat entri uji berawalan `TA` dan menghapusnya di akhir. Jika proses terhenti, periksa dan hapus sisa entri tersebut.
+
+## Progres
+
+| Minggu | Yang dikerjakan |
+| --- | --- |
+| 1 · 14–20 Desember 2026 | Menyiapkan repository |
+| 2 · 21–27 Desember 2026 | Membangun backend, database, autentikasi, katalog, farming, Swagger, pengujian, deployment, dan dokumen rancangan |
+
+<details>
+<summary><b>Rincian per tanggal</b></summary>
+
+| Tanggal | Perubahan |
+| --- | --- |
+| 16 Desember 2026 | Inisialisasi repository. |
+| 21 Desember 2026 | Setup Express dan PostgreSQL, delapan model dan relasinya, dataset 7.3, autentikasi, serta tes integrasi. |
+| 22 Desember 2026 | Impor katalog, CRUDS, skill dan konstelasi, kalkulator material, musuh, domain, farming, dan Swagger UI. |
+| 23 Desember 2026 | Tampilan terminal saat server siap. |
+| 24 Desember 2026 | Pemisahan controller, pengujian enam katalog, konfigurasi Vercel dan Supabase, serta SRS. |
+| 25 Desember 2026 | Verifikasi TLS Supabase, perbaikan aset Swagger dan registrasi, pengujian di Vercel, dan laporan tes. |
+| 26 Desember 2026 | ERD dan use case diagram di Google Docs, design system, dan penataan ulang README. |
+
+</details>
 
 ## Catatan petualang
 
-### Amber · Mondstadt
-
-**Pyro** · Bow · ★★★★　|　**Elemental Skill** · Explosive Puppet　|　**Elemental Burst** · Fiery Rain
-
-Ingin menaikkan Amber? Ini contoh cara membaca arsip, dari kebutuhan karakter sampai lokasi farming. Jumlah di bawah adalah sebagian dari kebutuhan untuk enam tahap ascension atau satu talent dari level 1 ke 10.
+Contoh membaca arsip untuk menaikkan **Amber** (Pyro, Bow, ★★★★) dari Mondstadt. Tabel ini memuat sebagian kebutuhan untuk enam tahap ascension atau satu talent dari level 1 ke 10.
 
 | Kebutuhan | Material | Jumlah | Sumber |
 | --- | --- | ---: | --- |
@@ -41,20 +303,7 @@ Ingin menaikkan Amber? Ini contoh cara membaca arsip, dari kebutuhan karakter sa
 | Talent | Dvalin's Sigh | 6 | Stormterror · Weekly Boss |
 
 <details>
-<summary><b>Telusuri skill Amber langsung dari JSON</b></summary>
-
-Dari root proyek, jalankan perintah berikut. Cukup gunakan Node.js tanpa menyalakan server.
-
-```cmd
-node -e "const d=require('./src/data/teyvat-archive-7.3.json'); const c=d.characters.find(x=>x.name==='Amber'); console.log(c.name, c.element_name); console.table(d.skill_sets.find(s=>c.skill_set_ids.includes(s.source_id)).skills)"
-```
-
-Perintah ini mengikuti relasi dari `characters.skill_set_ids` ke `skill_sets.source_id`. Hasilnya memuat **Sharpshooter**, **Explosive Puppet**, **Fiery Rain**, dan tiga talent pasif.
-
-</details>
-
-<details>
-<summary><b>Buka indeks lengkap dan validasi dataset 7.3</b></summary>
+<summary><b>Isi dan batasan dataset 7.3</b></summary>
 
 | Koleksi | Isi |
 | --- | --- |
@@ -65,184 +314,30 @@ Perintah ini mengikuti relasi dari `characters.skill_set_ids` ke `skill_sets.sou
 | Musuh | 210 biasa, 78 elite, 50 world boss, 15 weekly boss |
 | Domain | 39 pintu masuk dengan 288 tantangan |
 
-**Cek jumlah data di CMD.** Perintah ini menghitung isi setiap koleksi dan membandingkannya dengan metadata. Hasil `PASS` menandakan versi dan jumlah cocok. Akurasi isi game perlu diperiksa terpisah.
+- Dari 128 karakter, 120 diimpor ke PostgreSQL. Delapan lainnya belum memiliki wilayah di dataset sumber.
+- Dataset sumber tidak mencantumkan wilayah untuk senjata, makanan, dan artefak. Kolom wilayahnya kosong setelah impor dan dapat diisi admin.
+- Sebanyak 31 musuh belum memiliki data hadiah.
+
+Aturan impor dijelaskan di [rancangan sistem](docs/SYSTEM-DESIGN.md#impor-katalog).
+
+</details>
+
+<details>
+<summary><b>Periksa dataset lewat CMD</b></summary>
+
+Kedua perintah ini dijalankan dari folder project tanpa menyalakan server.
+
+Hitung isi setiap koleksi dan cocokkan dengan metadata. Hasil `PASS` berarti versi dan jumlahnya cocok.
 
 ```cmd
 node -e "const d=require('./src/data/teyvat-archive-7.3.json'), a=require('node:assert/strict'), rows={}; for(const [k,v] of Object.entries(d)){if(Array.isArray(v)) rows[k]=v.length} rows.challenges=d.domains.flatMap(x=>x.challenges).length; for(const k of Object.keys(rows)) a.equal(rows[k],d.metadata.counts[k],k); a.equal(d.metadata.game_version,'7.3'); console.table(rows); console.log('PASS - Teyvat Archive 7.3 - Dataset counts verified')"
 ```
 
-Delapan karakter belum memiliki wilayah di sumber dan 31 musuh belum memiliki data drop. Lihat [batasan data dan aturan impor](docs/SYSTEM-DESIGN.md#impor-katalog) sebelum menjalankan seeder.
-
-</details>
-
-## Mulai lokal
-
-Siapkan Node.js, npm, Git, dan PostgreSQL. Lingkungan pengembangan awal menggunakan Node.js 22.18.0 dan npm 10.9.3.
-
-**1. Siapkan proyek** di Windows CMD. Jika sudah punya salinan lokal, buka folder yang berisi `package.json` dan lewati dua baris pertama.
+Tampilkan skill Amber.
 
 ```cmd
-git clone https://github.com/Noryy17/0108_TeyvatArchive_PWS.git
-cd 0108_TeyvatArchive_PWS
-npm ci
-if not exist .env copy .env.example .env
+node -e "const d=require('./src/data/teyvat-archive-7.3.json'); const c=d.characters.find(x=>x.name==='Amber'); console.log(c.name, c.element_name); console.table(d.skill_sets.find(s=>c.skill_set_ids.includes(s.source_id)).skills)"
 ```
-
-**2. Siapkan database.** Buat database berikut sekali melalui pgAdmin atau psql jika belum ada.
-
-```sql
-CREATE DATABASE teyvat_archive;
-```
-
-Isi `DB_USER` dan `DB_PASSWORD` di `.env` sesuai akun PostgreSQL lokal. [Contoh konfigurasi](.env.example) menggunakan host `localhost`, port database `5432`, dan port aplikasi `3000`. Simpan kredensial hanya di komputer lokal.
-
-**3. Sinkronkan tabel dan jalankan server.**
-
-```cmd
-node src/scripts/init-auth.js
-npm run db:sync
-npm run db:seed
-npm run admin:create
-npm test
-npm run dev
-```
-
-Skrip inisialisasi menambahkan `JWT_SECRET` ke `.env` lokal jika belum ada. Sinkronisasi menyiapkan tabel dari model Sequelize. Jalankan `db:seed` hanya di PostgreSQL lokal. Skrip mengisi enam koleksi dan memperbarui entri yang cocok dengan sumber. Sebanyak 120 dari 128 karakter memiliki wilayah dan elemen yang dibutuhkan untuk impor. Gunakan `npm start` untuk menjalankan server tanpa nodemon.
-
-Simpan kredensial admin lokal di `.env.admin.local` secara privat. Perintah pembuatan admin bisa dijalankan lagi tanpa mengganti akun yang sama.
-
-## Endpoint
-
-Gunakan **[Swagger UI online](https://teyvat-archive-0108.vercel.app/api-docs/)**. Untuk pengembangan di laptop, jalankan `npm run dev`, lalu buka [Swagger UI lokal](http://localhost:3000/api-docs/) atau [OpenAPI JSON lokal](http://localhost:3000/openapi.json). Dokumentasi memuat 56 operasi pada 32 path. Jika kamu mengubah `PORT`, sesuaikan alamat lokalnya.
-
-### Coba API di Swagger UI
-
-1. Buka **Server** → **GET /api/health** → **Try it out** → **Execute**. Pastikan status HTTP `200` dan `status` bernilai `online`.
-2. Di **Karakter**, buka **GET /api/characters**, isi `source_id` dengan `10000149`, lalu jalankan permintaan. Catat `data[0].id` untuk Anastasya.
-3. Jalankan **GET /api/characters/{id}/farming** dengan ID lokal tersebut. Untuk menghitung tiga talent sekaligus, isi `talent_count` dengan `3`. Lihat `data.total.mora` dan `data.total.materials`.
-4. Untuk mencoba akses akun, gunakan **Autentikasi** → **register** lalu **login** dengan akun uji. Tempel hanya `data.accessToken` ke **Authorize** tanpa awalan `Bearer`. Jalankan **GET /api/auth/me**. Setelah selesai, jalankan **POST /api/auth/logout** dan bersihkan token di **Authorize**.
-
-Operasi tulis katalog memerlukan admin dan benar-benar mengubah database. Gunakan data uji. Jangan masukkan password, access token, refresh token atau isi header Authorization ke screenshot.
-
-### Katalog dan farming
-
-| Tujuan | Permintaan GET |
-| --- | --- |
-| Cari karakter, senjata, makanan, artefak, wilayah atau elemen | `/api/characters`, `/api/weapons`, `/api/foods`, `/api/artifacts`, `/api/regions`, `/api/elements` |
-| Hitung biaya sebagian | `/api/characters/{id}/materials?ascension_from=4&ascension_to=6&talent_from=8&talent_to=10` |
-| Lihat asal material dan biaya upgrade | `/api/characters/{id}/farming` |
-| Cari material | [Fairy Wormwood](http://localhost:3000/api/materials?search=Fairy%20Wormwood) |
-| Temukan musuh berdasarkan drop | [Shattered Stability Anchor](http://localhost:3000/api/materials/113093/enemies) |
-| Lihat hadiah boss mingguan | [Matrix of Eternally Transcendent Algorithms](http://localhost:3000/api/weekly-bosses/29170101) |
-| Temukan domain berdasarkan material dan hari | [Teachings of Charity pada Senin](http://localhost:3000/api/materials/104365/domains?day=Senin) |
-
-Enam koleksi PostgreSQL memakai `id` lokal. Material, musuh, boss mingguan, dan domain memakai `source_id` dataset. Perhitungan awal mencakup ascension tahap 0–6 dan satu talent level 1–10. EXP karakter dan senjata tidak termasuk. Nilai `null` pada jadwal atau drop berarti data belum tersedia.
-
-### Status server
-
-| Metode | Alamat lokal | Respons sukses |
-| --- | --- | --- |
-| GET | [`/`](http://localhost:3000/) | `200` · Pesan sambutan dan versi API `1.0.0` |
-| GET | [`/api/health`](http://localhost:3000/api/health) | `200` · `{"success":true,"status":"online"}` |
-
-Health check menunjukkan bahwa Express merespons. Saat dijalankan secara lokal, `src/server.js` memeriksa koneksi PostgreSQL sebelum membuka port. Di Vercel, gunakan [pencarian karakter](https://teyvat-archive-0108.vercel.app/api/characters?source_id=10000149) untuk menguji koneksi database.
-
-### Skill dan konstelasi
-
-`GET /api/characters/:id/skills` bisa dibuka tanpa token. Contoh untuk **Anastasya · Cryo** di dataset 7.3.
-
-1. Buka [pencarian Anastasya](http://localhost:3000/api/characters?source_id=10000149). Salin nilai `data[0].id` dari hasil pencarian.
-2. Ganti `:id` pada `http://localhost:3000/api/characters/:id/skills` dengan ID lokal tadi. ID ini bisa berbeda di setiap database.
-3. Baca `data.skill_sets[0].skills` untuk melihat serangan dan talent pasif. Buka `data.skill_sets[0].constellations` untuk melihat C1–C6.
-
-| Status | Arti |
-| --- | --- |
-| `200` | Respons memuat `id`, `name`, dan `skill_sets`. Karakter lokal tanpa pasangan di dataset mendapat daftar kosong. |
-| `400` | ID harus berupa bilangan bulat positif hingga 2147483647. |
-| `404` | Karakter belum ada di PostgreSQL. |
-
-### Autentikasi
-
-| Metode | Route | Akses |
-| --- | --- | --- |
-| POST | `/api/auth/register` | Publik · username, email, password |
-| POST | `/api/auth/login` | Publik · email, password |
-| GET | `/api/auth/me` | Bearer access token |
-| POST | `/api/auth/refresh` | Refresh token di body JSON |
-| POST | `/api/auth/logout` | Bearer access token |
-
-[Panduan autentikasi dan pengujian](docs/AUTH.md) · [Koleksi Postman](docs/postman/Teyvat-Auth.postman_collection.json)
-
-## Bukti pengujian
-
-**25 Desember 2026** · 86/86 tes Node.js lulus. Newman menjalankan 57 permintaan Postman dengan 58 pemeriksaan yang lulus. Seluruh 27 operasi GET publik pada spesifikasi OpenAPI merespons HTTP `200` di Vercel. [Buka laporan tes, cakupan kode dan hasil uji akses](docs/TEST-RESULTS.md).
-
-| Swagger UI di Vercel | Hasil Execute untuk GET /api/health |
-| :---: | :---: |
-| [![Halaman dokumentasi Teyvat Archive](docs/screenshots/14-swagger-production.jpg)](docs/screenshots/14-swagger-production.jpg) | [![Respons 200 dan status online dari deployment publik](docs/screenshots/15-health-production.jpg)](docs/screenshots/15-health-production.jpg) |
-
-Jalankan `npm test` dari folder proyek setelah menyiapkan PostgreSQL lokal, konfigurasi autentikasi, dan data seed. Tes membuka server sementara sendiri. Tes autentikasi dan katalog memakai akun serta entri uji sementara.
-
-| Perintah | Fokus |
-| --- | --- |
-| `npm run test:auth` | Login, JWT, sesi dan logout |
-| `npm run test:catalog` | CRUD, hak akses, pencarian dan pagination |
-| `npm run test:skills` | Skill dan konstelasi |
-| `npm run test:materials` | Biaya ascension dan talent |
-| `npm run test:enemies` | Musuh dan drop |
-| `npm run test:domains` | Jadwal, boss mingguan dan farming |
-| `npm run test:docs` | OpenAPI, aset Swagger UI, GET publik dan akses tanpa token |
-| `npm run verify:api -- https://teyvat-archive-0108.vercel.app` | Periksa deployment publik, akses tanpa token dan kalkulasi farming tanpa mengubah data |
-
-[Panduan bukti tes autentikasi](docs/AUTH.md#uji-otomatis-di-cmd)
-
-### Koleksi Postman
-
-- [Autentikasi](docs/postman/Teyvat-Auth.postman_collection.json) menguji 11 permintaan dengan akun contoh.
-- [Katalog lokal](docs/postman/Teyvat-Catalog.postman_collection.json) menguji 46 permintaan terhadap localhost port 3000. Setelah impor, masukkan `adminEmail` dan `adminPassword` sebagai nilai environment lokal Postman dari `.env.admin.local`. Jangan bagikan atau sinkronkan rahasia. Jalankan koleksi lengkap berurutan, satu iterasi, dengan penyimpanan respons dinonaktifkan. Entri sementara berawalan TA dihapus pada akhir alur. Jika proses berhenti, periksa entri uji sebelum menghapusnya.
-
-### Bukti tersimpan
-
-[Validasi](docs/screenshots/05-dataset-validation.png) · [Karakter](docs/screenshots/06-character-data.png) · [Skill](docs/screenshots/07-character-skills.png) · [Material](docs/screenshots/08-ascension-materials.png) · [Musuh dan domain](docs/screenshots/09-enemies-domains.png)
-
-[Tes auth](docs/screenshots/10-auth-integration.png) · [Postman 1](docs/screenshots/11-auth-postman1.png) · [Postman 2](docs/screenshots/11-auth-postman2.png) · [Impor](docs/screenshots/12-database-seeding.png) · [Impor ulang](docs/screenshots/13-seeder-idempotency.png)
-
-Klik gambar untuk membaca hasil pengujian dalam ukuran penuh.
-
-| Server dan koneksi PostgreSQL | Tabel database |
-| :---: | :---: |
-| [![Terminal menampilkan koneksi PostgreSQL dan server aktif](docs/screenshots/01-server-startup.png)](docs/screenshots/01-server-startup.png) | [![Daftar tabel PostgreSQL hasil sinkronisasi](docs/screenshots/04-database-tables.png)](docs/screenshots/04-database-tables.png) |
-| **GET /** | **GET /api/health** |
-| [![Pesan sambutan API](docs/screenshots/02-root-endpoint.png)](docs/screenshots/02-root-endpoint.png) | [![Status online dari health check](docs/screenshots/03-health-check.png)](docs/screenshots/03-health-check.png) |
-
-## Progres
-
-- [x] Menyiapkan Express, koneksi PostgreSQL, dan dua endpoint dasar.
-- [x] Mendefinisikan delapan model beserta relasi dan skrip sinkronisasi.
-- [x] Menyusun [desain sistem dan ERD](docs/SYSTEM-DESIGN.md), mengarsipkan dataset 7.3, serta mendokumentasikan pengujian awal.
-- [x] Register, login, profil, JWT, rotasi refresh token, logout, middleware peran, dan tes integrasi lokal.
-- [x] Membatasi perubahan katalog ke akun admin.
-- [x] Menyusun seeder, validasi input, penanganan error, serta operasi tambah, baca, ubah, hapus, dan pencarian untuk wilayah, elemen, karakter, makanan, senjata, dan artefak.
-- [x] Menampilkan skill dan konstelasi karakter melalui API dan menguji responsnya.
-- [x] Menghubungkan material, drop musuh, jadwal domain, dan kalkulator kebutuhan upgrade.
-- [x] Menyediakan Swagger UI, OpenAPI 3.0.3 dan pengujian dokumentasi melalui HTTP.
-- [x] Menyiapkan SRS, diagram use case dan ERD.
-- [x] Mengisi enam katalog di Supabase dan menyediakan koleksi Postman untuk pengujian admin.
-- [x] Menjalankan kedua koleksi Postman melalui Newman dan menyimpan [hasilnya](docs/TEST-RESULTS.md#postman-dan-newman).
-- [x] Menguji deployment Vercel dengan PostgreSQL Supabase, termasuk login, rotasi sesi, pembatasan akses dan CRUD admin.
-
-<details>
-<summary><b>Jurnal pengembangan</b></summary>
-
-| Tanggal | Perubahan |
-| --- | --- |
-| 16 Desember 2026 | Inisialisasi repository. |
-| 21 Desember 2026 | Setup backend, konfigurasi database, root dan health check, dokumentasi arsitektur, serta bukti pengujian awal. |
-| 21 Desember 2026 | Penambahan model dan relasi, sinkronisasi tabel, dataset 7.3, autentikasi, dan tes integrasi. |
-| 22 Desember 2026 | Impor katalog, pengujian CRUD, serta endpoint skill dan konstelasi karakter. |
-| 22 Desember 2026 | Kalkulator material, drop musuh, domain, boss mingguan, farming, dan Swagger UI. |
-| 24 Desember 2026 | Pemisahan controller, pengujian enam katalog, konfigurasi Vercel, Supabase, diagram dan SRS. Tes lokal lulus 84/84. |
-| 25 Desember 2026 | Verifikasi TLS Supabase, perbaikan aset Swagger dan registrasi, pengujian Vercel, perbaikan kompatibilitas Newman, serta laporan tes. |
 
 </details>
 
@@ -256,5 +351,5 @@ Proyek akademik independen. Genshin Impact dan materi game terkait merupakan mil
 
 <div align="center">
   <b>Pengembangan Web Service</b> · Universitas Muhammadiyah Yogyakarta<br>
-  <a href="https://github.com/Noryy17">Noryy17</a>　✦　<a href="docs/DESIGN-SYSTEM.md">Panduan visual</a>　✦　<a href="#mulai-lokal">Mulai lokal</a>
+  <a href="https://github.com/Noryy17">Noryy17</a>　✦　<a href="docs/DESIGN-SYSTEM.md">Design system</a>　✦　<a href="#tautan-project">Tautan project</a>
 </div>
