@@ -21,8 +21,8 @@ Project ini dibuat untuk mata kuliah Pengembangan Web Service, Universitas Muham
 | Repository | [Noryy17/0108_TeyvatArchive_PWS](https://github.com/Noryy17/0108_TeyvatArchive_PWS) |
 | API di Vercel | [teyvat-archive-0108.vercel.app](https://teyvat-archive-0108.vercel.app) |
 | Swagger UI | [Buka /api-docs](https://teyvat-archive-0108.vercel.app/api-docs/) · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) |
-| ERD | [Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing) · [Gambar](docs/diagrams/erd.svg) |
-| Use case diagram | [Google Docs](https://docs.google.com/document/d/1H7pMfgJsTXHKEcew1fBDOtqelDdRu2rY8nICjOPZwe4/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) |
+| ERD | [Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing) · [Gambar](docs/diagrams/erd.svg) |
+| Use case diagram | [(https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) |
 | Dokumen pendukung | [SRS](docs/SRS.md) · [Rancangan sistem](docs/SYSTEM-DESIGN.md) · [Hasil pengujian](docs/TEST-RESULTS.md) |
 
 ### Coba tanpa instalasi
