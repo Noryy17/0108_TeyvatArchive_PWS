@@ -36,7 +36,7 @@
 <rect x="650" y="250" width="290" height="138" rx="12" fill="#F0F7FF" stroke="#A9C4DC" stroke-width="1.5"/>
 <text x="670" y="288" font-size="22" fill="#07152E" font-weight="700" text-anchor="start">Moonlight</text>
 <text x="670" y="316" font-size="18" fill="#07152E" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">#F0F7FF</text>
-<text x="670" y="346" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Latar diagram</text>
+<text x="670" y="346" font-size="16.5" fill="#07152E" font-weight="400" text-anchor="start">Latar lembar ringkas</text>
 <text x="670" y="370" font-size="15" fill="#07152E" font-weight="400" text-anchor="start" opacity="1">Kontras 16,8 : 1</text>
 <rect x="960" y="250" width="290" height="138" rx="12" fill="#47627F"/>
 <text x="980" y="288" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="start">Slate</text>

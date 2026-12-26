@@ -42,8 +42,8 @@ Palet diambil dari gambar sampul, yaitu cahaya bulan di atas hamparan bunga biru
 | Teal | `#126157` | Akun, sesi, dan akses pengguna | Moonlight |
 | Amber | `#8A5A00` | Akses admin | Putih |
 | Starlight | `#B9E5FF` | Bintang dan aksen di latar gelap | Midnight |
-| Frost | `#DEEFFD` | Baris yang disorot dan node diagram | Midnight |
-| Moonlight | `#F0F7FF` | Latar diagram | Midnight |
+| Frost | `#DEEFFD` | Baris yang disorot dan node diagram alur | Midnight |
+| Moonlight | `#F0F7FF` | Latar lembar ringkas | Midnight |
 | Slate | `#47627F` | Keterangan dan teks pendukung | Putih |
 
 Semua pasangan di atas memiliki kontras minimal 4,5 : 1. Pasangan baru harus memenuhi batas yang sama.
@@ -58,7 +58,7 @@ Semua pasangan di atas memiliki kontras minimal 4,5 : 1. Pasangan baru harus mem
 | Isi | Paragraf | Maksimal 3 kalimat |
 | Kode | `` `kode` `` | Perintah, endpoint, nama berkas, kolom, dan nilai |
 
-Halaman GitHub memakai font bawaan GitHub. Diagram memakai Inter dengan cadangan font sistem. Judul Swagger UI memakai Georgia.
+Halaman GitHub memakai font bawaan GitHub. ERD dan use case diagram memakai Arial. Judul Swagger UI memakai Georgia.
 
 ## Komponen
 
@@ -116,7 +116,7 @@ Simpan gambar presentasi di `docs/assets`, diagram di `docs/diagrams`, dan bukti
 
 ### Diagram
 
-Atlas Blue menandai katalog, Teal menandai akun dan sesi, dan Amber menandai akses admin. Setiap diagram memiliki latar Moonlight serta kotak "Cara membaca". Garis relasi tidak boleh saling bertumpuk.
+ERD dan use case diagram memakai garis dan teks hitam di atas latar putih. Setiap diagram memiliki kotak "Cara membaca". Garis relasi tidak boleh saling bertumpuk.
 
 ### Swagger UI
 
