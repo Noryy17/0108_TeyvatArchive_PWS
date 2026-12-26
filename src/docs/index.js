@@ -14,7 +14,7 @@ const options = {
         docExpansion: 'none',
         defaultModelsExpandDepth: -1,
         displayRequestDuration: true,
-        filter: true,
+        tryItOutEnabled: true,
         persistAuthorization: false,
         validatorUrl: null
     }

@@ -110,7 +110,7 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
         }
         for (const { op, path, method } of ops) {
             if (method !== 'get' || op.security) continue;
-            const id = op.parameters.find(p => p.in === 'path')?.example ?? ids[path.split('/')[2]];
+            const id = ids[path.split('/')[2]] ?? op.parameters.find(p => p.in === 'path')?.example;
             const res = await request(path.replace('{id}', String(id)), 'application/json');
             const json = await res.json();
             assert.equal(json.success, true, path);

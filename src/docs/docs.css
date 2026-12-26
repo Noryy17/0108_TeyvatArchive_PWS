@@ -44,7 +44,9 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
 #swagger-ui .info .title small pre { color: #e6cf9f; font: 12px var(--sans); }
 #swagger-ui .info :is(.base-url, .url) { display: none; }
 #swagger-ui .info p { margin: 6px 0; color: #dfe4ef; font-size: 15px; line-height: 1.6; }
-#swagger-ui .info p strong { color: #fff; }
+#swagger-ui .info ol { margin: 6px 0; padding-left: 22px; }
+#swagger-ui .info li { color: #dfe4ef; font-size: 15px; line-height: 1.7; }
+#swagger-ui .info :is(p, li) strong { color: #fff; }
 #swagger-ui .info a { color: #e6cf9f; font-size: 14px; text-decoration: underline; }
 
 /* Tombol dan isian */
@@ -55,7 +57,8 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
     box-shadow: inset 0 0 0 2px var(--cream), inset 0 0 0 3px #cdbf9f;
     color: var(--slate);
 }
-#swagger-ui .btn.cancel { border-color: var(--danger); color: var(--danger); }
+/* Formulir langsung terbuka (tryItOutEnabled), jadi tombol Cancel tidak diperlukan. */
+#swagger-ui .btn.cancel { display: none; }
 #swagger-ui .btn.authorize span { padding: 0 10px 0 0; color: inherit; }
 #swagger-ui .btn.authorize svg { width: 14px; height: 14px; }
 #swagger-ui .btn.authorize svg path { fill: var(--slate); }
@@ -67,16 +70,17 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
 #swagger-ui ::placeholder { color: var(--soft); opacity: 1; }
 
 /* Pilihan server disembunyikan karena hanya ada satu. */
-#swagger-ui .scheme-container { margin: 26px 0 0; padding: 0; background: none; box-shadow: none; }
+#swagger-ui .scheme-container { margin: 26px 0 20px; padding: 0; background: none; box-shadow: none; }
 #swagger-ui .schemes-server-container { display: none; }
 #swagger-ui .auth-wrapper { justify-content: flex-start; }
-#swagger-ui .operation-filter-input { box-sizing: border-box; width: 100%; max-width: none; margin: 20px 0 16px; padding: 11px 18px; background: var(--panel); border-radius: 24px; }
 
 /* Grup endpoint */
 #swagger-ui .opblock-tag { margin: 8px 0 0; padding: 13px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--cream); font: 600 18px/1.4 var(--serif); }
 #swagger-ui .opblock-tag::before { content: ''; flex: none; width: 14px; height: 14px; margin-right: 12px; background: var(--star); }
 #swagger-ui :is(.opblock-tag:hover, .is-open > .opblock-tag) { background: var(--raised); border-color: var(--gold); }
 #swagger-ui .opblock-tag span { font-family: inherit; }
+#swagger-ui .opblock-tag small { padding: 0 12px; }
+#swagger-ui .opblock-tag small p { margin: 0; color: var(--soft); font-size: 14px; }
 #swagger-ui .opblock-tag-section .no-margin { padding: 6px 0 10px; }
 #swagger-ui :is(.opblock-tag, .opblock-control-arrow) svg { width: 14px; height: 14px; }
 #swagger-ui :is(.expand-operation, .opblock-control-arrow, .authorization__btn) { background: none; border: 0; }
@@ -145,6 +149,9 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
     #swagger-ui .info { max-width: none; padding: 190px 0 30px; }
     #swagger-ui .info .title { font-size: 34px; }
     #swagger-ui :is(.opblock-summary, .opblock-summary-control) { flex-wrap: wrap; min-width: 0; }
+    #swagger-ui .opblock-tag { flex-wrap: wrap; }
+    #swagger-ui .opblock-tag .expand-operation { margin-left: auto; }
+    #swagger-ui .opblock-tag small { flex: 1 1 100%; order: 1; padding: 2px 0 0 26px; }
     #swagger-ui .opblock-summary-path { max-width: 100%; font-size: 13px; }
     #swagger-ui .opblock-summary-description { flex-basis: 100%; padding: 0 0 4px; }
 }

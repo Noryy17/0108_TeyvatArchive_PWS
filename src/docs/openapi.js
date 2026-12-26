@@ -1,4 +1,5 @@
-const { schemas, catalogs, ref, object, array, text, integer, id, rarity, weapon, kind } = require('./schemas');
+const { schemas, catalogs, ref, object, array, text, integer, id, weapon, kind } = require('./schemas');
+const dataset = require('../data/teyvat-archive-7.3.json');
 
 const paths = {};
 const query = (name, schema, description) => ({ name, in: 'query', schema, description });
@@ -6,13 +7,20 @@ const pathId = (description, example) => ({
     name: 'id', in: 'path', required: true, schema: id, description,
     ...(example ? { example } : {})
 });
+// Seeder menyimpan wilayah dan elemen sesuai urutan dataset, mulai dari ID 1.
+const numbered = rows => rows.map((row, i) => (i + 1) + ' = ' + row.name).join(', ');
+const regionList = numbered(dataset.regions);
+const elementList = numbered(dataset.elements);
+const unique = (rows, key) => [...new Set(rows.map(row => row[key]))].sort();
+
 const paging = [
-    query('page', { ...id, maximum: 100000, default: 1 }, 'Nomor halaman.'),
-    query('limit', { ...id, maximum: 100, default: 20 }, 'Jumlah entri per halaman.')
+    query('page', { ...id, maximum: 100000, default: 1 }, 'Halaman ke berapa. Biarkan 1 untuk mulai dari awal.'),
+    query('limit', { ...id, maximum: 100, default: 20 }, 'Jumlah hasil per halaman, paling banyak 100.')
 ];
-const search = query('search', { ...text, minLength: 1 }, 'Cari sebagian nama tanpa membedakan kapital.');
-const materialId = query('material_id', id, 'ID material dalam dataset, misalnya 113095.');
-const characterId = pathId('Gunakan id lokal dari GET /api/characters?source_id=10000149.');
+const search = query('search', { ...text, minLength: 1 },
+    'Ketik nama atau sebagian nama. Huruf besar dan kecil dianggap sama.');
+const materialId = query('material_id', id, 'Boleh kosong. Nomor material dari **Cari material**, misalnya 113095.');
+const characterId = pathId('Nomor karakter. Contoh: 6 untuk Anastasya. Nomor lain ada di kolom id pada hasil **Cari karakter**.', 6);
 const success = { success: { type: 'boolean', example: true } };
 const message = object({ ...success, message: text });
 const json = schema => ({ 'application/json': { schema } });
@@ -57,7 +65,7 @@ const get = (path, tag, summary, options) => operation('get', path, tag, summary
 
 get('/api/health', 'Server', 'Cek status API', {
     response: object({ ...success, status: { ...text, example: 'online' } }),
-    description: 'Memeriksa respons Express tanpa menjalankan kueri baru ke database.'
+    description: 'Klik **Execute**. Jika status bernilai online, API siap dipakai.'
 });
 get('/', 'Server', 'Lihat versi API', {
     response: object({ ...success, message: text, version: { ...text, example: '1.0.0' } })
@@ -65,58 +73,81 @@ get('/', 'Server', 'Lihat versi API', {
 
 operation('post', '/api/auth/register', 'Autentikasi', 'Daftarkan akun pengguna', {
     status: 201, body: 'Register', result: 'Profile', errors: [409],
-    description: 'Gunakan email uji dan kata sandi tersendiri. Server menetapkan peran user. Field role ditolak.'
+    description: 'Ganti username, email, dan password di kotak isian, lalu klik **Execute**. ' +
+        'Jangan pakai kata sandi akun lain milikmu. Setelah berhasil, lanjut ke **Masuk dan buat sesi**.\n\n' +
+        'Akun baru berperan user, jadi belum bisa mengubah data katalog.'
 });
 operation('post', '/api/auth/login', 'Autentikasi', 'Masuk dan buat sesi', {
     body: 'Login', result: 'Session', errors: [401],
-    description: 'Salin data.accessToken ke Authorize tanpa awalan Bearer. Jangan bagikan token atau hasil login.'
+    description: '1. Isi email dan password akunmu, lalu klik **Execute**.\n' +
+        '2. Di **Response body**, salin isi accessToken tanpa tanda kutip.\n' +
+        '3. Klik tombol **Authorize** di bagian atas, tempel tokennya, lalu klik **Authorize**.\n\n' +
+        'Jangan bagikan token kepada orang lain.'
 });
-get('/api/auth/me', 'Autentikasi', 'Lihat profil sesi aktif', { auth: true, result: 'Profile' });
+get('/api/auth/me', 'Autentikasi', 'Lihat profil sesi aktif', {
+    auth: true, result: 'Profile', description: 'Login dan pasang token di **Authorize** dulu, lalu klik **Execute**.'
+});
 operation('post', '/api/auth/refresh', 'Autentikasi', 'Tukar refresh token', {
     body: 'Refresh', result: 'Tokens', errors: [401],
-    description: 'Kirim refreshToken aktif sekali. Ganti kedua token lama dan perbarui Authorize.'
+    description: 'Pakai ini jika access token sudah habis masa berlakunya. Tempel refreshToken dari hasil login. ' +
+        'Setelah itu kedua token lama tidak berlaku, jadi pasang accessToken yang baru di **Authorize**.'
 });
 operation('post', '/api/auth/logout', 'Autentikasi', 'Akhiri sesi saat ini', {
-    auth: true, response: message, description: 'Kedua token sesi dicabut. Bersihkan juga nilai di Authorize.'
+    auth: true, response: message, description: 'Klik **Execute** untuk keluar. Setelah itu, buka **Authorize** dan klik **Logout** untuk menghapus tokennya.'
 });
 
 const filters = {
-    rarity: query('rarity', rarity, 'Jumlah bintang.'),
-    weapon_type: query('weapon_type', weapon, 'Jenis senjata.'),
-    region_id: query('region_id', id, 'ID wilayah lokal.'),
-    origin_region_id: query('origin_region_id', id, 'ID wilayah asal lokal.'),
-    element_id: query('element_id', id, 'ID elemen lokal.')
+    rarity: query('rarity', { ...integer, enum: [1, 2, 3, 4, 5] }, 'Pilih jumlah bintang.'),
+    weapon_type: query('weapon_type', weapon, 'Pilih jenis senjata: Sword (pedang), Claymore (pedang besar), Polearm (tombak), Bow (busur), atau Catalyst (katalis).'),
+    region_id: query('region_id', id, 'Isi angka, bukan nama. ' + regionList + '.'),
+    origin_region_id: query('origin_region_id', id, 'Isi angka, bukan nama. ' + regionList + '.'),
+    element_id: query('element_id', id, 'Isi angka, bukan nama. ' + elementList + '.')
 };
+// Dataset 7.3 hanya mencatat wilayah untuk karakter.
+const noRegion = 'Kosongkan. Dataset belum mencatat wilayah untuk ';
+const samples = { characters: 'Xiao', weapons: 'Absolution', foods: 'Aaru', artifacts: 'Archaic Petra', regions: 'Liyue', elements: 'Anemo' };
 for (const { path, tag, label, model, fields } of catalogs) {
     const base = '/api/' + path;
     const detail = base + '/{id}';
-    const params = [pathId('ID lokal dari daftar ' + label + '.')];
+    const params = [pathId('Nomor ' + label + '. Lihat kolom id pada hasil **Cari ' + label + '**.')];
     const queryParams = [...paging, { ...search, schema: { ...search.schema, maxLength: 100 } }];
     for (const key of Object.keys(filters)) {
-        if (fields[key]) queryParams.push(filters[key]);
+        if (!fields[key]) continue;
+        const empty = key.endsWith('region_id') && path !== 'characters';
+        queryParams.push(empty ? { ...filters[key], description: noRegion + label + ', jadi hasilnya akan kosong.' } : filters[key]);
     }
-    if (fields.rarity) queryParams.push(query('source_id', id, 'ID sumber pada dataset 7.3.'));
+    if (fields.rarity) queryParams.push(query('source_id', id, 'Boleh kosong. Nomor ' + label + ' di dataset asli' + (path === 'characters' ? ', misalnya 10000149 untuk Anastasya.' : '.')));
     get(base, tag, 'Cari ' + label, {
         list: true, result: model, params: queryParams,
-        description: model === 'Character' ? 'Untuk Anastasya, isi source_id dengan 10000149. Gunakan data[0].id pada endpoint karakter.' : undefined
+        description: 'Ketik nama di kolom **search**, misalnya ' + samples[path] + ', lalu klik **Execute**. ' +
+            'Kolom lain boleh dikosongkan. Kosongkan semuanya untuk melihat seluruh daftar.\n\n' +
+            'Setiap hasil punya id. Pakai angka itu di **Lihat detail ' + label + '**' +
+            (path === 'characters' ? ', **Lihat skill dan konstelasi**, dan **Hitung biaya ascension dan talent**.' : '.')
     });
-    get(detail, tag, 'Lihat detail ' + label, { result: model, params, errors: [404] });
+    get(detail, tag, 'Lihat detail ' + label, {
+        result: model, errors: [404], params: path === 'characters' ? [characterId] : [{ ...params[0], example: 1 }],
+        description: 'Isi nomor ' + label + ', lalu klik **Execute**.'
+    });
 
     const write = { admin: true, body: model + 'Input', result: model };
-    const help = 'Khusus admin. Gunakan data uji. ID relasi mengikuti database lokal. ';
+    const locked = 'Khusus admin. Login dengan akun admin, lalu pasang accessToken di **Authorize**. ' +
+        'Akun biasa akan ditolak dengan kode 403.\n\n';
+    const relationHelp = path === 'characters'
+        ? '\n\nregion_id: ' + regionList + '.\n\nelement_id: ' + elementList + '.' : '';
     operation('post', base, tag, 'Tambah ' + label, {
-        ...write, status: 201, errors: [409], description: help + 'Server mengelola id dan source_id.'
+        ...write, status: 201, errors: [409], description: locked + 'Ganti contoh di kotak isian dengan data barumu. Nomor id dibuat otomatis.' + relationHelp
     });
     const update = { ...write, params, errors: [404, 409] };
     operation('put', detail, tag, 'Ganti ' + label, {
-        ...update, description: help + 'Field opsional yang dilewatkan kembali ke nilai awal atau null.'
+        ...update, description: locked + 'Mengganti seluruh isi data. Kolom yang tidak ditulis akan dikosongkan atau kembali ke nilai awal. ' +
+            'Untuk mengubah sebagian saja, pakai **Ubah sebagian ' + label + '**.' + relationHelp
     });
     operation('patch', detail, tag, 'Ubah sebagian ' + label, {
-        ...update, body: model + 'Patch', description: help + 'Kirim minimal satu field yang ingin diubah.'
+        ...update, body: model + 'Patch', description: locked + 'Tulis hanya kolom yang mau diubah, minimal satu.' + relationHelp
     });
     operation('delete', detail, tag, 'Hapus ' + label, {
         admin: true, response: message, params, errors: [404, 409],
-        description: 'Khusus admin. Menghapus data secara permanen. Gunakan hanya ID entri uji milikmu.'
+        description: locked + 'Data dihapus permanen dan tidak bisa dikembalikan. Periksa nomornya dulu di **Lihat detail ' + label + '**.'
     });
 }
 
@@ -124,71 +155,83 @@ const range = (name, minimum, maximum, value, description) =>
     query(name, { ...integer, minimum, maximum, default: value }, description);
 const upgrades = [
     characterId,
-    range('ascension_from', 0, 6, 0, 'Tahap ascension sekarang.'),
-    range('ascension_to', 0, 6, 6, 'Tahap ascension tujuan.'),
-    range('talent_from', 1, 10, 1, 'Level awal tiap talent.'),
-    range('talent_to', 1, 10, 10, 'Level tujuan tiap talent.'),
-    range('talent_count', 1, 3, 1, 'Jumlah talent dengan rentang level yang sama.'),
-    query('skill_set_id', id, 'Pilih ID set dari /skills jika ada beberapa pilihan untuk upgrade talent.')
+    range('ascension_from', 0, 6, 0, 'Tahap ascension karaktermu sekarang. Isi 0 jika belum pernah ascension.'),
+    range('ascension_to', 0, 6, 6, 'Tahap ascension yang dituju. Paling tinggi 6.'),
+    range('talent_from', 1, 10, 1, 'Level talent sekarang.'),
+    range('talent_to', 1, 10, 10, 'Level talent yang dituju. Paling tinggi 10.'),
+    range('talent_count', 1, 3, 1, 'Berapa talent yang mau dinaikkan. Isi 3 untuk ketiganya.'),
+    query('skill_set_id', id, 'Kosongkan, kecuali karakternya punya beberapa set skill. Nomornya ada di **Lihat skill dan konstelasi**.')
 ];
-const costInfo = 'Level awal tidak dihitung. Samakan awal dan tujuan untuk melewati satu bagian. ' +
-    'Biaya EXP tidak termasuk. Jika biaya belum tersedia, available bernilai false dan total bernilai null.';
+const costInfo = 'Langsung klik **Execute** untuk contoh Anastasya dari awal sampai maksimal. ' +
+    'Untuk karakter lain, ganti id. Untuk menghitung dari level karaktermu, ubah kolom from dan to.\n\n' +
+    'Tidak mau menghitung satu bagian? Samakan angka from dan to. Biaya EXP tidak termasuk. ' +
+    'Jika available bernilai false, data biaya karakter itu belum tersedia.';
 get('/api/characters/{id}/skills', 'Karakter', 'Lihat skill dan konstelasi', {
     result: 'Skills', params: [characterId], errors: [404],
-    description: 'Karakter tanpa set skill dalam dataset memiliki skill_sets kosong.'
+    description: 'Isi nomor karakter, lalu klik **Execute**. Jika skill_sets kosong, data skill karakter itu belum tersedia.'
 });
 get('/api/characters/{id}/materials', 'Karakter', 'Hitung biaya ascension dan talent', {
     result: 'Costs', params: upgrades, errors: [404], description: costInfo
 });
 get('/api/characters/{id}/farming', 'Karakter', 'Cari sumber material untuk upgrade', {
     result: 'Farming', params: upgrades, errors: [404],
-    description: 'Lihat total Mora, kebutuhan material, domain dan musuh yang terkait. ' + costInfo
+    description: 'Menampilkan total Mora, daftar material, serta domain dan musuh tempat mendapatkannya.\n\n' + costInfo
 });
 
 get('/api/materials', 'Material', 'Cari material', {
     list: true, result: 'Material', params: [...paging, search, filters.rarity,
-        query('type', text, 'Nama tipe lengkap, misalnya Character Talent Material.')]
+        query('type', { ...text, enum: unique(dataset.materials, 'type') }, 'Pilih jenis material.')],
+    description: 'Ketik nama material di kolom **search**, misalnya Mora, lalu klik **Execute**. Kolom lain boleh dikosongkan.\n\n' +
+        'Pakai source_id dari hasilnya di **Cari jadwal domain untuk material** dan **Cari musuh yang menjatuhkan material** untuk mengetahui tempat mendapatkannya.'
 });
-const materialPath = pathId('ID sumber material.', 104365);
+const materialPath = pathId('Nomor material, yaitu source_id pada hasil **Cari material**. Contoh: 104365 untuk Teachings of Charity.', 104365);
 get('/api/materials/{id}', 'Material', 'Lihat detail material', {
-    result: 'Material', params: [materialPath], errors: [404]
+    result: 'Material', params: [materialPath], errors: [404],
+    description: 'Isi nomor material, lalu klik **Execute**.'
 });
 
-const byKind = query('kind', kind, 'Jenis musuh.');
+const byKind = query('kind', kind, 'Pilih jenis musuh: common (biasa), elite (elite), world_boss (boss dunia), atau weekly_boss (boss mingguan).');
 const mobs = [...paging, search, byKind];
-const dropInfo = 'Hadiah yang tercatat adalah kemungkinan drop. Nilai null berarti data belum tersedia.';
+const findHelp = (what, sample) => 'Ketik nama ' + what + ' di kolom **search**, misalnya ' + sample +
+    ', lalu klik **Execute**. Kolom lain boleh dikosongkan.\n\nPakai source_id dari hasilnya untuk melihat hadiahnya.';
+const dropInfo = 'Isi nomornya, lalu klik **Execute**. Hadiah di daftar bisa didapat, tetapi tidak selalu muncul. ' +
+    'Nilai null berarti datanya belum tersedia.';
 get('/api/enemies', 'Musuh', 'Cari musuh dan boss', {
-    list: true, result: 'Enemy', params: [...mobs, materialId], material: true, errors: [404]
+    list: true, result: 'Enemy', params: [...mobs, materialId], material: true, errors: [404],
+    description: findHelp('musuh', 'Slime')
 });
 get('/api/enemies/{id}', 'Musuh', 'Lihat drop material dan artefak', {
-    result: 'EnemyDetail', params: [pathId('ID sumber musuh.', 25134601)], errors: [404], description: dropInfo
+    result: 'EnemyDetail', params: [pathId('Nomor musuh, yaitu source_id pada hasil **Cari musuh dan boss**. Contoh: 25134601 untuk Wavebinder.', 25134601)], errors: [404], description: dropInfo
 });
 get('/api/materials/{id}/enemies', 'Material', 'Cari musuh yang menjatuhkan material', {
-    list: true, result: 'Enemy', params: [pathId('ID sumber material.', 113093), ...mobs],
-    material: true, errors: [404]
+    list: true, result: 'Enemy', params: [pathId('Nomor material, yaitu source_id pada hasil **Cari material**.', 113093), ...mobs],
+    material: true, errors: [404],
+    description: 'Isi nomor material, lalu klik **Execute** untuk melihat musuh yang menjatuhkannya.'
 });
 get('/api/weekly-bosses', 'Boss mingguan', 'Cari boss mingguan', {
-    list: true, result: 'Enemy', params: [...paging, search, materialId], material: true, errors: [404]
+    list: true, result: 'Enemy', params: [...paging, search, materialId], material: true, errors: [404],
+    description: findHelp('boss', 'Azhdaha')
 });
 get('/api/weekly-bosses/{id}', 'Boss mingguan', 'Lihat hadiah boss mingguan', {
-    result: 'EnemyDetail', params: [pathId('ID sumber boss mingguan.', 29170101)],
+    result: 'EnemyDetail', params: [pathId('Nomor boss, yaitu source_id pada hasil **Cari boss mingguan**.', 29170101)],
     errors: [404], description: dropInfo
 });
 
-const domainFilters = [...paging, search, query('region', text, 'Nama wilayah, misalnya Snezhnaya.'),
-    query('category', { ...text, enum: ['Weapon Ascension Materials', 'Talent Level-Up Material', 'Artifacts'] }, 'Kategori lengkap.'),
-    query('day', text, 'Nama hari dalam bahasa Indonesia atau Inggris, misalnya Senin atau Monday.')];
-const dayInfo = 'Filter hari hanya menyertakan tantangan dengan jadwal yang tercatat. Tanpa filter, jadwal yang tidak diketahui bernilai null.';
+const domainFilters = [...paging, search, query('region', { ...text, enum: unique(dataset.domains, 'region_name') }, 'Pilih wilayah.'),
+    query('category', { ...text, enum: ['Weapon Ascension Materials', 'Talent Level-Up Material', 'Artifacts'] }, 'Pilih yang mau dicari: Weapon Ascension Materials (material senjata), Talent Level-Up Material (buku talent), atau Artifacts (artefak).'),
+    query('day', { ...text, enum: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] }, 'Pilih hari bermain untuk melihat domain yang buka.')];
+const dayInfo = 'Jika days_of_week bernilai null, hari bukanya belum tercatat. Domain seperti itu tidak ikut tampil saat hari dipilih.';
 get('/api/domains', 'Domain', 'Cari domain dan jadwal tantangan', {
     list: true, result: 'Domain', params: [...domainFilters, materialId], material: true,
-    errors: [404], description: dayInfo
+    errors: [404], description: 'Pilih hari di kolom **day**, lalu klik **Execute** untuk melihat domain yang buka. Kolom lain boleh dikosongkan.\n\n' + dayInfo
 });
 get('/api/domains/{id}', 'Domain', 'Lihat syarat dan hadiah tiap tantangan', {
-    result: 'DomainDetail', params: [pathId('ID pintu masuk domain.', 2074)], errors: [404]
+    result: 'DomainDetail', params: [pathId('Nomor domain, yaitu source_id pada hasil **Cari domain dan jadwal tantangan**.', 2074)], errors: [404],
+    description: 'Isi nomor domain, lalu klik **Execute** untuk melihat level yang disarankan dan hadiahnya.'
 });
 get('/api/materials/{id}/domains', 'Material', 'Cari jadwal domain untuk material', {
     list: true, result: 'Domain', params: [materialPath, ...domainFilters], material: true,
-    errors: [404], description: dayInfo
+    errors: [404], description: 'Isi nomor material, lalu klik **Execute** untuk melihat domain dan hari bukanya.\n\n' + dayInfo
 });
 
 module.exports = {
@@ -197,18 +240,34 @@ module.exports = {
         title: 'Teyvat Archive',
         version: '1.0.0',
         description: 'Telusuri karakter, hitung biaya upgrade, dan cari jadwal farming dari dataset 7.3.\n\n' +
-            'Buka **Server** → **GET /api/health** → **Try it out** → **Execute**. ' +
-            'Untuk akses terkunci, gunakan **Autentikasi** lalu **Authorize**.\n\n' +
+            '**Baru pertama kali? Coba cari satu karakter:**\n\n' +
+            '1. Klik **Karakter** di bawah, lalu klik **Cari karakter**.\n' +
+            '2. Ketik nama di kolom **search**, misalnya Xiao. Kolom lain biarkan saja.\n' +
+            '3. Klik **Execute**. Hasilnya muncul di **Response body**.\n\n' +
+            'Mencari data tidak perlu login. Tanda gembok berarti perlu login.\n\n' +
             '[Buka spesifikasi OpenAPI](/openapi.json)'
     },
     servers: [{ url: '/', description: 'Server saat ini' }],
-    tags: ['Server', 'Autentikasi', 'Karakter', 'Material', 'Domain', 'Musuh', 'Boss mingguan',
-        'Senjata', 'Artefak', 'Makanan', 'Wilayah', 'Elemen'].map(name => ({ name })),
+    tags: Object.entries({
+        Karakter: 'Cari karakter, skill, dan biaya upgrade',
+        Material: 'Cari bahan dan tempat mendapatkannya',
+        Domain: 'Lihat domain dan hari bukanya',
+        Musuh: 'Cari musuh dan hadiahnya',
+        'Boss mingguan': 'Lihat hadiah boss mingguan',
+        Senjata: 'Cari senjata',
+        Artefak: 'Cari set artefak dan efeknya',
+        Makanan: 'Cari makanan',
+        Wilayah: 'Daftar wilayah dan nomornya',
+        Elemen: 'Daftar elemen dan nomornya',
+        Autentikasi: 'Daftar akun, login, dan logout',
+        Server: 'Cek apakah API aktif'
+    }).map(([name, description]) => ({ name, description })),
     paths,
     components: {
         securitySchemes: {
             bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT',
-                description: 'Tempel hanya accessToken dari login. Token tidak disimpan setelah halaman dimuat ulang.' }
+                description: 'Buka Autentikasi, jalankan Masuk dan buat sesi, lalu tempel accessToken di sini tanpa tanda kutip. ' +
+                    'Jika halaman dimuat ulang, token harus ditempel lagi.' }
         },
         schemas,
         responses: Object.fromEntries(Object.entries(errorMessages).map(([code, description]) =>

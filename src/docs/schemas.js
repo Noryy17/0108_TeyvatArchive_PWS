@@ -24,7 +24,7 @@ const email = { ...text, format: 'email', maxLength: 255, example: 'traveler@exa
 const username = { ...text, minLength: 3, maxLength: 100, example: 'Traveler' };
 const password = {
     ...text, format: 'password', writeOnly: true, minLength: 8, maxLength: 72,
-    description: 'Minimal 8 karakter, maksimal 72 byte UTF-8.'
+    description: 'Minimal 8 karakter, maksimal 72 byte UTF-8.', example: 'GantiSandiIni123'
 };
 const note = nullable({ ...text, minLength: 1, maxLength: 10000 });
 const image_url = nullable({ ...text, format: 'uri', maxLength: 2048, description: 'URL HTTP atau HTTPS.' });
