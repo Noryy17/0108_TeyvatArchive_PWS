@@ -6,7 +6,7 @@
 
 [Arsitektur](#arsitektur-saat-ini) · [ERD](#model-dan-relasi) · [Impor](#impor-katalog) · [Autentikasi](#rancangan-autentikasi) · [Deployment](#deployment)
 
-[Kebutuhan dan diagram use case](SRS.md) · [Gambar ERD](diagrams/erd.svg) · [Kamus data di Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing)
+[Kebutuhan dan diagram use case](SRS.md) · [Gambar ERD](diagrams/erd.svg) · [Kamus data di Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing)
 
 ## Arsitektur saat ini
 

@@ -22,7 +22,8 @@ Project ini dibuat untuk mata kuliah Pengembangan Web Service, Universitas Muham
 | API di Vercel | [teyvat-archive-0108.vercel.app](https://teyvat-archive-0108.vercel.app) |
 | Swagger UI | [Buka /api-docs](https://teyvat-archive-0108.vercel.app/api-docs/) · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) |
 | ERD | [Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing) · [Gambar](docs/diagrams/erd.svg) |
-| Use case diagram | [Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) || Dokumen pendukung | [SRS](docs/SRS.md) · [Rancangan sistem](docs/SYSTEM-DESIGN.md) · [Hasil pengujian](docs/TEST-RESULTS.md) |
+| Use case diagram | [Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) |
+| Dokumen pendukung | [SRS](docs/SRS.md) · [Rancangan sistem](docs/SYSTEM-DESIGN.md) · [Hasil pengujian](docs/TEST-RESULTS.md) |
 
 ### Coba tanpa instalasi
 
@@ -90,13 +91,13 @@ Akun, sesi, dan enam katalog disimpan di PostgreSQL. Data skill, material, musuh
 
 [![ERD berisi delapan tabel. regions dan elements terhubung ke characters. regions juga terhubung ke weapons, foods, dan artifacts. users terhubung ke refresh_tokens.](docs/diagrams/erd.svg)](docs/diagrams/erd.svg)
 
-[Baca kamus data dan alasan rancangan di Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing)
+[Baca kamus data dan alasan rancangan di Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing)
 
 ### Use case diagram
 
 [![Use case diagram berisi tiga aktor. Pengunjung memakai fitur publik, Pengguna mengelola sesi, dan Admin mengelola katalog.](docs/diagrams/use-case.svg)](docs/diagrams/use-case.svg)
 
-[Baca daftar use case dan skenarionya di Google Docs](https://docs.google.com/document/d/1H7pMfgJsTXHKEcew1fBDOtqelDdRu2rY8nICjOPZwe4/edit?usp=sharing)
+[Baca daftar use case dan skenarionya di Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing)
 
 ## Mulai lokal
 

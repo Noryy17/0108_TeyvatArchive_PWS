@@ -26,10 +26,10 @@ Uji lokal menggunakan PostgreSQL dan npm test. Untuk penerimaan produksi, periks
 
 ![Diagram use case](diagrams/use-case.svg)
 
-[Daftar use case dan skenario di Google Docs](https://docs.google.com/document/d/1H7pMfgJsTXHKEcew1fBDOtqelDdRu2rY8nICjOPZwe4/edit?usp=sharing)
+[Daftar use case dan skenario di Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing)
 
 ![Relasi antartabel](diagrams/erd.svg)
 
-[Kamus data di Google Docs](https://docs.google.com/document/d/1yzHCXlc-2gdKsCPWLJeHG6ZSCI5PTrtYMrFp7FVOxKo/edit?usp=sharing)
+[Kamus data di Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing)
 
 [Detail relasi dan rancangan sistem](SYSTEM-DESIGN.md) · [Pengujian dan progres](../README.md#bukti-pengujian)
