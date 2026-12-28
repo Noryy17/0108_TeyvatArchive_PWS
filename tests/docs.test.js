@@ -116,7 +116,7 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
         }
         for (const { op, path, method } of ops) {
             if (method !== 'get' || op.security) continue;
-            const id = ids[path.split('/')[2]] ?? op.parameters.find(p => p.in === 'path')?.example;
+            const id = ids[path.split('/')[2]] ?? op.parameters.find(p => p.in === 'path')?.examples.contoh1.value;
             const res = await request(path.replace('{id}', String(id)), 'application/json');
             const json = await res.json();
             assert.equal(json.success, true, path);
@@ -125,6 +125,20 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
                 assert.ok(Array.isArray(json.data) && json.pagination, path);
             } else if (properties.data) assert.ok(json.data, path);
             if (path.endsWith('/farming')) assert.equal(json.data.name, 'Anastasya');
+        }
+
+        // Setiap contoh di Swagger harus menghasilkan data. Nomor dari PostgreSQL bisa berbeda di tiap database.
+        for (const { op, path } of ops.filter(x => x.method === 'get')) {
+            for (const param of op.parameters.filter(p => p.examples && !['region_id', 'element_id'].includes(p.name))) {
+                if (param.in === 'path' && ids[path.split('/')[2]]) continue;
+                for (const { value, summary } of Object.values(param.examples)) {
+                    const url = param.in === 'path' ? path.replace('{id}', value)
+                        : path + (value && '?' + new URLSearchParams({ [param.name]: value }));
+                    const { data, material } = await (await request(url, 'application/json')).json();
+                    assert.ok(Array.isArray(data) ? data.length : data, url + ' tidak punya hasil');
+                    if (param.in === 'path') assert.ok(summary.endsWith(' = ' + (material ?? data).name), url);
+                }
+            }
         }
     });
 });

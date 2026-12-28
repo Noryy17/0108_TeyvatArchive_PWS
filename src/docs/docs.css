@@ -132,6 +132,11 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
 #swagger-ui :is(.response-col_links, .response-control-media-type, .body-param-content-type) { display: none; }
 #swagger-ui .opblock-section-request-body .opblock-section-header label { display: none; }
 
+/* Daftar contoh isian. */
+#swagger-ui .examples-select { margin: 8px 0; }
+#swagger-ui .examples-select__section-label { font-size: 0; }
+#swagger-ui .examples-select__section-label::after { content: "Belum tahu mau isi apa? Pilih contoh:"; color: var(--gold); font-size: 14px; font-weight: 400; }
+
 /* Sebelum Execute: beri jarak dan jelaskan bahwa isi bagian Responses hanya contoh. */
 #swagger-ui .responses-wrapper { margin-top: 36px; }
 #swagger-ui .responses-wrapper > .opblock-section-header { flex-wrap: wrap; border-top: 2px dashed var(--line); }
