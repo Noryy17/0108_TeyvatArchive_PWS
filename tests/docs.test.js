@@ -29,7 +29,7 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
         assert.match(html, /Teyvat Archive/);
         assert.match(html, /id="swagger-ui"/);
         assert.doesNotMatch(html, /(?:src|href)=["']https?:/);
-        for (const file of ['swagger-ui.css', 'docs.css', 'moon.webp', 'swagger-ui-bundle.js',
+        for (const file of ['swagger-ui.css', 'docs.css', 'tutup.js', 'moon.webp', 'swagger-ui-bundle.js',
             'swagger-ui-standalone-preset.js', 'swagger-ui-init.js', 'data-teyvat-archive.xlsx']) {
             const type = file.endsWith('.js') ? 'javascript' : file.endsWith('.css') ? 'text/css'
                 : file.endsWith('.xlsx') ? 'spreadsheetml.sheet' : 'image/webp';

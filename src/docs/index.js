@@ -7,6 +7,7 @@ const router = express.Router();
 const options = {
     customSiteTitle: 'Teyvat Archive · Swagger UI',
     customCssUrl: '/api-docs/docs.css',
+    customJs: '/api-docs/tutup.js',
     swaggerUrl: '/openapi.json',
     swaggerOptions: {
         layout: 'BaseLayout',
@@ -42,6 +43,7 @@ for (const file of uiAssets) {
 }
 
 router.get('/api-docs/docs.css', (req, res) => res.sendFile(path.join(__dirname, 'docs.css')));
+router.get('/api-docs/tutup.js', (req, res) => res.sendFile(path.join(__dirname, 'tutup.js')));
 router.get('/api-docs/moon.webp', (req, res) =>
     res.sendFile(path.join(__dirname, '../../docs/assets/teyvat-moon.webp'))
 );

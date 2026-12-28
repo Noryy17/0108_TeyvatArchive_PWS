@@ -196,6 +196,18 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
 #swagger-ui .live-responses-table div:has(> .highlight-code) ~ div > :is(h5, pre, div),
 #swagger-ui div:has(> .live-responses-table) > :not(.live-responses-table) { opacity: .6; }
 
+/* Tombol di sebelah Authorize, hanya tampil saat ada kelompok yang terbuka. */
+#tutup-semua {
+    display: none; margin-left: 12px; min-height: 40px; padding: 0 20px; border: 1px solid var(--gold);
+    border-radius: 99px; background: transparent; color: var(--cream); font: 700 14px var(--sans); cursor: pointer;
+}
+#tutup-semua:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+body:has(#swagger-ui .opblock-tag[data-is-open="true"]) #tutup-semua { display: block; }
+/* Layar lebar: tombol menetap di ruang kosong kanan bawah, di luar kotak isi (lebar isi 960px). */
+@media (min-width: 1160px) {
+    #tutup-semua { position: fixed; left: calc(50% + 480px); bottom: 32px; z-index: 10; margin: 0; width: 86px; min-height: 56px; padding: 8px; border-radius: 12px; }
+}
+
 /* Kode dan skema */
 #swagger-ui :is(pre.microlight, .highlight-code > .microlight, .curl, .request-url pre) { padding: 12px !important; background: var(--code) !important; border: 1px solid var(--line); border-radius: 6px; color: var(--cream) !important; font-weight: 400; }
 #swagger-ui .microlight :is(code, span) { color: var(--cream) !important; font-weight: 400; }
