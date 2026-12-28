@@ -270,25 +270,90 @@ Jalankan setiap koleksi secara berurutan, satu iterasi, dengan penyimpanan respo
 
 ## Progres
 
+Disusun dari riwayat commit. Klik kode di dalam kurung untuk melihat perubahannya.
+
 | Minggu | Yang dikerjakan |
 | --- | --- |
-| 1 · 14–20 Desember 2026 | Menyiapkan repository |
-| 2 · 21–27 Desember 2026 | Membangun backend, database, autentikasi, katalog, farming, Swagger, pengujian, deployment, dan dokumen rancangan |
+| [1 · 14–20 Desember 2026](#minggu-1) | Repository dibuat |
+| [2 · 21–27 Desember 2026](#minggu-2) | Backend, database, autentikasi, katalog, farming, Swagger, pengujian, deployment, dan dokumen rancangan |
+| [3 · 28 Desember 2026](#minggu-3) | Swagger dibuat lebih mudah dipakai |
 
-<details>
-<summary><b>Rincian per tanggal</b></summary>
+<h3 id="minggu-1">Minggu 1 · 14–20 Desember 2026</h3>
 
-| Tanggal | Perubahan |
-| --- | --- |
-| 16 Desember 2026 | Inisialisasi repository. |
-| 21 Desember 2026 | Setup Express dan PostgreSQL, delapan model dan relasinya, dataset 7.3, autentikasi, serta tes integrasi. |
-| 22 Desember 2026 | Impor katalog, CRUDS, skill dan konstelasi, kalkulator material, musuh, domain, farming, dan Swagger UI. |
-| 23 Desember 2026 | Tampilan terminal saat server siap. |
-| 24 Desember 2026 | Pemisahan controller, pengujian enam katalog, konfigurasi Vercel dan Supabase, serta SRS. |
-| 25 Desember 2026 | Verifikasi TLS Supabase, perbaikan aset Swagger dan registrasi, pengujian di Vercel, dan laporan tes. |
-| 26 Desember 2026 | ERD dan use case diagram di Google Docs, design system, dan penataan ulang README. |
+**16 Desember 2026**
 
-</details>
+- **Repository dibuat** di GitHub. Belum ada kode pada minggu ini.
+
+<h3 id="minggu-2">Minggu 2 · 21–27 Desember 2026</h3>
+
+**21 Desember 2026**
+
+- **Kerangka server** ([`538c483`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/538c483)): Express disambungkan ke PostgreSQL melalui Sequelize. Alamat `/` dan `/api/health` sudah bisa dibuka.
+  - Model `users`, `refresh_tokens`, `regions`, dan `elements` dibuat lebih dulu.
+- **Model katalog** ([`b3049ea`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/b3049ea), [`2700084`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/2700084), [`d90ea60`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/d90ea60), [`17c4a3e`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/17c4a3e), [`1c59650`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/1c59650)): Karakter, artefak, senjata, dan makanan ditambahkan beserta relasinya.
+  - Rarity dibatasi 1 sampai 5. Setiap karakter wajib punya wilayah dan elemen.
+- **Dataset 7.3** ([`0334051`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/0334051)): Data karakter, senjata, material, musuh, dan domain dikumpulkan dalam satu berkas JSON.
+- **Autentikasi** ([`d7395be`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/d7395be), [`ee82ce6`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/ee82ce6)): Register, login, profil, refresh, dan logout selesai dibuat.
+  - Password di-hash dengan bcrypt. Akun baru selalu mendapat peran `user`.
+  - Access token berlaku paling lama 15 menit. Refresh token hanya bisa dipakai satu kali.
+- **Tes autentikasi** ([`4cdb8aa`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/4cdb8aa)): Tes otomatis dan koleksi Postman berisi 11 permintaan dibuat untuk memeriksa alur login sampai logout.
+- **Dokumentasi awal** ([`80fde0d`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/80fde0d), [`8feaf13`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/8feaf13), [`79b1c10`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/79b1c10), [`e92736e`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/e92736e), [`faa049d`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/faa049d)): README, rancangan sistem, panduan autentikasi, dan screenshot ditambahkan.
+
+**22 Desember 2026**
+
+- **Impor data** ([`4d28e3f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/4d28e3f), [`6dab725`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/6dab725), [`3c78f05`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/3c78f05), [`185557f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/185557f)): Perintah `db:seed` mengisi enam katalog dari dataset.
+  - Kolom `source_id` menyimpan nomor asli dari dataset, sehingga impor ulang tidak menggandakan data.
+- **CRUDS katalog** ([`f67350a`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/f67350a), [`f80c7f6`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/f80c7f6), [`10f1dad`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/10f1dad)): Enam katalog bisa dicari, difilter, ditambah, diubah, dan dihapus.
+  - Semua orang bisa membaca data. Menambah, mengubah, dan menghapus hanya untuk admin.
+  - Wilayah dan elemen yang masih dipakai karakter tidak bisa dihapus.
+- **Skill dan konstelasi** ([`54858ae`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/54858ae), [`ca0cfee`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/ca0cfee)): Setiap karakter bisa dilihat skill, talent pasif, dan konstelasinya.
+- **Kalkulator upgrade** ([`243cf98`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/243cf98), [`4308e6b`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/4308e6b)): Mora dan material dihitung sesuai rentang ascension dan talent yang dipilih.
+- **Musuh dan domain** ([`6cf1dda`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/6cf1dda), [`23b3113`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/23b3113), [`80a057f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/80a057f), [`31a1e30`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/31a1e30)): Setiap material bisa dilacak ke musuh, boss mingguan, atau domain beserta hari bukanya.
+  - Rencana farming menggabungkan biaya upgrade dengan sumber setiap material.
+- **Swagger UI** ([`32c5407`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/32c5407), [`e8613d0`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/e8613d0)): Semua endpoint bisa dibaca dan dicoba dari browser. Tes otomatis memeriksa agar spesifikasinya cocok dengan API.
+- **Dokumentasi dan bukti tes** ([`c607176`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/c607176), [`bfbd41f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/bfbd41f), [`134a76b`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/134a76b)): Cara impor, pencarian farming, dan pengujian ditulis di README.
+
+**23 Desember 2026**
+
+- **Tampilan terminal** ([`86316b6`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/86316b6), [`91b7edd`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/91b7edd), [`5b972ba`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/5b972ba)): Gerbang Teyvat muncul di terminal saat server siap dipakai.
+
+**24 Desember 2026**
+
+- **Controller dipisah** ([`d76a0ed`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/d76a0ed)): Logika katalog dipindahkan dari route ke controller supaya kode lebih mudah dibaca.
+- **Persiapan deployment** ([`1f76134`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/1f76134), [`f9a69b4`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/f9a69b4)): Konfigurasi Vercel dan Supabase dibuat, termasuk akun admin untuk demo.
+  - Server memakai akun database dengan izin terbatas. Pembuatan tabel memakai akun terpisah.
+- **Penanganan error** ([`b287ac4`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/b287ac4)): Jika database tidak bisa dihubungi, API menjawab `503` tanpa membocorkan detail koneksi.
+- **Koleksi Postman katalog** ([`c0bf8fd`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/c0bf8fd)): Sebanyak 46 permintaan memeriksa enam katalog, konflik penghapusan, dan sesi admin.
+- **SRS dan diagram** ([`753ca81`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/753ca81)): SRS, ERD, use case diagram, dan panduan deployment ditambahkan.
+
+**25 Desember 2026**
+
+- **Perbaikan setelah deployment** ([`56a71fb`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/56a71fb), [`c574918`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/c574918), [`a140fb8`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/a140fb8)): Tiga masalah di server publik diselesaikan.
+  - Koneksi ke Supabase memakai sertifikat yang diverifikasi.
+  - Berkas Swagger bisa dimuat di Vercel.
+  - Registrasi berjalan dengan akun database yang izinnya terbatas.
+- **Pengujian akhir** ([`00b8fe5`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/00b8fe5), [`d70b1de`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/d70b1de), [`2b4d9f1`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/2b4d9f1)): 86 tes otomatis lulus, 57 permintaan Postman berhasil, dan 27 GET publik di Vercel menjawab `200`. Rinciannya ada di [hasil pengujian](docs/TEST-RESULTS.md).
+
+**26 Desember 2026**
+
+- **ERD dan use case** ([`15022d0`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/15022d0), [`af4cd79`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/af4cd79), [`59c7568`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/59c7568)): Kedua diagram dilengkapi dan ditautkan ke Google Docs.
+- **README dan design system** ([`3c01b5c`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/3c01b5c), [`bc6fedb`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/bc6fedb), [`46bb5e7`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/46bb5e7), [`93c7690`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/93c7690), [`92025a5`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/92025a5), [`c2214cd`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/c2214cd)): README disusun ulang, dan aturan warna serta tulisan dicatat di design system.
+- **Tema dan panduan Swagger** ([`eace385`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/eace385), [`845ef5f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/845ef5f), [`beaebd6`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/beaebd6)): Tampilan Swagger memakai tema malam Teyvat. Setiap fitur diberi petunjuk untuk pengguna baru.
+- **Unduhan Excel** ([`9df82eb`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/9df82eb)): Daftar nama dan ID semua data bisa diunduh dari halaman Swagger.
+
+**Hasil minggu ini:** Semua fitur utama selesai, diuji, dan bisa dibuka di Vercel.
+
+<h3 id="minggu-3">Minggu 3 · 28 Desember 2026</h3>
+
+**28 Desember 2026**
+
+Bagian ini diperbaiki setelah Swagger dicoba langsung dan beberapa bagiannya masih membingungkan.
+
+- **Hasil lebih jelas** ([`5f5189f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/5f5189f)): Respons asli ditampilkan dalam kotak "Hasil kamu" dan dipisahkan dari contoh respons. Kolom `search` dipindah ke urutan pertama.
+- **Pilihan contoh** ([`5a3c715`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/5a3c715)): Kolom pencarian dan ID punya contoh yang bisa langsung dipilih. Nama dan nomornya sudah dicocokkan dengan dataset.
+- **Tombol Tutup semua** ([`99d50e0`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/99d50e0)): Semua bagian yang terbuka bisa ditutup dengan satu klik.
+
+**Hasil minggu ini:** Pengguna baru bisa mencoba API tanpa harus tahu nama atau ID data lebih dulu.
 
 ## Catatan petualang
 
