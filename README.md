@@ -21,6 +21,7 @@ Project ini dibuat untuk mata kuliah Pengembangan Web Service, Universitas Muham
 | Repository | [Noryy17/0108_TeyvatArchive_PWS](https://github.com/Noryy17/0108_TeyvatArchive_PWS) |
 | API di Vercel | [teyvat-archive-0108.vercel.app](https://teyvat-archive-0108.vercel.app) |
 | Swagger UI | [Buka /api-docs](https://teyvat-archive-0108.vercel.app/api-docs/) · [OpenAPI JSON](https://teyvat-archive-0108.vercel.app/openapi.json) |
+| Chatbot | [Buka /chat](https://teyvat-archive-0108.vercel.app/chat) |
 | ERD | [Google Docs](https://docs.google.com/document/d/1RZY7anecTFpVUr5v9a234m8MSuI6DBDnCIODPl6aUBk/edit?usp=sharing) · [Gambar](docs/diagrams/erd.svg) |
 | Use case diagram | [Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing) · [Gambar](docs/diagrams/use-case.svg) |
 | Dokumen pendukung | [SRS](docs/SRS.md) · [Rancangan sistem](docs/SYSTEM-DESIGN.md) · [Hasil pengujian](docs/TEST-RESULTS.md) |
@@ -42,6 +43,7 @@ Buka tiga tautan ini secara berurutan. Tidak perlu login.
 | Skill dan konstelasi | Melihat serangan, talent pasif, dan C1 sampai C6 | Publik |
 | Kalkulator upgrade | Menghitung Mora dan material untuk rentang ascension dan talent | Publik |
 | Rencana farming | Menampilkan musuh, domain, dan jadwal untuk setiap material | Publik |
+| Chatbot | Bertanya dengan bahasa sehari-hari, dijawab AI dari data arsip beserta sumbernya | Publik |
 | Akun dan sesi | Mendaftar, login, melihat profil, memperbarui sesi, dan logout | Pengguna |
 
 ### Pemenuhan ketentuan
@@ -52,8 +54,8 @@ Buka tiga tautan ini secara berurutan. Tidak perlu login.
 | Authorization | Dua peran, `user` dan `admin` |
 | Minimal 4 entitas utama berelasi | 6 entitas: `regions`, `elements`, `characters`, `weapons`, `foods`, `artifacts` |
 | Minimal 5 fitur CRUDS | 6 katalog dengan create, read, update, delete, dan search |
-| Validasi dan error handling | Respons JSON dengan status `400`, `401`, `403`, `404`, `409`, `413`, `500`, dan `503` |
-| Dokumentasi API | OpenAPI 3.0.3 dengan 56 operasi pada 32 path |
+| Validasi dan error handling | Respons JSON dengan status `400`, `401`, `403`, `404`, `409`, `413`, `429`, dan `500` sampai `504` |
+| Dokumentasi API | OpenAPI 3.0.3 dengan 57 operasi pada 33 path |
 | Deployment | Vercel untuk Express dan Supabase untuk PostgreSQL |
 | File storage (opsional) | Belum dibuat. Alamat gambar dapat disimpan di kolom `image_url` |
 
@@ -68,10 +70,13 @@ flowchart LR
     K --> O["Model Sequelize"]
     O --> P[("PostgreSQL")]
     R --> J["JSON 7.3<br>skill, material, musuh, domain"]
+    R --> B["Chatbot"]
+    B --> R
+    B --> A["OpenRouter<br>layanan AI"]
     classDef navy fill:#123971,stroke:#B9E5FF,color:#F0F7FF
     classDef frost fill:#DEEFFD,stroke:#3B709B,color:#07152E
-    class P,J navy
-    class C,R,M,K,O frost
+    class P,J,A navy
+    class C,R,M,K,O,B frost
 ```
 
 Akun, sesi, dan enam katalog disimpan di PostgreSQL. Data skill, material, musuh, dan domain hanya dibaca, sehingga disimpan di [dataset JSON 7.3](src/data/teyvat-archive-7.3.json).
@@ -83,6 +88,7 @@ Akun, sesi, dan enam katalog disimpan di PostgreSQL. Data skill, material, musuh
 | `src/controllers` | Logika autentikasi dan katalog |
 | `src/models` | Delapan model Sequelize dan relasinya |
 | `src/validators`, `src/utils` | Validasi input, token, kalkulator upgrade, dan pencarian farming |
+| `src/chat` | Halaman chatbot |
 | `src/docs` | Spesifikasi OpenAPI dan tampilan Swagger UI |
 | `src/scripts` | Persiapan database, admin, dan deployment |
 | `tests` | Tes integrasi |
@@ -95,7 +101,7 @@ Akun, sesi, dan enam katalog disimpan di PostgreSQL. Data skill, material, musuh
 
 ### Use case diagram
 
-[![Use case diagram berisi tiga aktor. Pengunjung memakai fitur publik, Pengguna mengelola sesi, dan Admin mengelola katalog.](docs/diagrams/use-case.svg)](docs/diagrams/use-case.svg)
+[![Use case diagram berisi empat aktor. Pengunjung memakai fitur publik, Pengguna mengelola sesi, Admin mengelola katalog, dan Layanan AI membantu chatbot.](docs/diagrams/use-case.svg)](docs/diagrams/use-case.svg)
 
 [Baca daftar use case dan skenarionya di Google Docs](https://docs.google.com/document/d/1iBDVqg7GX5lt_GFWRtpP0tY3OOMilStMXLbn19-en9s/edit?usp=sharing)
 
@@ -134,7 +140,9 @@ npm run admin:create
 | `db:seed` | Mengisi enam katalog dari dataset 7.3. Aman dijalankan ulang |
 | `admin:create` | Membuat admin lokal dan menyimpan kredensialnya di `.env.admin.local` |
 
-**4. Jalankan server**, lalu buka [localhost:3000/api-docs](http://localhost:3000/api-docs/).
+**4. Aktifkan chatbot (opsional).** Buat API key di [openrouter.ai/keys](https://openrouter.ai/keys), lalu isi `OPENROUTER_API_KEY` di `.env`. Tanpa key, fitur lain tetap berjalan.
+
+**5. Jalankan server**, lalu buka [localhost:3000/api-docs](http://localhost:3000/api-docs/).
 
 ```cmd
 npm run dev
@@ -185,6 +193,14 @@ GET /api/characters/6/farming?ascension_from=4&ascension_to=6&talent_from=8&tale
 > [!NOTE]
 > Karakter dan lima katalog lain memakai `id` dari PostgreSQL. Material, musuh, boss mingguan, dan domain memakai `source_id` dari dataset. Nilai `null` pada jadwal atau hadiah berarti datanya belum tersedia.
 
+### Chatbot
+
+| Metode | Alamat | Yang dikirim |
+| --- | --- | --- |
+| POST | `/api/chat` | `message`, dan `history` jika melanjutkan obrolan |
+
+AI di OpenRouter memilih endpoint yang perlu dibaca, server mengambil datanya, lalu AI menyusun jawaban. Endpoint yang dibaca dikirim di `sources`, sehingga jawabannya bisa diperiksa. Alurnya dijelaskan di [rancangan sistem](docs/SYSTEM-DESIGN.md#chatbot).
+
 ### Autentikasi
 
 | Metode | Alamat | Yang dikirim |
@@ -213,11 +229,11 @@ Access token berlaku paling lama 15 menit dan sesi berlaku 7 hari. Aturan lengka
 
 ## Bukti pengujian
 
-| Pengujian pada 25 Desember 2026 | Hasil |
+| Pengujian | Hasil |
 | --- | --- |
-| Tes otomatis Node.js dengan PostgreSQL lokal | 86 dari 86 lulus |
-| Koleksi Postman melalui Newman | 57 permintaan, 58 pemeriksaan lulus |
-| Seluruh GET publik di Vercel | 27 dari 27 merespons `200` |
+| Tes otomatis Node.js dengan PostgreSQL lokal, 28 Desember 2026 | 99 dari 99 lulus |
+| Koleksi Postman melalui Newman, 25 Desember 2026 | 57 permintaan, 58 pemeriksaan lulus |
+| Seluruh GET publik di Vercel, 25 Desember 2026 | 27 dari 27 merespons `200` |
 
 [Buka laporan lengkap](docs/TEST-RESULTS.md)
 
@@ -242,6 +258,7 @@ npm test
 | `npm run test:materials` | Biaya ascension dan talent |
 | `npm run test:enemies` | Musuh dan hadiahnya |
 | `npm run test:domains` | Jadwal domain, boss mingguan, dan farming |
+| `npm run test:chat` | Chatbot, sumber jawaban, batas pertanyaan, dan kegagalan layanan AI |
 | `npm run test:docs` | OpenAPI, Swagger UI, dan akses tanpa token |
 | `npm run verify:api -- https://teyvat-archive-0108.vercel.app` | Deployment publik, tanpa mengubah data |
 

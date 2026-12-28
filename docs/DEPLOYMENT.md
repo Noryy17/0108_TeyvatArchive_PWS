@@ -20,9 +20,9 @@ Simpan `admin_email` dan `admin_password` di pengelola kata sandi sebelum menutu
 
 ## Konfigurasi Vercel
 
-Proyek `teyvat-archive-0108` di Vercel terhubung ke branch produksi `main` pada repository `Noryy17/0108_TeyvatArchive_PWS`. Direktori root memakai preset Express dan Node.js 22.x dengan region fungsi Singapura. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan sembilan aset Swagger tanpa mengakses database.
+Proyek `teyvat-archive-0108` di Vercel terhubung ke branch produksi `main` pada repository `Noryy17/0108_TeyvatArchive_PWS`. Direktori root memakai preset Express dan Node.js 22.x dengan region fungsi Singapura. Kode mengekspor aplikasi melalui [src/app.js](../src/app.js). Saat build, [skrip dokumentasi](../src/scripts/build-docs.js) menyiapkan aset Swagger dan chatbot tanpa mengakses database.
 
-Gunakan empat variabel berikut pada lingkungan **Production**. Untuk instalasi baru, gunakan kredensial proyek sendiri.
+Gunakan variabel berikut pada lingkungan **Production**. Untuk instalasi baru, gunakan kredensial proyek sendiri.
 
 | Nama | Isi |
 | --- | --- |
@@ -30,8 +30,12 @@ Gunakan empat variabel berikut pada lingkungan **Production**. Untuk instalasi b
 | `SUPABASE_USER` | Peran aplikasi diikuti titik dan referensi proyek |
 | `SUPABASE_PASSWORD` | Password peran aplikasi, tandai sensitif |
 | `JWT_SECRET` | Rahasia penandatanganan JWT khusus produksi, tandai sensitif |
+| `OPENROUTER_API_KEY` | Key dari [openrouter.ai/keys](https://openrouter.ai/keys) untuk chatbot, tandai sensitif |
+| `OPENROUTER_MODEL` | Opsional. Nama model, dipisah koma jika lebih dari satu. Jika kosong, tiga model gratis dipakai |
 
 Server memakai transaction pooler di port 6543. [Konfigurasi PostgreSQL](../src/config/db-options.js) memeriksa nama host dan rantai sertifikat menggunakan [CA Supabase](../src/config/supabase-root-2021.crt) khusus koneksi ini. Saat rotasi sertifikat, cocokkan dengan [sertifikat dari Supabase](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) dan ulangi verifikasi. Perubahan variabel memerlukan deployment baru. Jangan unggah file .env atau kredensial. Operasi tulis harus tetap dilindungi autentikasi admin.
+
+Akun OpenRouter tanpa pembelian kredit mendapat [50 permintaan model gratis per hari dan 20 per menit](https://openrouter.ai/docs/api/reference/limits). Satu pertanyaan biasanya memakai dua sampai tiga permintaan.
 
 ## Verifikasi URL
 

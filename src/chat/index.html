@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Penjaga Arsip · Teyvat Archive</title>
+    <meta name="description" content="Tanya karakter, senjata, material, dan rencana farming kepada chatbot Teyvat Archive.">
+    <meta name="theme-color" content="#141a2e">
+    <link rel="icon" href="/api-docs/favicon-32x32.png">
+    <link rel="stylesheet" href="/chat/chat.css">
+</head>
+<body>
+    <header class="kepala">
+        <a class="merek" href="/chat">Teyvat Archive</a>
+        <nav>
+            <button type="button" id="baru" hidden>Obrolan baru</button>
+            <a href="/api-docs/">Swagger UI</a>
+        </nav>
+    </header>
+
+    <main id="layar">
+        <section id="sambutan" class="sambutan">
+            <div class="isi">
+                <h1>Penjaga Arsip</h1>
+                <p>Tanya karakter, senjata, material, atau rencana farming. Jawabannya diambil dari data Teyvat Archive.</p>
+                <ul class="pilihan" aria-label="Contoh pertanyaan">
+                    <li><button type="button">Bahan apa saja untuk ascension Xiao?</button></li>
+                    <li><button type="button">Senjata polearm bintang 5 apa saja?</button></li>
+                    <li><button type="button">Domain apa yang buka hari Senin?</button></li>
+                    <li><button type="button">Di mana mencari Qingxin?</button></li>
+                </ul>
+            </div>
+        </section>
+        <div id="obrolan" class="obrolan" role="log" aria-live="polite" aria-label="Obrolan" hidden></div>
+    </main>
+
+    <form id="kirim" class="penulis">
+        <div class="kolom">
+            <label for="pesan" class="tersembunyi">Tulis pertanyaan</label>
+            <textarea id="pesan" rows="1" maxlength="500" placeholder="Tulis pertanyaan" autocomplete="off" enterkeyhint="send" required></textarea>
+            <button type="submit" aria-label="Kirim pertanyaan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+        </div>
+        <p>Jawaban AI bisa keliru. Periksa sumbernya.</p>
+    </form>
+    <script src="/chat/chat.js"></script>
+</body>
+</html>

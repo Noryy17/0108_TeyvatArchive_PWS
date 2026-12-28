@@ -43,7 +43,8 @@ const errorMessages = {
     400: 'Parameter atau input tidak valid.', 401: 'Kredensial, token atau sesi tidak valid.',
     403: 'Akses dibatasi untuk admin.', 404: 'Data tidak ditemukan.',
     409: 'Data duplikat atau konflik relasi.', 413: 'Body terlalu besar.', 500: 'Kesalahan server.',
-    503: 'Database sementara tidak tersedia.'
+    429: 'Terlalu banyak pertanyaan dalam satu menit.', 502: 'Layanan AI bermasalah.',
+    503: 'Database atau layanan AI sementara tidak tersedia.', 504: 'Layanan AI terlalu lama menjawab.'
 };
 
 function operation(method, path, tag, summary, options) {
@@ -269,6 +270,13 @@ get('/api/materials/{id}/domains', 'Material', 'Cari jadwal domain untuk materia
     errors: [404], description: 'Pilih contoh atau isi nomor material lain, lalu klik **Execute** untuk melihat domain dan hari bukanya.\n\n' + dayInfo
 });
 
+operation('post', '/api/chat', 'Chatbot', 'Tanya chatbot', {
+    body: 'ChatQuestion', result: 'ChatAnswer', errors: [429, 502, 503, 504],
+    description: 'Ganti isi message dengan pertanyaanmu, lalu klik **Execute**. Jawabannya ada di reply. ' +
+        'Endpoint yang dibaca chatbot ada di sources.\n\n' +
+        'Lebih nyaman lewat [halaman chatbot](/chat). Jawaban disusun AI, jadi periksa sumbernya bila ragu.'
+});
+
 module.exports = {
     openapi: '3.0.3',
     info: {
@@ -281,7 +289,7 @@ module.exports = {
             '3. Klik **Execute**. Hasilnya muncul di bagian **Hasil kamu**.\n\n' +
             'Mencari data tidak perlu login. Tanda gembok berarti perlu login.\n\n' +
             '**Belum tahu mau cari apa?** Unduh daftar nama dan ID semua data, lalu pilih yang ingin dicoba.\n\n' +
-            '[Unduh data lengkap (Excel)](/api-docs/data-teyvat-archive.xlsx) [Buka spesifikasi OpenAPI](/openapi.json)'
+            '[Unduh data lengkap (Excel)](/api-docs/data-teyvat-archive.xlsx) [Tanya chatbot](/chat) [Buka spesifikasi OpenAPI](/openapi.json)'
     },
     servers: [{ url: '/', description: 'Server saat ini' }],
     tags: Object.entries({
@@ -295,6 +303,7 @@ module.exports = {
         Makanan: 'Cari makanan',
         Wilayah: 'Daftar wilayah dan nomornya',
         Elemen: 'Daftar elemen dan nomornya',
+        Chatbot: 'Tanya isi arsip dengan bahasa sehari-hari',
         Autentikasi: 'Daftar akun, login, dan logout',
         Server: 'Cek apakah API aktif'
     }).map(([name, description]) => ({ name, description })),

@@ -175,6 +175,29 @@ Contohnya, Anastasya memiliki `source_id` karakter `10000149` dan set skill `149
 
 [Swagger UI](../src/docs/index.js) memuat [spesifikasi OpenAPI](../src/docs/openapi.js) dari `/openapi.json`. [Skema](../src/docs/schemas.js) memisahkan field input dari ID dan relasi hasil baca. Formulir setiap endpoint langsung terbuka, dan permintaan dari **Execute** menuju server yang sedang dibuka. Swagger UI tidak menyimpan token setelah halaman dimuat ulang. Jalankan `npm run test:docs` untuk menguji aset, referensi skema, akses tanpa JWT, dan endpoint baca publik.
 
+### Chatbot
+
+```mermaid
+sequenceDiagram
+    actor P as Pengunjung
+    participant S as Server
+    participant A as OpenRouter
+    P->>S: POST /api/chat
+    S->>A: Pertanyaan dan daftar endpoint
+    A-->>S: Minta /api/characters/Xiao/farming
+    S->>S: Baca endpoint sendiri
+    S->>A: Data karakter dan materialnya
+    A-->>S: Jawaban
+    S-->>P: reply dan sources
+```
+
+1. [Controller](../src/controllers/chat.controller.js) memeriksa pertanyaan, lalu mengulang permintaan data paling banyak lima langkah dalam 55 detik.
+2. [Pembaca arsip](../src/utils/archive-reader.js) hanya menerima endpoint baca katalog. Nama seperti `Xiao` dicocokkan dengan ID sebelum endpoint dipanggil. Akun dan perubahan data tidak dapat dibuka.
+3. [Penghubung OpenRouter](../src/utils/openrouter.js) menyimpan API key di server. Browser tidak pernah menerimanya.
+4. [Pembatas](../src/middlewares/limitChat.js) menerima enam pertanyaan per menit dari satu alamat IP. Hitungannya ada di memori setiap instance server, sehingga bukan batas mutlak di Vercel.
+
+Riwayat obrolan hanya ada di halaman dan tidak disimpan di database.
+
 ### Contoh penelusuran
 
 ```mermaid

@@ -16,6 +16,8 @@ F03   Pengelolaan. Hanya admin dapat menambah, mengganti, mengubah sebagian, dan
 
 F04   Perencanaan. Pemain dapat melihat skill, konstelasi, biaya ascension dan talent, sumber drop, serta jadwal domain. Untuk Anastasya, ascension tahap 0–6 dan satu talent level 1–10 memerlukan 2.072.500 Mora. Biaya yang tidak tersedia harus dibedakan dari nol.
 
+F05   Chatbot. Pengunjung dapat bertanya dengan bahasa sehari-hari melalui halaman `/chat`. Jawaban disusun dari data arsip dan menyertakan endpoint yang dibaca. Chatbot tidak dapat membuka akun atau mengubah data. Jika layanan AI gagal, pengguna menerima pesan yang jelas dan dapat mencoba lagi.
+
 ## Keamanan dan verifikasi
 
 Kata sandi disimpan dengan bcrypt. JWT berlaku maksimal 15 menit dan sesi maksimal tujuh hari. API mengembalikan JSON tanpa membocorkan hash, rahasia server, atau detail error database.

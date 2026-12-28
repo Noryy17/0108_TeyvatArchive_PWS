@@ -158,4 +158,5 @@ vite.config.ts.timestamp-*
 
 # Output of npm run build and local Vercel settings
 /public/api-docs/
+/public/chat/
 .vercel/

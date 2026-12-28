@@ -3,7 +3,9 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth.routes');
 const catalogRoutes = require('./routes/catalog.routes');
+const chatRoutes = require('./routes/chat.routes');
 const docs = require('./docs');
+const chatPage = require('./chat');
 
 const app = express();
 
@@ -41,7 +43,9 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use(docs);
+app.use(chatPage);
 app.use('/api/auth', authRoutes);
+app.use('/api', chatRoutes);
 app.use('/api', catalogRoutes);
 
 app.use((req, res) => {

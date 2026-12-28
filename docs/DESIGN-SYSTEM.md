@@ -122,13 +122,17 @@ ERD dan use case diagram memakai garis dan teks hitam di atas latar putih. Setia
 
 Tampilan diatur di [docs.css](../src/docs/docs.css) dengan tema malam: latar `#141a2e`, panel `#1d2540`, garis emas `#d3bc8e`, dan teks krem `#ece5d8`. Warna lain hanya menandai metode HTTP dan pesan kesalahan. Di layar lebar, judul berada di kiri dan gambar bulan di kanan. Pada lebar 760 piksel ke bawah, gambar berpindah ke atas judul. Setiap endpoint menjelaskan apa yang diisi dan tombol yang diklik, sehingga bisa dicoba tanpa membaca dokumen lain. [Lihat contohnya](screenshots/14-swagger-production.jpg).
 
+### Chatbot
+
+Halaman [chat.css](../src/chat/chat.css) memakai warna dan huruf yang sama dengan Swagger UI. Pertanyaan berada di kanan, sedangkan jawaban di kiri tanpa kotak supaya nyaman dibaca. Di bawah jawaban selalu ada endpoint sumbernya. Halaman awal menampilkan empat contoh pertanyaan yang bisa langsung diklik.
+
 ## Gaya bahasa
 
 | Aturan | Tulis | Hindari |
 | --- | --- | --- |
 | Mulai dari tindakan | Buka Swagger UI, lalu klik **Authorize** | Untuk dapat melakukan otorisasi, pengguna diharapkan membuka Swagger UI |
 | Pakai istilah yang sama | Selalu "karakter" | Berganti antara "karakter", "tokoh", dan "hero" |
-| Sebut angka dan bukti | 86 dari 86 tes lulus | Sudah diuji dengan sangat baik |
+| Sebut angka dan bukti | 99 dari 99 tes lulus | Sudah diuji dengan sangat baik |
 | Jelaskan arti status | `409` berarti data masih dipakai | Muncul error `409` |
 
 Istilah teknis seperti endpoint, token, dan deployment tetap ditulis dalam bahasa Inggris.

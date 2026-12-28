@@ -53,7 +53,7 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
     await t.test('Semua referensi lokal dan ID operasi unik', () => {
         assert.equal(spec.openapi, '3.0.3');
         assert.equal(spec.servers[0].url, '/');
-        assert.equal(ops.length, 56);
+        assert.equal(ops.length, 57);
         assert.equal(new Set(ops.map(x => x.op.operationId)).size, ops.length);
         for (const { op, path } of ops) {
             assert.ok(op.operationId && op.summary);
@@ -93,7 +93,8 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
         assert.equal(spec.components.securitySchemes.bearerAuth.scheme, 'bearer');
         for (const { op, path, method } of ops) {
             const authRoute = path.startsWith('/api/auth/');
-            const locked = authRoute ? ['/api/auth/me', '/api/auth/logout'].includes(path) : method !== 'get';
+            const locked = authRoute ? ['/api/auth/me', '/api/auth/logout'].includes(path)
+                : method !== 'get' && path !== '/api/chat';
             assert.deepEqual(op.security, locked ? [{ bearerAuth: [] }] : undefined, path);
             if (locked) {
                 assert.ok(op.responses[401]);
