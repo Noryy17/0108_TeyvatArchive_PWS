@@ -191,9 +191,9 @@ sequenceDiagram
     S-->>P: reply dan sources
 ```
 
-1. [Controller](../src/controllers/chat.controller.js) memeriksa pertanyaan, lalu mengulang permintaan data paling banyak lima langkah dalam 55 detik.
+1. [Controller](../src/controllers/chat.controller.js) memeriksa pertanyaan, lalu mengulang permintaan data paling banyak lima langkah dalam 80 detik.
 2. [Pembaca arsip](../src/utils/archive-reader.js) hanya menerima endpoint baca katalog. Nama seperti `Xiao` dicocokkan dengan ID sebelum endpoint dipanggil. Akun dan perubahan data tidak dapat dibuka.
-3. [Penghubung OpenRouter](../src/utils/openrouter.js) menyimpan API key di server. Browser tidak pernah menerimanya.
+3. [Penghubung OpenRouter](../src/utils/openrouter.js) menyimpan API key di server. Browser tidak pernah menerimanya. Jika tiga model pertama gagal atau tidak menjawab dalam 22 detik, tiga model cadangan dipakai.
 4. [Pembatas](../src/middlewares/limitChat.js) menerima enam pertanyaan per menit dari satu alamat IP. Hitungannya ada di memori setiap instance server, sehingga bukan batas mutlak di Vercel.
 
 Riwayat obrolan hanya ada di halaman dan tidak disimpan di database.

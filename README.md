@@ -231,7 +231,7 @@ Access token berlaku paling lama 15 menit dan sesi berlaku 7 hari. Aturan lengka
 
 | Pengujian | Hasil |
 | --- | --- |
-| Tes otomatis Node.js dengan PostgreSQL lokal, 28 Desember 2026 | 99 dari 99 lulus |
+| Tes otomatis Node.js dengan PostgreSQL lokal, 28 Desember 2026 | 100 dari 100 lulus |
 | Koleksi Postman melalui Newman, 25 Desember 2026 | 57 permintaan, 58 pemeriksaan lulus |
 | Seluruh GET publik di Vercel, 25 Desember 2026 | 27 dari 27 merespons `200` |
 
@@ -293,7 +293,7 @@ Disusun dari riwayat commit. Klik kode di dalam kurung untuk melihat perubahanny
 | --- | --- |
 | [1 · 14–20 Desember 2026](#minggu-1) | Repository dibuat |
 | [2 · 21–27 Desember 2026](#minggu-2) | Backend, database, autentikasi, katalog, farming, Swagger, pengujian, deployment, dan dokumen rancangan |
-| [3 · 28 Desember 2026](#minggu-3) | Swagger dibuat lebih mudah dipakai |
+| [3 · 28 Desember 2026](#minggu-3) | Swagger dibuat lebih mudah dipakai dan chatbot ditambahkan |
 
 <h3 id="minggu-1">Minggu 1 · 14–20 Desember 2026</h3>
 
@@ -369,6 +369,7 @@ Bagian ini diperbaiki setelah Swagger dicoba langsung dan beberapa bagiannya mas
 - **Hasil lebih jelas** ([`5f5189f`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/5f5189f)): Respons asli ditampilkan dalam kotak "Hasil kamu" dan dipisahkan dari contoh respons. Kolom `search` dipindah ke urutan pertama.
 - **Pilihan contoh** ([`5a3c715`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/5a3c715)): Kolom pencarian dan ID punya contoh yang bisa langsung dipilih. Nama dan nomornya sudah dicocokkan dengan dataset.
 - **Tombol Tutup semua** ([`99d50e0`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/99d50e0)): Semua bagian yang terbuka bisa ditutup dengan satu klik.
+- **Chatbot** ([`7a2e60a`](https://github.com/Noryy17/0108_TeyvatArchive_PWS/commit/7a2e60a)): Pertanyaan dijawab AI dari data arsip melalui OpenRouter. Halaman `/chat`, tes, dan use case UC-15 ikut ditambahkan.
 
 **Hasil minggu ini:** Pengguna baru bisa mencoba API tanpa harus tahu nama atau ID data lebih dulu.
 

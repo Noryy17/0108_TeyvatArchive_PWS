@@ -1,15 +1,25 @@
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-// Semuanya gratis. openrouter/free memilih sendiri model gratis yang sedang aktif, jadi cocok sebagai cadangan terakhir.
-const FREE_MODELS = 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free,openrouter/free';
+const ATTEMPT_LIMIT = 22000;
+// Semuanya gratis dan bisa meminta data. openrouter/free tidak dipakai karena bisa memilih model yang terlalu kecil.
+const FREE_MODELS = [
+    'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-lightning:free',
+    'prime-intellect/intellect-4:free', 'particle-ai/particle-1:free', 'google/gemma-4-26b-a4b-it:free'
+].join(',');
 
 function chatError(status, message) {
     return Object.assign(new Error(message), { status });
 }
 
-// Mengirim percakapan ke OpenRouter dan mengembalikan pesan AI.
-// Jika model pertama gagal, OpenRouter mencoba model berikutnya di daftar.
-async function askAI(messages, options, signal) {
+// Model dibagi per tiga. OpenRouter pindah model sendiri jika ada yang gagal,
+// sedangkan kelompok berikutnya dipakai jika satu kelompok gagal atau terlalu lambat.
+function modelGroups() {
     const models = (process.env.OPENROUTER_MODEL || FREE_MODELS).split(',').map(m => m.trim()).filter(Boolean);
+    const groups = [];
+    while (models.length) groups.push(models.splice(0, 3));
+    return groups;
+}
+
+async function send(models, messages, options, signal) {
     let res;
     let body;
     try {
@@ -44,7 +54,19 @@ async function askAI(messages, options, signal) {
         if ([401, 402, 403, 404].includes(code)) throw chatError(503, 'Chatbot belum siap dipakai.');
         throw chatError(502, 'Layanan AI sedang bermasalah. Coba lagi.');
     }
-    return choice.message;
+    return { reply: choice.message, model: body.model };
 }
 
-module.exports = { askAI, chatError };
+// Kelompok yang gagal dibuang dari daftar, jadi langkah berikutnya tidak menunggu model yang sama lagi.
+async function askAI(groups, messages, options, signal) {
+    for (;;) {
+        try {
+            return await send(groups[0], messages, options, AbortSignal.any([signal, AbortSignal.timeout(ATTEMPT_LIMIT)]));
+        } catch (err) {
+            if (groups.length === 1 || signal.aborted) throw err;
+            groups.shift();
+        }
+    }
+}
+
+module.exports = { askAI, modelGroups, chatError };

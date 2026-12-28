@@ -13,7 +13,7 @@ function fakeOpenRouter(...list) {
     replies = list;
     sent = [];
 }
-const say = content => ({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content } }] });
+const say = content => ({ model: 'tes/model', choices: [{ finish_reason: 'stop', message: { role: 'assistant', content } }] });
 const read = (...paths) => ({ choices: [{ finish_reason: 'tool_calls', message: { role: 'assistant', content: null,
     tool_calls: paths.map((path, i) => ({ id: 'call_' + i, type: 'function',
         function: { name: 'ambil_data', arguments: JSON.stringify({ path }) } })) } }] });
@@ -70,10 +70,11 @@ test('Chatbot', async t => {
         const xiao = await Character.findOne({ where: { name: 'Xiao' } });
         fakeOpenRouter(read('/api/characters/xiao/farming?talent_to=1'), say('Xiao perlu 168 Qingxin.'));
         const { data } = await ask({ message: 'Bahan ascension Xiao?' });
-        assert.deepEqual(data, { reply: 'Xiao perlu 168 Qingxin.', sources: ['/api/characters/' + xiao.id + '/farming?talent_to=1'] });
+        assert.deepEqual(data, { reply: 'Xiao perlu 168 Qingxin.', model: 'tes/model', sources: ['/api/characters/' + xiao.id + '/farming?talent_to=1'] });
 
         assert.equal(sent[0].auth, 'Bearer kunci-tes');
-        assert.ok(sent[0].models.every(m => m.endsWith(':free') || m === 'openrouter/free'), 'Model bawaan harus gratis.');
+        assert.equal(sent[0].models.length, 3);
+        assert.ok(sent[0].models.every(m => m.endsWith(':free')), 'Model bawaan harus gratis.');
         assert.equal(sent[1].messages.at(-1).tool_call_id, 'call_0');
         const [{ data: farming }] = toolResults(1);
         assert.equal(farming.name, 'Xiao');
@@ -123,10 +124,19 @@ test('Chatbot', async t => {
         const failure = (code, status = code) => ({ status, body: { error: { code, message: 'rahasia penyedia' } } });
         for (const [reply, status] of [[failure(429), 503], [failure(401), 503], [failure(500), 502],
             [failure(429, 200), 503], [new Error('jaringan'), 502], [say(''), 502], [{ body: {} }, 502]]) {
-            fakeOpenRouter(reply);
+            fakeOpenRouter(reply, reply);
             const { message } = await ask({ message: 'Xiao' }, status);
             assert.doesNotMatch(message, /rahasia|jaringan|kunci/);
         }
+    });
+
+    await t.test('Model cadangan dipakai jika kelompok pertama gagal, dan tetap dipakai di langkah berikutnya', async st => {
+        st.mock.method(console, 'error', () => {});
+        fakeOpenRouter({ status: 502, body: { error: { code: 502, message: 'x' } } }, read('/api/elements'), say('Tujuh elemen.'));
+        await ask({ message: 'Ada berapa elemen?' });
+        const [first, second, third] = sent.map(s => s.models);
+        assert.ok(second.every(m => m.endsWith(':free') && !first.includes(m)));
+        assert.deepEqual(third, second);
     });
 
     await t.test('Permintaan data berhenti pada langkah kelima', async () => {

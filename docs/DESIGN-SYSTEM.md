@@ -132,7 +132,7 @@ Halaman [chat.css](../src/chat/chat.css) memakai warna dan huruf yang sama denga
 | --- | --- | --- |
 | Mulai dari tindakan | Buka Swagger UI, lalu klik **Authorize** | Untuk dapat melakukan otorisasi, pengguna diharapkan membuka Swagger UI |
 | Pakai istilah yang sama | Selalu "karakter" | Berganti antara "karakter", "tokoh", dan "hero" |
-| Sebut angka dan bukti | 99 dari 99 tes lulus | Sudah diuji dengan sangat baik |
+| Sebut angka dan bukti | 100 dari 100 tes lulus | Sudah diuji dengan sangat baik |
 | Jelaskan arti status | `409` berarti data masih dipakai | Muncul error `409` |
 
 Istilah teknis seperti endpoint, token, dan deployment tetap ditulis dalam bahasa Inggris.

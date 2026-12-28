@@ -31,7 +31,7 @@ Gunakan variabel berikut pada lingkungan **Production**. Untuk instalasi baru, g
 | `SUPABASE_PASSWORD` | Password peran aplikasi, tandai sensitif |
 | `JWT_SECRET` | Rahasia penandatanganan JWT khusus produksi, tandai sensitif |
 | `OPENROUTER_API_KEY` | Key dari [openrouter.ai/keys](https://openrouter.ai/keys) untuk chatbot, tandai sensitif |
-| `OPENROUTER_MODEL` | Opsional. Nama model, dipisah koma jika lebih dari satu. Jika kosong, tiga model gratis dipakai |
+| `OPENROUTER_MODEL` | Opsional. Nama model, dipisah koma jika lebih dari satu. Jika kosong, enam model gratis dipakai bergantian |
 
 Server memakai transaction pooler di port 6543. [Konfigurasi PostgreSQL](../src/config/db-options.js) memeriksa nama host dan rantai sertifikat menggunakan [CA Supabase](../src/config/supabase-root-2021.crt) khusus koneksi ini. Saat rotasi sertifikat, cocokkan dengan [sertifikat dari Supabase](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) dan ulangi verifikasi. Perubahan variabel memerlukan deployment baru. Jangan unggah file .env atau kredensial. Operasi tulis harus tetap dilindungi autentikasi admin.
 

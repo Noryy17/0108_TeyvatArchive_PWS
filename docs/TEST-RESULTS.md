@@ -12,7 +12,7 @@ Di server publik, pencarian karakter menemukan **Anastasya** dengan `source_id=1
 | PostgreSQL lokal dan Node.js 22.18.0 | `npm test` | 86 lulus, 0 gagal, 0 dilewati |
 | PostgreSQL lokal dan Newman 6.2.3 | Koleksi autentikasi dan katalog | 57 permintaan, 58 pemeriksaan lulus |
 
-Pada 28 Desember 2026, tes chatbot ditambahkan. `npm test` di Node.js 22 dan PostgreSQL lokal menghasilkan 99 lulus dan 0 gagal. Tes ini memakai jawaban OpenRouter tiruan, sehingga memeriksa server tanpa memakai kuota AI. Log di bawah berasal dari pengujian 25 Desember.
+Pada 28 Desember 2026, tes chatbot ditambahkan. `npm test` di Node.js 22 dan PostgreSQL lokal menghasilkan 100 lulus dan 0 gagal. Tes ini memakai jawaban OpenRouter tiruan, sehingga memeriksa server tanpa memakai kuota AI. Log di bawah berasal dari pengujian 25 Desember.
 
 Jumlah per baris memakai satuan yang berbeda dan sebagian skenario saling tumpang tindih. Hasil di bawah hanya memuat nama pengujian, status, durasi dan data katalog publik. Kredensial dan token tidak disertakan.
 

@@ -8,7 +8,8 @@ const readable = {
     enemies: [], 'weekly-bosses': [], domains: []
 };
 const parents = { region_id: 'regions', origin_region_id: 'regions', element_id: 'elements', material_id: 'materials' };
-const hidden = new Set(['image_url', 'createdAt', 'updatedAt', 'drops_available']);
+const hidden = new Set(['id', 'source_id', 'region_id', 'origin_region_id', 'element_id', 'material_id', 'skill_set_id',
+    'introduced_in', 'image_url', 'createdAt', 'updatedAt', 'drops_available']);
 
 // Memanggil endpoint sendiri tanpa lewat internet, jadi validasinya sama dengan permintaan biasa.
 function get(app, path) {
@@ -31,7 +32,7 @@ async function findId(app, resource, value) {
     return row && String(row.id ?? row.source_id);
 }
 
-// Kolom kosong, gambar, dan tanggal dibuang supaya data yang dibaca AI lebih pendek.
+// Kolom kosong, nomor, gambar, dan tanggal dibuang supaya data yang dibaca AI lebih pendek.
 const useful = (key, value) => value === null || hidden.has(key) ? undefined : value;
 
 async function readArchive(app, path) {

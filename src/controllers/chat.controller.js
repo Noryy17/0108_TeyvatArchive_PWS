@@ -1,9 +1,9 @@
-const { askAI, chatError } = require('../utils/openrouter');
+const { askAI, modelGroups, chatError } = require('../utils/openrouter');
 const { readArchive } = require('../utils/archive-reader');
 const { badRequest } = require('../validators/catalog');
 
 const MAX_STEPS = 5;
-const TIME_LIMIT = 55000;
+const TIME_LIMIT = 80000;
 
 const instructions = `Kamu Penjaga Arsip, chatbot untuk Teyvat Archive, arsip data Genshin Impact versi 7.3.
 
@@ -72,16 +72,17 @@ async function chat(req, res) {
 
     const messages = [{ role: 'system', content: instructions }, ...question];
     const sources = new Set();
+    const groups = modelGroups();
     const signal = AbortSignal.timeout(TIME_LIMIT);
 
     // AI boleh meminta data beberapa kali. Pada langkah terakhir AI harus menjawab dengan data yang sudah ada.
     for (let step = 1; step <= MAX_STEPS; step++) {
-        const reply = await askAI(messages, { tools, tool_choice: step < MAX_STEPS ? 'auto' : 'none' }, signal);
+        const { reply, model } = await askAI(groups, messages, { tools, tool_choice: step < MAX_STEPS ? 'auto' : 'none' }, signal);
         const calls = reply.tool_calls ?? [];
         if (!calls.length) {
             const text = reply.content?.trim();
             if (!text) break;
-            return res.json({ success: true, data: { reply: text, sources: [...sources] } });
+            return res.json({ success: true, data: { reply: text, sources: [...sources], model } });
         }
 
         messages.push({ role: 'assistant', content: reply.content ?? '', tool_calls: calls });

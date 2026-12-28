@@ -83,7 +83,8 @@ const schemas = {
         history: { ...array(object({ role: { ...text, enum: ['user', 'assistant'] }, text: { ...text, maxLength: 6000 } }, ['role', 'text'])),
             maxItems: 6, description: 'Boleh dikosongkan. Berisi obrolan sebelumnya supaya chatbot paham pertanyaan lanjutan.' }
     }, ['message']), example: { message: 'Bahan apa saja untuk ascension Xiao?' } },
-    ChatAnswer: object({ reply: text, sources: { ...array(text), example: ['/api/characters/109/farming?talent_to=1'] } }),
+    ChatAnswer: object({ reply: text, sources: { ...array(text), example: ['/api/characters/109/farming?talent_to=1'] },
+        model: { ...text, description: 'Model AI yang menyusun jawaban.' } }),
     Skills: object({ ...identity, skill_sets: array(object({
         source_id: id, element_name: text,
         skills: { type: 'object', additionalProperties: text },
