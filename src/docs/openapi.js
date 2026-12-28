@@ -40,7 +40,11 @@ function operation(method, path, tag, summary, options) {
         ...(material ? { material: object({ source_id: id, name: text }) } : {})
     });
     const responses = {
-        [status]: { description: status === 201 ? 'Data berhasil dibuat.' : 'Berhasil.', content: json(schema) }
+        [status]: {
+            description: status === 201 ? 'Data berhasil dibuat.' : 'Berhasil.' +
+                (list ? ' Jika data kosong [], tidak ada yang cocok.' : ''),
+            content: json(schema)
+        }
     };
     const codes = [...errors, 500];
     if (auth || admin || /^\/api\/(auth|characters|weapons|foods|regions|artifacts|elements)\b/.test(path)) codes.push(503);
@@ -52,7 +56,9 @@ function operation(method, path, tag, summary, options) {
 
     const op = {
         tags: [tag], summary, operationId: method + path.replace(/[{}]/g, '').replace(/[/-]/g, '_'),
-        parameters: params, responses
+        // Kolom search tampil paling atas, page dan limit paling bawah.
+        parameters: [...params.filter(p => !paging.includes(p)), ...params.filter(p => paging.includes(p))],
+        responses
     };
     if (description) op.description = description;
     if (auth || admin) op.security = [{ bearerAuth: [] }];
@@ -80,7 +86,7 @@ operation('post', '/api/auth/register', 'Autentikasi', 'Daftarkan akun pengguna'
 operation('post', '/api/auth/login', 'Autentikasi', 'Masuk dan buat sesi', {
     body: 'Login', result: 'Session', errors: [401],
     description: '1. Isi email dan password akunmu, lalu klik **Execute**.\n' +
-        '2. Di **Response body**, salin isi accessToken tanpa tanda kutip.\n' +
+        '2. Di bagian **Hasil kamu**, salin isi accessToken tanpa tanda kutip.\n' +
         '3. Klik tombol **Authorize** di bagian atas, tempel tokennya, lalu klik **Authorize**.\n\n' +
         'Jangan bagikan token kepada orang lain.'
 });
@@ -243,7 +249,7 @@ module.exports = {
             '**Baru pertama kali? Coba cari satu karakter:**\n\n' +
             '1. Klik **Karakter** di bawah, lalu klik **Cari karakter**.\n' +
             '2. Ketik nama di kolom **search**, misalnya Xiao. Kolom lain biarkan saja.\n' +
-            '3. Klik **Execute**. Hasilnya muncul di **Response body**.\n\n' +
+            '3. Klik **Execute**. Hasilnya muncul di bagian **Hasil kamu**.\n\n' +
             'Mencari data tidak perlu login. Tanda gembok berarti perlu login.\n\n' +
             '**Belum tahu mau cari apa?** Unduh daftar nama dan ID semua data, lalu pilih yang ingin dicoba.\n\n' +
             '[Unduh data lengkap (Excel)](/api-docs/data-teyvat-archive.xlsx) [Buka spesifikasi OpenAPI](/openapi.json)'

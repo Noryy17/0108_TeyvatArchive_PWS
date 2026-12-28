@@ -60,6 +60,11 @@ test('Batch 9 - Swagger UI dan OpenAPI', async t => {
             assert.ok(op.responses[200] || op.responses[201]);
             const params = op.parameters.filter(p => p.in === 'path' && p.required);
             assert.deepEqual(params.map(p => p.name), path.includes('{id}') ? ['id'] : []);
+            const names = op.parameters.map(p => p.name);
+            if (names.includes('search')) {
+                assert.equal(names.indexOf('search'), params.length, path + ': search harus paling atas');
+                assert.deepEqual(names.slice(-2), ['page', 'limit'], path);
+            }
         }
         for (const match of JSON.stringify(spec).matchAll(/"\$ref":"([^"]+)"/g)) {
             const target = match[1];

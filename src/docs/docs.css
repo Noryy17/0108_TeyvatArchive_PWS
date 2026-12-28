@@ -132,6 +132,65 @@ html, html.dark-mode, body { background: var(--night); color-scheme: dark; }
 #swagger-ui :is(.response-col_links, .response-control-media-type, .body-param-content-type) { display: none; }
 #swagger-ui .opblock-section-request-body .opblock-section-header label { display: none; }
 
+/* Sebelum Execute: beri jarak dan jelaskan bahwa isi bagian Responses hanya contoh. */
+#swagger-ui .responses-wrapper { margin-top: 36px; }
+#swagger-ui .responses-wrapper > .opblock-section-header { flex-wrap: wrap; border-top: 2px dashed var(--line); }
+#swagger-ui .responses-wrapper > .opblock-section-header h4::after {
+    content: "Ini contoh, bukan hasil. Klik Execute untuk melihat hasil asli.";
+    display: block; margin-top: 4px; color: var(--soft); font-size: 14px; font-weight: 400;
+}
+
+/* Sesudah Execute: hanya hasil asli yang tampil. Contoh kembali saat Clear diklik.
+   Swagger UI memberi kelas response_current pada kode yang benar-benar dibalas server. */
+#swagger-ui .responses-wrapper:has(.live-responses-table) { margin: 24px 16px 16px; }
+#swagger-ui .responses-wrapper:has(.live-responses-table) > .opblock-section-header h4 { font-size: 0; }
+#swagger-ui .responses-wrapper:has(.live-responses-table) > .opblock-section-header h4::after {
+    content: "Hasil kamu"; margin: 0; color: var(--cream); font: 700 22px var(--serif);
+}
+#swagger-ui .responses-inner:has(.live-responses-table) { display: flex; flex-direction: column; padding: 0; }
+#swagger-ui .responses-inner:has(.live-responses-table) > .responses-table { display: block; order: -1; margin: 0; }
+#swagger-ui .responses-inner:has(.live-responses-table) > .responses-table tbody { display: block; }
+#swagger-ui .responses-inner:has(.live-responses-table) :is(thead, .model-example, .response-controls, tr.response:not(.response_current, .live-responses-table *)),
+#swagger-ui div:has(> div > .live-responses-table) > h4,
+#swagger-ui div:has(> .live-responses-table) > h4,
+#swagger-ui .responses-inner:has(.response_current) .live-responses-table .response-col_status { display: none; }
+#swagger-ui .responses-inner:has(.live-responses-table) .response_current {
+    display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 0; border-radius: 6px; background: #4a2632;
+}
+#swagger-ui .responses-inner:has(.live-responses-table) .response_current[data-code^="2"] { background: #1d4a3a; }
+#swagger-ui .responses-inner:has(.live-responses-table) .response_current td { padding: 0; }
+#swagger-ui .responses-inner:has(.live-responses-table) .response_current .response-col_status { width: auto; min-width: 0; font-size: 20px; font-weight: 700; }
+#swagger-ui .responses-inner:has(.live-responses-table) .response_current p { font-size: 16px; }
+#swagger-ui .live-responses-table { margin: 0; padding: 0; }
+#swagger-ui .live-responses-table .response-col_description { width: 100%; padding: 0; }
+#swagger-ui .live-responses-table tr.response { border: 0; }
+/* Keterangan bahasa Inggris seperti "Error: Unauthorized" sudah diwakili baris berwarna di atasnya. */
+#swagger-ui .responses-inner:has(.response_current) .live-responses-table .response-col_description > div:first-child:not(:has(.highlight-code)) { display: none; }
+
+/* Kotak emas disusun dari judul, baris kode, dan Response body, lalu berhenti di situ. */
+#swagger-ui .responses-wrapper:has(.live-responses-table) > .opblock-section-header,
+#swagger-ui .responses-inner:has(.live-responses-table) > .responses-table,
+#swagger-ui .live-responses-table div:has(> .highlight-code) { padding: 10px 16px; border: 0 solid var(--gold); border-inline-width: 2px; }
+#swagger-ui .responses-wrapper:has(.live-responses-table) > .opblock-section-header { border-top-width: 2px; border-radius: 8px 8px 0 0; }
+#swagger-ui .live-responses-table div:has(> .highlight-code) { padding-bottom: 16px; border-bottom-width: 2px; border-radius: 0 0 8px 8px; }
+
+/* Saat server tidak bisa dihubungi, tidak ada Response body. Pesannya yang menutup kotak. */
+#swagger-ui .live-responses-table:not(:has(.highlight-code)) {
+    display: block; margin-bottom: 40px; padding: 10px 16px 16px; border: 2px solid var(--gold); border-top: 0; border-radius: 0 0 8px 8px;
+}
+#swagger-ui .responses-inner:has(.live-responses-table:not(:has(.highlight-code))) > .responses-table { display: none; }
+
+/* Detail teknis berada di luar kotak, diberi jarak, dan dibuat redup. */
+#swagger-ui div:has(> .live-responses-table) { display: flex; flex-direction: column; }
+#swagger-ui div:has(> .live-responses-table) > .live-responses-table { order: -1; }
+#swagger-ui .live-responses-table div:has(> .highlight-code) + div::before {
+    content: "Bukan hasil. Ini detail teknis untuk developer, boleh dilewati.";
+    display: block; margin: 56px 0 18px; padding-top: 18px; border-top: 2px dashed var(--soft);
+    color: var(--cream); font-size: 15px; text-align: center;
+}
+#swagger-ui .live-responses-table div:has(> .highlight-code) ~ div > :is(h5, pre, div),
+#swagger-ui div:has(> .live-responses-table) > :not(.live-responses-table) { opacity: .6; }
+
 /* Kode dan skema */
 #swagger-ui :is(pre.microlight, .highlight-code > .microlight, .curl, .request-url pre) { padding: 12px !important; background: var(--code) !important; border: 1px solid var(--line); border-radius: 6px; color: var(--cream) !important; font-weight: 400; }
 #swagger-ui .microlight :is(code, span) { color: var(--cream) !important; font-weight: 400; }
