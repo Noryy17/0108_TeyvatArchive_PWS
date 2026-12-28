@@ -2,8 +2,8 @@ const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const ATTEMPT_LIMIT = 22000;
 // Semuanya gratis dan bisa meminta data. openrouter/free tidak dipakai karena bisa memilih model yang terlalu kecil.
 const FREE_MODELS = [
-    'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-lightning:free',
-    'prime-intellect/intellect-4:free', 'particle-ai/particle-1:free', 'google/gemma-4-26b-a4b-it:free'
+    'prime-intellect/intellect-4:free', 'nvidia/nemotron-3.5-lightning:free', 'particle-ai/particle-1:free',
+    'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free'
 ].join(',');
 
 function chatError(status, message) {
